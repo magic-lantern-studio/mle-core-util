@@ -166,11 +166,8 @@ int MleTemplate::read(FILE *fd)
 				if ( pch2 != pch1 )
 				{
 					appendSection(pcursect);
-#if defined(_WINDOWS)
-					pcursect = new MleTemplateSection(_strdup(pch1));
-#else
-					pcursect = new MleTemplateSection(strdup(pch1));
-#endif
+					// The section makes a copy of the name.
+					pcursect = new MleTemplateSection(pch1);
 				}
 			}
 	    
@@ -236,6 +233,7 @@ MleTemplateSection::MleTemplateSection(char *name)
 
 MleTemplateSection::~MleTemplateSection()
 {
+    free(m_name);
     for ( Line *ptr = m_head ; ptr != NULL ; )
 	{
 		Line *ptr2;
@@ -246,7 +244,7 @@ MleTemplateSection::~MleTemplateSection()
 		}
 		ptr2 = ptr;
 		ptr = ptr->m_next;
-		free(ptr2);
+		delete ptr2;
     }
 }
 
@@ -328,9 +326,9 @@ MleTemplateBindings::Binding::~Binding()
 {
     if ( m_type == STR && m_value.m_sval != NULL )
 	{
-		delete m_value.m_sval;
+		free(m_value.m_sval);
     }
-    delete m_pName;
+    free(m_pName);
 }
 
 void MleTemplateBindings::addBinding(Binding *pbinding)
@@ -632,7 +630,7 @@ int MleTemplateProcess::goLine(char *text)
 					DUMP_MACRO;
 				}
 			}
-			delete pmacro;
+			delete[] pmacro;
 			state = 0;
 			break;
 	    }
@@ -674,11 +672,11 @@ int MleTemplateProcess::goLine(char *text)
 			}
 			if ( pmacro != NULL )
 			{
-				delete pmacro;
+				delete[] pmacro;
 			}
 			if ( parg != NULL )
 			{
-				delete parg;
+				delete[] parg;
 			}
 			state = 0;
 			break;
