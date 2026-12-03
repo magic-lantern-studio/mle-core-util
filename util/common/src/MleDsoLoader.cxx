@@ -447,8 +447,22 @@ MleDSOLoader::loadClass(const char *classname,const char *prefix)
 	// Else attempt to load a file base on the class name.
 	char dso_file[256];
 #if defined(__linux__)
+	// A Debug library has the postfix d (Mle3dRoled.so, libMle3dRoled.so),
+	// as on Windows: a Debug build looks for it first, and then for the
+	// library without the postfix. A name with the postfix that is too long
+	// is not looked for.
 	if ( MLE_DSO_NAME(dso_file,"%s.so",classname) )
 		return 1;
+#ifdef MLE_DEBUG
+	static const char *const debugNames[] = { "%sd.so", "lib%sd.so" };
+	for (size_t i = 0; handle == NULL && i < 2; i++)
+	{
+		if ( ! MLE_DSO_NAME(dso_file,debugNames[i],classname) )
+			handle = loadFile(dso_file,m_pathlist);
+	}
+	if ( handle == NULL )
+		(void) MLE_DSO_NAME(dso_file,"%s.so",classname);
+#endif /* MLE_DEBUG */
 #endif /* __linux__ */
 #if defined(__APPLE__)
     if ( MLE_DSO_NAME(dso_file,"%s.dylib",classname) )
@@ -463,7 +477,8 @@ MleDSOLoader::loadClass(const char *classname,const char *prefix)
 		return 1;
 #endif /* ! MLE_DEBUG */
 #endif /* _WINDOWS */
-	handle = loadFile(dso_file,m_pathlist);
+	if ( handle == NULL )
+		handle = loadFile(dso_file,m_pathlist);
 
 #if defined(__linux__)
     if (handle == NULL) {

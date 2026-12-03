@@ -107,3 +107,55 @@ TEST(MleDsoLoaderTest, ClassNamesThatFitAreStillLookedFor) {
 		EXPECT_NE(0, loader.loadClass(std::string(length, 'k').c_str())) << length;
 	}
 }
+
+// The initClass of the classes in the libraries in MLUTIL_DSO_DIR call this.
+static std::string g_initialized;
+extern "C" void mlutilTestDsoInitialized(const char *name) {
+	g_initialized = name;
+}
+
+namespace {
+
+char g_dsoDir[] = MLUTIL_DSO_DIR "/";
+char *g_dsoPath[] = { g_dsoDir, NULL };
+
+class MleDsoLoaderLibraryTest : public ::testing::Test {
+  protected:
+	virtual void SetUp() {
+		g_initialized.clear();
+		m_loader.setSearchList(g_dsoPath);
+	}
+	MleDSOLoader m_loader;
+};
+
+} // namespace
+
+// A library without the postfix is found in a Debug and a Release build.
+TEST_F(MleDsoLoaderLibraryTest, ALibraryWithoutThePostfixIsLoaded) {
+	EXPECT_EQ(0, m_loader.loadClass("DsoPlainClass"));
+	EXPECT_EQ("DsoPlainClass", g_initialized);
+}
+
+#ifdef MLUTIL_IS_DEBUG
+
+// A Debug library of a class is named with the postfix d, as the Debug
+// libraries of mle-parts are (Mle3dRoled.so).
+TEST_F(MleDsoLoaderLibraryTest, ADebugLibraryIsLoadedInADebugBuild) {
+	EXPECT_EQ(0, m_loader.loadClass("DsoDebugClass"));
+	EXPECT_EQ("DsoDebugClass", g_initialized);
+}
+
+TEST_F(MleDsoLoaderLibraryTest, ADebugLibraryWithTheLibPrefixIsLoadedInADebugBuild) {
+	EXPECT_EQ(0, m_loader.loadClass("DsoLibDebugClass"));
+	EXPECT_EQ("DsoLibDebugClass", g_initialized);
+}
+
+#else
+
+// A Release build looks only for the library without the postfix.
+TEST_F(MleDsoLoaderLibraryTest, ADebugLibraryIsNotLoadedInAReleaseBuild) {
+	EXPECT_NE(0, m_loader.loadClass("DsoDebugClass"));
+	EXPECT_EQ("", g_initialized);
+}
+
+#endif /* MLUTIL_IS_DEBUG */

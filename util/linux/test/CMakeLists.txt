@@ -95,6 +95,27 @@ target_include_directories(mlutiltest PRIVATE
   $<TARGET_PROPERTY:GTest::gtest,INTERFACE_INCLUDE_DIRECTORIES>)
 
 # The unit test runner.
+# The libraries that the tests of MleDSOLoader load, named as the Linux CMake
+# builds of mle-parts name them: a Debug library with the postfix d
+# (DsoDebugClassd.so, libDsoLibDebugClassd.so) and one without it. They are
+# built in dso/, which is not on the default search path.
+set(MLUTIL_DSO_DIR ${CMAKE_CURRENT_BINARY_DIR}/dso)
+foreach(dso DsoDebugClass DsoLibDebugClass DsoPlainClass)
+  add_library(${dso} MODULE dso/${dso}.cxx)
+  set_target_properties(${dso} PROPERTIES
+    PREFIX ""
+    LIBRARY_OUTPUT_DIRECTORY ${MLUTIL_DSO_DIR})
+endforeach()
+set_target_properties(DsoDebugClass PROPERTIES OUTPUT_NAME DsoDebugClassd)
+set_target_properties(DsoLibDebugClass PROPERTIES OUTPUT_NAME DsoLibDebugClassd PREFIX "lib")
+target_compile_definitions(mlutiltest PRIVATE MLUTIL_DSO_DIR="${MLUTIL_DSO_DIR}")
+
+# The Debug library of mle-core-util (libmlutild) looks for the postfix d.
+get_filename_component(MLUTIL_NAME ${MLUTIL_LIBRARY} NAME_WE)
+if (MLUTIL_NAME STREQUAL "libmlutild")
+  target_compile_definitions(mlutiltest PRIVATE MLUTIL_IS_DEBUG)
+endif()
+
 add_executable(exampleProgram exampleProgram/exampleProgram.cxx)
 target_link_libraries(exampleProgram
   mlutiltest
@@ -104,5 +125,7 @@ target_link_libraries(exampleProgram
   Threads::Threads)
 
 # Run the unit tests with ctest.
+add_dependencies(exampleProgram DsoDebugClass DsoLibDebugClass DsoPlainClass)
+
 enable_testing()
 add_test(NAME libmlutil-test COMMAND exampleProgram)
