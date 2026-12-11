@@ -26,3 +26,9 @@
 
 ## Apple XCode User Settings
 xcuserdata/
+
+## Linux CMake: the Release and Debug build folders of the unit tests in
+## mle-core-env/build/linux/Makefile.tests
+
+/util/linux/*_release/
+/util/linux/*_debug/
