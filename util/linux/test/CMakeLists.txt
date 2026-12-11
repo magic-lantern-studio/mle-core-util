@@ -56,8 +56,13 @@ endif()
 # run against libmlutil, which must already be installed in $MLE_ROOT.
 find_package(GTest REQUIRED)
 find_package(Threads REQUIRED)
+if (CMAKE_BUILD_TYPE STREQUAL "Debug")
+  set(names mlutild mlutil)
+else()
+  set(names mlutil mlutild)
+endif()
 find_library(MLUTIL_LIBRARY
-  NAMES mlutild mlutil
+  NAMES ${names}
   HINTS $ENV{MLE_ROOT}/lib
   NO_DEFAULT_PATH)
 if (NOT MLUTIL_LIBRARY)
