@@ -18,5 +18,6 @@ Actions CI for Visual Studio 2022:
 # Documentation
 Documentation on the Magic Lantern utility library can be found at:
 
+  * [mle-core-util API reference](https://magic-lantern-studio.github.io/mle-core-util/) (the public headers, also as Unix manual pages)
   * [mle-core-util wiki](https://github.com/magic-lantern-studio/mle-core-util/wiki)
   * [mle-documentation project wiki](https://github.com/magic-lantern-studio/mle-documentation/wiki)
