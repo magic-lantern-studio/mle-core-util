@@ -1,0 +1,230 @@
+.TH "MlePath" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MlePath \- \fBMlePath\fP is used to define an abstraction for a file path\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <MlePath\&.h>\fP
+.PP
+Inherited by \fBMleLinuxPath\fP, and \fBMleWin32Path\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "virtual \fB~MlePath\fP ()"
+.br
+.RI "Destructor\&. "
+.ti -1c
+.RI "virtual \fBMlResult\fP \fBsetPlatformPath\fP (const \fBMlChar\fP *platformPath)=0"
+.br
+.RI "Set path in platform specific format\&. "
+.ti -1c
+.RI "virtual const \fBMlChar\fP * \fBgetPlatformPath\fP () const =0"
+.br
+.RI "Get path in platform specific format\&. "
+.ti -1c
+.RI "virtual \fBMlResult\fP \fBsetPath\fP (const \fBMlChar\fP *path)=0"
+.br
+.RI "Set path in cross platform format\&. "
+.ti -1c
+.RI "virtual const \fBMlChar\fP * \fBgetPath\fP () const =0"
+.br
+.RI "Get path in cross platform format\&. "
+.ti -1c
+.RI "virtual const \fBMlChar\fP * \fBgetURL\fP () const =0"
+.br
+.RI "Get URL in cross platform format\&. "
+.ti -1c
+.RI "virtual const \fBMlChar\fP * \fBgetFilename\fP () const =0"
+.br
+.RI "Gets the filename portion of the path\&. "
+.ti -1c
+.RI "virtual \fBMlBoolean\fP \fBisAbsolutePath\fP ()=0"
+.br
+.RI "Determine whether the path is an absolute path or not\&. "
+.in -1c
+.SS "Static Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "static \fBMlePath\fP * \fBcreate\fP ()"
+.br
+.RI "A factory method for creating an \fBMlePath\fP object\&. "
+.ti -1c
+.RI "static \fBMlePath\fP * \fBcreate\fP (const \fBMlChar\fP *path)"
+.br
+.RI "A factory method for creating an \fBMlePath\fP object, setting it to the given cross platform path (see \fBsetPath()\fP) "
+.ti -1c
+.RI "static const \fBMlePath\fP & \fBgetSystemPath\fP ()"
+.br
+.RI "Gets the system directory path\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+\fBMlePath\fP is used to define an abstraction for a file path\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "virtual MlePath::~MlePath ()\fR [inline]\fP, \fR [virtual]\fP"
+
+.PP
+Destructor\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "static \fBMlePath\fP * MlePath::create ()\fR [static]\fP"
+
+.PP
+A factory method for creating an \fBMlePath\fP object\&. 
+.PP
+\fBReturns\fP
+.RS 4
+The newly created \fBMlePath\fP is returned\&. 
+.RE
+.PP
+
+.SS "static \fBMlePath\fP * MlePath::create (const \fBMlChar\fP * path)\fR [static]\fP"
+
+.PP
+A factory method for creating an \fBMlePath\fP object, setting it to the given cross platform path (see \fBsetPath()\fP) 
+.PP
+\fBParameters\fP
+.RS 4
+\fIpath\fP A cross platform path\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The newly created \fBMlePath\fP is returned\&. 
+.RE
+.PP
+
+.SS "virtual const \fBMlChar\fP * MlePath::getFilename () const\fR [pure virtual]\fP"
+
+.PP
+Gets the filename portion of the path\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A constant character string is returned\&. The filename (portion after last '/' in cross platform format)\&. This is a pointer to internal data structures, and so should not be changed or held on to for long\&. 
+.RE
+.PP
+
+.PP
+Implemented in \fBMleLinuxPath\fP, and \fBMleWin32Path\fP\&.
+.SS "virtual const \fBMlChar\fP * MlePath::getPath () const\fR [pure virtual]\fP"
+
+.PP
+Get path in cross platform format\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A constant character string is returned\&. The path in cross platform format\&. This is a pointer to internal data structures, and so should not be changed or held on to for long\&. 
+.RE
+.PP
+
+.PP
+Implemented in \fBMleLinuxPath\fP, and \fBMleWin32Path\fP\&.
+.SS "virtual const \fBMlChar\fP * MlePath::getPlatformPath () const\fR [pure virtual]\fP"
+
+.PP
+Get path in platform specific format\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A constant character string is returned\&. The path in platform specific format is returned\&. This is a pointer to internal data structures, and so should not be changed or held on to for long 
+.RE
+.PP
+
+.PP
+Implemented in \fBMleLinuxPath\fP, and \fBMleWin32Path\fP\&.
+.SS "static const \fBMlePath\fP & MlePath::getSystemPath ()\fR [static]\fP"
+
+.PP
+Gets the system directory path\&. 
+.PP
+\fBReturns\fP
+.RS 4
+The path to the system directory is returned\&. 
+.RE
+.PP
+
+.SS "virtual const \fBMlChar\fP * MlePath::getURL () const\fR [pure virtual]\fP"
+
+.PP
+Get URL in cross platform format\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A constant character string is returned\&. The url in cross platform format\&. This is a pointer to internal data structures, and so should not be changed or held on to for long\&. 
+.RE
+.PP
+
+.PP
+Implemented in \fBMleLinuxPath\fP, and \fBMleWin32Path\fP\&.
+.SS "virtual \fBMlBoolean\fP MlePath::isAbsolutePath ()\fR [pure virtual]\fP"
+
+.PP
+Determine whether the path is an absolute path or not\&. 
+.PP
+\fBReturns\fP
+.RS 4
+TRUE is returned if the path is an absolute one\&. Otherwise, FALSE will be returned\&. 
+.RE
+.PP
+
+.PP
+Implemented in \fBMleLinuxPath\fP, and \fBMleWin32Path\fP\&.
+.SS "virtual \fBMlResult\fP MlePath::setPath (const \fBMlChar\fP * path)\fR [pure virtual]\fP"
+
+.PP
+Set path in cross platform format\&. Cross platform format is similar to unix style format, with the following modifications
+.PP
+All absolute paths start with at least one '/'\&. On Win32, other drives are reffered to via ' //x/' where x is the drive letter\&. 
+.br
+ On the Mac, volumes are referenced via ' //volume/'\&. 
+.br
+.PP
+Relative paths may begin with a single '\&./' to reference the current working directory, or a sequence of '\&.\&./' to reference parent directories\&. After the '\&./' or '\&.\&./'s, the path must consist of printable ascii path components (excluding the '/', '\\', ':', '*', and '?' characters and must not contain solely '\&.' or '\&.\&.') separated by '/' characters\&. Relative paths are stored in relative form, and are not resolved against the current working directory when the path is set or retrieved\&. It is the responsibility of the user to resolve a relative path to an absolute path (possibly using \fBMlePath\fP utilities to do so)\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIpath\fP The path in cross platform format
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+An MlResult is returned\&. MLE_S_OK is returned if the path is successfully set\&. 
+.br
+ MLE_E_UTILIB_BADFORMAT is returned if the path parameter can't be parsed 
+.RE
+.PP
+
+.PP
+Implemented in \fBMleLinuxPath\fP, and \fBMleWin32Path\fP\&.
+.SS "virtual \fBMlResult\fP MlePath::setPlatformPath (const \fBMlChar\fP * platformPath)\fR [pure virtual]\fP"
+
+.PP
+Set path in platform specific format\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIplatformPath\fP The path in platform specific format
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+An MleResult is returned\&. MLE_S_OK is returned if the path is successfully set\&. 
+.br
+ MLE_E_UTILLIB_BADFORMAT is returned if the platformPath parameter can't be parsed for this platform\&. 
+.RE
+.PP
+
+.PP
+Implemented in \fBMleLinuxPath\fP, and \fBMleWin32Path\fP\&.
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

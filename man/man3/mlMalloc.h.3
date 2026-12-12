@@ -1,0 +1,60 @@
+.TH "mle/mlMalloc.h" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+mle/mlMalloc.h \- This file includes wrappers for the Magic Lantern memory allocation utilities\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+\fR#include <stdlib\&.h>\fP
+.br
+
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBmlFree\fP   free"
+.br
+.ti -1c
+.RI "#define \fBmlMalloc\fP   malloc"
+.br
+.ti -1c
+.RI "#define \fBmlRealloc\fP   realloc"
+.br
+.ti -1c
+.RI "#define \fBmlCalloc\fP   calloc"
+.br
+.in -1c
+.SS "Typedefs"
+
+.in +1c
+.ti -1c
+.RI "typedef void * \fBMlPhysadr\fP"
+.br
+.RI "To replace the Magic Lantern memory allocation utilities, simply write routines which correspond to \fBmlMalloc()\fP, \fBmlFree()\fP, \fBmlRealloc()\fP and \fBmlCalloc()\fP\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This file includes wrappers for the Magic Lantern memory allocation utilities\&. 
+
+It is designed to be shared by both C and C++ programs\&. 
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define mlCalloc   calloc"
+
+.SS "#define mlFree   free"
+
+.SS "#define mlMalloc   malloc"
+
+.SS "#define mlRealloc   realloc"
+
+.SH "Typedef Documentation"
+.PP 
+.SS "typedef void* \fBMlPhysadr\fP"
+
+.PP
+To replace the Magic Lantern memory allocation utilities, simply write routines which correspond to \fBmlMalloc()\fP, \fBmlFree()\fP, \fBmlRealloc()\fP and \fBmlCalloc()\fP\&. Then compile dependent code with the MLE_MALLOC compilation macro turned on\&. 
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

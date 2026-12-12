@@ -1,0 +1,68 @@
+.TH "mle/MleTemplate.h" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+mle/MleTemplate.h \- This file defines the classes used for generating code based on templates\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+\fR#include <stdio\&.h>\fP
+.br
+
+.SS "Classes"
+
+.in +1c
+.ti -1c
+.RI "class \fBMleTemplate\fP"
+.br
+.RI "This class holds information about a template file\&. "
+.ti -1c
+.RI "class \fBMleTemplateSection\fP"
+.br
+.RI "\fBMleTemplateSection\fP stores a linked list of lines, zero terminated, each dynamically allocated\&. "
+.ti -1c
+.RI "struct \fBMleTemplateSection::Line\fP"
+.br
+.ti -1c
+.RI "class \fBMleTemplateBindings\fP"
+.br
+.RI "The \fBMleTemplateBindings\fP stores a set of bindings from names to values\&. "
+.ti -1c
+.RI "class \fBMleTemplateProcess\fP"
+.br
+.RI "The \fBMleTemplateProcess\fP stores state information for the processing of a template\&. "
+.in -1c
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBDUMP_CODE\fP"
+.br
+.in -1c
+.SS "Typedefs"
+
+.in +1c
+.ti -1c
+.RI "typedef void() \fBMleTemplateBindingCallback\fP(\fBMleTemplateProcess\fP *proccess, char *callback, void *data)"
+.br
+.RI "Type definition for a template bindings callback\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This file defines the classes used for generating code based on templates\&. 
+
+
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define DUMP_CODE"
+
+.SH "Typedef Documentation"
+.PP 
+.SS "typedef void() MleTemplateBindingCallback(\fBMleTemplateProcess\fP *proccess, char *callback, void *data)"
+
+.PP
+Type definition for a template bindings callback\&. 
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

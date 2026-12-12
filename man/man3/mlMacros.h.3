@@ -1,0 +1,236 @@
+.TH "mle/mlMacros.h" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+mle/mlMacros.h \- This file includes useful parameterized macros\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBMLE_MIN\fP(x,  y)   ((x) < (y) ? (x) : (y))"
+.br
+.RI "A macro for determining the minimum of two values\&. "
+.ti -1c
+.RI "#define \fBMLE_MAX\fP(x,  y)   ((x) > (y) ? (x) : (y))"
+.br
+.RI "A macro for determining the maximum of two values\&. "
+.ti -1c
+.RI "#define \fBMLE_ODD\fP(x)   (x & 0x0001)"
+.br
+.RI "A macro for determining if the value is odd\&. "
+.ti -1c
+.RI "#define \fBMLE_EVEN\fP(x)   (! (x & 0x0001))"
+.br
+.RI "A macro for determining if the value is even\&. "
+.ti -1c
+.RI "#define \fBMLE_ABS\fP(val)   ((val >= 0) ? (val) : (\-(val)))"
+.br
+.RI "A macro for obtaining the absolute of the specified value\&. "
+.ti -1c
+.RI "#define \fBMLE_ROUND\fP(fnum)   ((int) ((fnum) < 0\&.0 ? (fnum) \- 0\&.5 : (fnum) + 0\&.5))"
+.br
+.RI "A macro for rounding a floating-point value\&. "
+.ti -1c
+.RI "#define \fBMIN\fP(x,  y)   ((x) < (y) ? (x) : (y))"
+.br
+.RI "A macro for determining the minimum of two values\&. "
+.ti -1c
+.RI "#define \fBMAX\fP(x,  y)   ((x) > (y) ? (x) : (y))"
+.br
+.RI "A macro for determining the maximum of two values\&. "
+.ti -1c
+.RI "#define \fBRANGE\fP(a,  b1,  b2)"
+.br
+.RI "A macro for determining if a value occurs in the range of two values\&. "
+.ti -1c
+.RI "#define \fBPI\fP   3\&.14159265358979323846"
+.br
+.RI "A macro for the Magic Lantern constant, PI\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This file includes useful parameterized macros\&. 
+
+It is designed to be shared by both C and C++ programs\&. 
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define MAX(x, y)   ((x) > (y) ? (x) : (y))"
+
+.PP
+A macro for determining the maximum of two values\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The first value for comparison\&. 
+.br
+\fIy\fP The second value for comparison\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The maximum of the two specified values is selected\&. 
+.RE
+.PP
+
+.SS "#define MIN(x, y)   ((x) < (y) ? (x) : (y))"
+
+.PP
+A macro for determining the minimum of two values\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The first value for comparison\&. 
+.br
+\fIy\fP The second value for comparison\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The maximum of the two specified values is selected\&. 
+.RE
+.PP
+
+.SS "#define MLE_ABS(val)   ((val >= 0) ? (val) : (\-(val)))"
+
+.PP
+A macro for obtaining the absolute of the specified value\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIval\fP The value to determine its absolute\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The absolute of the specified value is returned\&. 
+.RE
+.PP
+
+.SS "#define MLE_EVEN(x)   (! (x & 0x0001))"
+
+.PP
+A macro for determining if the value is even\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The value to test\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+TRUE will be returned if the value is even\&. Otherwise, FALSE will be returned\&. 
+.RE
+.PP
+
+.SS "#define MLE_MAX(x, y)   ((x) > (y) ? (x) : (y))"
+
+.PP
+A macro for determining the maximum of two values\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The first value for comparison\&. 
+.br
+\fIy\fP The second value for comparison\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The maximum of the two specified values is selected\&. 
+.RE
+.PP
+
+.SS "#define MLE_MIN(x, y)   ((x) < (y) ? (x) : (y))"
+
+.PP
+A macro for determining the minimum of two values\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The first value for comparison\&. 
+.br
+\fIy\fP The second value for comparison\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The maximum of the two specified values is selected\&. 
+.RE
+.PP
+
+.SS "#define MLE_ODD(x)   (x & 0x0001)"
+
+.PP
+A macro for determining if the value is odd\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIx\fP The value to test\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+TRUE will be returned if the value is odd\&. Otherwise, FALSE will be returned\&. 
+.RE
+.PP
+
+.SS "#define MLE_ROUND(fnum)   ((int) ((fnum) < 0\&.0 ? (fnum) \- 0\&.5 : (fnum) + 0\&.5))"
+
+.PP
+A macro for rounding a floating-point value\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIfnum\fP The floating-point number to round off\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+An integer representation of the floating-point value is returned\&. 
+.RE
+.PP
+
+.SS "#define PI   3\&.14159265358979323846"
+
+.PP
+A macro for the Magic Lantern constant, PI\&. 
+.SS "#define RANGE(a, b1, b2)"
+\fBValue:\fP.PP
+.nf
+                                \\
+        ((b1)<(b2)?             \\
+         ((a)<(b1)?             \\
+          (b1):                 \\
+          ((a)>(b2)?            \\
+               (b2):(a))):      \\
+         ((a)<(b2)?             \\
+          (b2):                 \\
+          ((a)>(b1)?            \\
+               (b1):(a))))
+.fi
+
+.PP
+A macro for determining if a value occurs in the range of two values\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIa\fP The value to test\&. 
+.br
+\fIx\fP The lower-bound value in the range for comparison\&. 
+.br
+\fIy\fP The higherbound value in the range for comparison\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If the specified value occurs in the specified range then TRUE will be returned\&. Otherwise, FALSE will be returned\&. 
+.RE
+.PP
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

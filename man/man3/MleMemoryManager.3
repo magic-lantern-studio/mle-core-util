@@ -1,0 +1,213 @@
+.TH "MleMemoryManager" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleMemoryManager \- \fBMleMemoryManager\fP is used to provide an abstraction to memory management\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <MleMemoryManager\&.h>\fP
+.PP
+Inherited by \fBMleBlockMemoryManager< blockSize >\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t s)"
+.br
+.RI "Custom new operator\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t s)"
+.br
+.RI "Custom new array operator\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *ptr)"
+.br
+.RI "Custom delete operator\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *ptr)"
+.br
+.RI "Custom delete array operator\&. "
+.ti -1c
+.RI "\fBMleMemoryManager\fP ()"
+.br
+.RI "Constructor\&. "
+.ti -1c
+.RI "virtual \fB~MleMemoryManager\fP ()"
+.br
+.RI "Destructor\&. "
+.ti -1c
+.RI "virtual \fBMlResult\fP \fBallocate\fP (void **memory, \fBuint_t\fP size)"
+.br
+.RI "Allocates a chunk of memory\&. "
+.ti -1c
+.RI "virtual \fBMlResult\fP \fBresize\fP (void **memory, \fBuint_t\fP newSize)"
+.br
+.RI "Resizes a chunk of memory\&. "
+.ti -1c
+.RI "virtual \fBMlResult\fP \fBrelease\fP (void **memory)"
+.br
+.RI "Releases an allocated chunk of memory\&. "
+.ti -1c
+.RI "virtual \fBMlResult\fP \fBdupString\fP (const \fBMlChar\fP *source, \fBMlChar\fP **destination)"
+.br
+.RI "Duplicates a string\&. "
+.in -1c
+.SS "Static Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "static \fBMleMemoryManager\fP * \fBgetManager\fP ()"
+.br
+.RI "Get the memory manager\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+\fBMleMemoryManager\fP is used to provide an abstraction to memory management\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleMemoryManager::MleMemoryManager ()"
+
+.PP
+Constructor\&. 
+.SS "virtual MleMemoryManager::~MleMemoryManager ()\fR [virtual]\fP"
+
+.PP
+Destructor\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "virtual \fBMlResult\fP MleMemoryManager::allocate (void ** memory, \fBuint_t\fP size)\fR [virtual]\fP"
+
+.PP
+Allocates a chunk of memory\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fImemory\fP A pointer to a pointer to the newly allocated memory\&. Input value is unimportant, but will be unchanged if allocation fails\&. 
+.br
+\fIsize\fP The amount of new memory to allocate\&. Memory manager can allocate more than requested amount and still return successfully\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A MlResult is returned\&. 
+.PD 0
+.IP "\(bu" 2
+\fBMLE_S_OK\fP is returned if memory is successfully allocated\&. 
+.br
+ 
+.IP "\(bu" 2
+\fBMLE_E_FAIL\fP is returned otherwise\&. 
+.PP
+.RE
+.PP
+
+.PP
+Reimplemented in \fBMleBlockMemoryManager< blockSize >\fP\&.
+.SS "virtual \fBMlResult\fP MleMemoryManager::dupString (const \fBMlChar\fP * source, \fBMlChar\fP ** destination)\fR [virtual]\fP"
+
+.PP
+Duplicates a string\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIsource\fP The string to duplicate\&. 
+.br
+\fIdestination\fP The duplicate string is returned\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A MlResult is returned\&. 
+.PD 0
+.IP "\(bu" 2
+\fBMLe_S_OK\fP is returned if the string is copied\&. 
+.IP "\(bu" 2
+\fBMLE_E_FAIL\fP is returned if it cannot be copied\&. 
+.PP
+.RE
+.PP
+
+.SS "static \fBMleMemoryManager\fP * MleMemoryManager::getManager ()\fR [static]\fP"
+
+.PP
+Get the memory manager\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to the singleton manager is returned that is shared application wide\&. 
+.RE
+.PP
+
+.SS "void MleMemoryManager::operator delete (void * ptr)"
+
+.PP
+Custom delete operator\&. 
+.SS "void MleMemoryManager::operator delete[] (void * ptr)"
+
+.PP
+Custom delete array operator\&. 
+.SS "void * MleMemoryManager::operator new (size_t s)"
+
+.PP
+Custom new operator\&. 
+.SS "void * MleMemoryManager::operator new[] (size_t s)"
+
+.PP
+Custom new array operator\&. 
+.SS "virtual \fBMlResult\fP MleMemoryManager::release (void ** memory)\fR [virtual]\fP"
+
+.PP
+Releases an allocated chunk of memory\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fImemory\fP A pointer to a pointer to the allocated memory\&. Will be unchanged if release fails\&. Will be set to NULL if release succeeds\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A MlResult is returned\&. 
+.PD 0
+.IP "\(bu" 2
+\fBMLE_S_OK\fP is returned if the memory is successfully released\&. 
+.IP "\(bu" 2
+\fBMLE_E_FAIL\fP is returned otherwise\&. 
+.PP
+.RE
+.PP
+
+.PP
+Reimplemented in \fBMleBlockMemoryManager< blockSize >\fP\&.
+.SS "virtual \fBMlResult\fP MleMemoryManager::resize (void ** memory, \fBuint_t\fP newSize)\fR [virtual]\fP"
+
+.PP
+Resizes a chunk of memory\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fImemory\fP A pointer to a pointer to the allocated memory\&. Will be unchanged if resize fails\&. May change if resize succeeds\&. 
+.br
+\fInewSize\fP The size of new memory chunk\&. Memory manager can resize chunk to more than the requested amount and still return successfully, though the size will be no larger than the original size of the chunk\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A MlResult is returned\&. 
+.PD 0
+.IP "\(bu" 2
+\fBMLE_S_OK\fP is returned if memory is successfully resized\&. 
+.IP "\(bu" 2
+\fBMLE_E_FAIL\fP is returned otherwise\&. 
+.PP
+.RE
+.PP
+
+.PP
+Reimplemented in \fBMleBlockMemoryManager< blockSize >\fP\&.
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

@@ -1,0 +1,64 @@
+.TH "_MleDebugMgrP" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+_MleDebugMgrP \- This structure encapsulates the Debug Manager data\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <mlDebug\&.h>\fP
+.SS "Public Attributes"
+
+.in +1c
+.ti -1c
+.RI "unsigned long \fBflags\fP"
+.br
+.RI "Manager flags\&. "
+.ti -1c
+.RI "char * \fBcurComponent\fP"
+.br
+.RI "Current component used for creating dictionary\&. "
+.ti -1c
+.RI "char * \fBcurCategory\fP"
+.br
+.RI "Current category used for creating dictionary \&. "
+.ti -1c
+.RI "unsigned long \fBcurLevel\fP"
+.br
+.RI "Current debug level used for creating dictionary\&. "
+.ti -1c
+.RI "\fB_dbgDict\fP \fBcomponents\fP"
+.br
+.RI "Components dictionary\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This structure encapsulates the Debug Manager data\&. 
+.SH "Member Data Documentation"
+.PP 
+.SS "\fB_dbgDict\fP _MleDebugMgrP::components"
+
+.PP
+Components dictionary\&. 
+.SS "char* _MleDebugMgrP::curCategory"
+
+.PP
+Current category used for creating dictionary \&. 
+.SS "char* _MleDebugMgrP::curComponent"
+
+.PP
+Current component used for creating dictionary\&. 
+.SS "unsigned long _MleDebugMgrP::curLevel"
+
+.PP
+Current debug level used for creating dictionary\&. 
+.SS "unsigned long _MleDebugMgrP::flags"
+
+.PP
+Manager flags\&. 
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

@@ -1,0 +1,245 @@
+.TH "mle/mlLogFile.h" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+mle/mlLogFile.h \- This file contains the definition of the Magic Lantern logging utilities\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+\fR#include <stdio\&.h>\fP
+.br
+\fR#include <sys/types\&.h>\fP
+.br
+\fR#include 'mle/mlTypes\&.h'\fP
+.br
+
+.SS "Classes"
+
+.in +1c
+.ti -1c
+.RI "struct \fB_MleLogFileP\fP"
+.br
+.RI "A private data structure for MleLogFile\&. "
+.in -1c
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBmlLogFileGetName\fP(logFile)   (logFile\->m_name)"
+.br
+.ti -1c
+.RI "#define \fBmlLogFileGetTag\fP(logFile)   (logFile\->m_tag)"
+.br
+.ti -1c
+.RI "#define \fBmlLogFileGetDirectory\fP(logFile)   (logFile\->m_directory)"
+.br
+.ti -1c
+.RI "#define \fBmlLogFileGetCategory\fP(logFile)   (logFile\->m_category)"
+.br
+.ti -1c
+.RI "#define \fBmlLogFileGetFd\fP(logFile)   (logFile\->m_fd)"
+.br
+.ti -1c
+.RI "#define \fBmlLogFileGetPid\fP(logFile)   (logFile\->m_pid)"
+.br
+.in -1c
+.SS "Typedefs"
+
+.in +1c
+.ti -1c
+.RI "typedef struct \fB_MleLogFileP\fP \fBMleLogFileP\fP"
+.br
+.RI "A private data structure for MleLogFile\&. "
+.in -1c
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "void \fB_mlLogFileInit\fP (\fBMleLogFileP\fP *, const char *, const char *, const char *)"
+.br
+.ti -1c
+.RI "void \fB_mlLogFileDeinit\fP (\fBMleLogFileP\fP *)"
+.br
+.ti -1c
+.RI "\fBMleLogFileP\fP * \fBmlLogFileCreate\fP (const char *category, const char *name, const char *tag)"
+.br
+.RI "Create a log file descriptor\&. "
+.ti -1c
+.RI "void \fBmlLogFileDelete\fP (\fBMleLogFileP\fP *logFile)"
+.br
+.RI "Delete a log file descriptor\&. "
+.ti -1c
+.RI "\fBMlBoolean\fP \fBmlLogFileOpen\fP (\fBMleLogFileP\fP *logFile)"
+.br
+.RI "Open a log file\&. "
+.ti -1c
+.RI "\fBMlBoolean\fP \fBmlLogFileClose\fP (\fBMleLogFileP\fP *logFile)"
+.br
+.RI "Close a log file\&. "
+.ti -1c
+.RI "void \fBmlLogFileSetDirectory\fP (\fBMleLogFileP\fP *logFile, const char *dir)"
+.br
+.RI "Set the directory location for the log file\&. "
+.ti -1c
+.RI "void \fBmlLogFileSetTag\fP (\fBMleLogFileP\fP *logFile, const char *tag)"
+.br
+.RI "Set the tag on the log file\&. "
+.ti -1c
+.RI "void \fBmlLogFilePrintf\fP (\fBMleLogFileP\fP *logFile, const char *format,\&.\&.\&.)"
+.br
+.RI "Print an item to the log file\&. "
+.ti -1c
+.RI "void \fBmlLogFileHexDump\fP (const char *ptr, const int cnt)"
+.br
+.RI "Dump the contents of memory in HEX\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This file contains the definition of the Magic Lantern logging utilities\&. 
+
+
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define mlLogFileGetCategory(logFile)   (logFile\->m_category)"
+
+.SS "#define mlLogFileGetDirectory(logFile)   (logFile\->m_directory)"
+
+.SS "#define mlLogFileGetFd(logFile)   (logFile\->m_fd)"
+
+.SS "#define mlLogFileGetName(logFile)   (logFile\->m_name)"
+
+.SS "#define mlLogFileGetPid(logFile)   (logFile\->m_pid)"
+
+.SS "#define mlLogFileGetTag(logFile)   (logFile\->m_tag)"
+
+.SH "Typedef Documentation"
+.PP 
+.SS "typedef struct \fB_MleLogFileP\fP \fBMleLogFileP\fP"
+
+.PP
+A private data structure for MleLogFile\&. 
+.SH "Function Documentation"
+.PP 
+.SS "void _mlLogFileDeinit (\fBMleLogFileP\fP *)"
+
+.SS "void _mlLogFileInit (\fBMleLogFileP\fP *, const char *, const char *, const char *)"
+
+.SS "\fBMlBoolean\fP mlLogFileClose (\fBMleLogFileP\fP * logFile)"
+
+.PP
+Close a log file\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIlogFile\fP A pointer to a descriptor for the log file to close\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If the log file is successfully opened, then \fBTRUE</b is returned\&. Otherwise, \fBFALSE\fP will be returned\&. \fP
+.RE
+.PP
+
+.SS "\fBMleLogFileP\fP * mlLogFileCreate (const char * category, const char * name, const char * tag)"
+
+.PP
+Create a log file descriptor\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIcategory\fP The name of a category for the logged item\&. 
+.br
+\fIname\fP The name of the item to log\&. 
+.br
+\fItag\fP Additional tagging information for the logged item (i\&.e\&. timestamp)\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to a strucutre containing the logging descriptor is returned\&. 
+.RE
+.PP
+
+.SS "void mlLogFileDelete (\fBMleLogFileP\fP * logFile)"
+
+.PP
+Delete a log file descriptor\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIlogFile\fP A pointer to the log file descriptor to delete\&. 
+.RE
+.PP
+
+.SS "void mlLogFileHexDump (const char * ptr, const int cnt)"
+
+.PP
+Dump the contents of memory in HEX\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIptr\fP A pointer to the location in memory to dump\&. 
+.br
+\fIcnt\fP The number of bytes to dump\&. 
+.RE
+.PP
+
+.SS "\fBMlBoolean\fP mlLogFileOpen (\fBMleLogFileP\fP * logFile)"
+
+.PP
+Open a log file\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIlogFile\fP A pointer to the descriptor for the log file\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If the log file is successfully opened, then \fBTRUE</b is returned\&. Otherwise, \fBFALSE\fP will be returned\&. \fP
+.RE
+.PP
+
+.SS "void mlLogFilePrintf (\fBMleLogFileP\fP * logFile, const char * format,  \&.\&.\&.)"
+
+.PP
+Print an item to the log file\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIlogFile\fP A pointer to the log file descriptor\&. 
+.br
+\fIformat\fP The item that will be printed to the log file\&. 
+.RE
+.PP
+
+.SS "void mlLogFileSetDirectory (\fBMleLogFileP\fP * logFile, const char * dir)"
+
+.PP
+Set the directory location for the log file\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIlogFile\fP A pointer to the descriptor for the log file\&. 
+.br
+\fIdir\fP The directory location to set\&. 
+.RE
+.PP
+
+.SS "void mlLogFileSetTag (\fBMleLogFileP\fP * logFile, const char * tag)"
+
+.PP
+Set the tag on the log file\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIlogFile\fP A pointer to the log file descriptor\&. 
+.br
+\fItag\fP The tag to set\&. 
+.RE
+.PP
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

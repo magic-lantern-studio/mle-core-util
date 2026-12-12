@@ -1,0 +1,169 @@
+.TH "mle/mlFileio.h" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+mle/mlFileio.h \- This file includes wrappers for the Magic Lantern file IO utilities\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+\fR#include 'mlTypes\&.h'\fP
+.br
+\fR#include <unistd\&.h>\fP
+.br
+\fR#include <stdio\&.h>\fP
+.br
+\fR#include <endian\&.h>\fP
+.br
+\fR#include <byteswap\&.h>\fP
+.br
+
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBmlOpen\fP   open"
+.br
+.ti -1c
+.RI "#define \fBmlClose\fP   close"
+.br
+.ti -1c
+.RI "#define \fBmlRead\fP   read"
+.br
+.ti -1c
+.RI "#define \fBmlWrite\fP   write"
+.br
+.ti -1c
+.RI "#define \fBmlSeek\fP   lseek"
+.br
+.ti -1c
+.RI "#define \fBmlAccess\fP   access"
+.br
+.ti -1c
+.RI "#define \fBmlCreate\fP   creat"
+.br
+.ti -1c
+.RI "#define \fBmlFOpen\fP   fopen"
+.br
+.ti -1c
+.RI "#define \fBmlFClose\fP   fclose"
+.br
+.ti -1c
+.RI "#define \fBmlFRead\fP   fread"
+.br
+.ti -1c
+.RI "#define \fBmlFWrite\fP   fwrite"
+.br
+.ti -1c
+.RI "#define \fBmlFSeek\fP   fseek"
+.br
+.ti -1c
+.RI "#define \fBmlFFlush\fP   fflush"
+.br
+.ti -1c
+.RI "#define \fBmlFTell\fP   ftell"
+.br
+.ti -1c
+.RI "#define \fBmlUnlink\fP   unlink"
+.br
+.ti -1c
+.RI "#define \fBmlBEToLELong\fP(x)   (x)"
+.br
+.ti -1c
+.RI "#define \fBmlBEToLEInt\fP(x)   (x)"
+.br
+.ti -1c
+.RI "#define \fBmlBEToLEShort\fP(x)   (x)"
+.br
+.ti -1c
+.RI "#define \fBmlLEtoBELong\fP(x)   (x)"
+.br
+.ti -1c
+.RI "#define \fBmlLEtoBEInt\fP(x)   (x)"
+.br
+.ti -1c
+.RI "#define \fBmlLEtoBEShort\fP(x)   (x)"
+.br
+.ti -1c
+.RI "#define \fBmlBEToLELong\fP(x)   __bswap_64(x)"
+.br
+.ti -1c
+.RI "#define \fBmlBEToLEInt\fP(x)   __bswap_32(x)"
+.br
+.ti -1c
+.RI "#define \fBmlBEToLEShort\fP(x)   __bswap_16(x)"
+.br
+.ti -1c
+.RI "#define \fBmlLEToBELong\fP(x)   \fBmlBEToLELong\fP(x)"
+.br
+.ti -1c
+.RI "#define \fBmlLEToBEInt\fP(x)   \fBmlBEToLEInt\fP(x)"
+.br
+.ti -1c
+.RI "#define \fBmlLEToBEShort\fP(x)   \fBmlBEToLEShort\fP(x)"
+.br
+.in -1c
+.SH "Detailed Description"
+.PP 
+This file includes wrappers for the Magic Lantern file IO utilities\&. 
+
+It is designed to be shared by both C and C++ programs\&. 
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define mlAccess   access"
+
+.SS "#define mlBEToLEInt(x)   (x)"
+
+.SS "#define mlBEToLEInt(x)   __bswap_32(x)"
+
+.SS "#define mlBEToLELong(x)   (x)"
+
+.SS "#define mlBEToLELong(x)   __bswap_64(x)"
+
+.SS "#define mlBEToLEShort(x)   (x)"
+
+.SS "#define mlBEToLEShort(x)   __bswap_16(x)"
+
+.SS "#define mlClose   close"
+
+.SS "#define mlCreate   creat"
+
+.SS "#define mlFClose   fclose"
+
+.SS "#define mlFFlush   fflush"
+
+.SS "#define mlFOpen   fopen"
+
+.SS "#define mlFRead   fread"
+
+.SS "#define mlFSeek   fseek"
+
+.SS "#define mlFTell   ftell"
+
+.SS "#define mlFWrite   fwrite"
+
+.SS "#define mlLEtoBEInt(x)   (x)"
+
+.SS "#define mlLEToBEInt(x)   \fBmlBEToLEInt\fP(x)"
+
+.SS "#define mlLEtoBELong(x)   (x)"
+
+.SS "#define mlLEToBELong(x)   \fBmlBEToLELong\fP(x)"
+
+.SS "#define mlLEtoBEShort(x)   (x)"
+
+.SS "#define mlLEToBEShort(x)   \fBmlBEToLEShort\fP(x)"
+
+.SS "#define mlOpen   open"
+
+.SS "#define mlRead   read"
+
+.SS "#define mlSeek   lseek"
+
+.SS "#define mlUnlink   unlink"
+
+.SS "#define mlWrite   write"
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

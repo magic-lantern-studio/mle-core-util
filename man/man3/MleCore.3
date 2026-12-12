@@ -1,0 +1,142 @@
+.TH "MleCore" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleCore \- Magic Lantern Core Utility Library API
+.PP
+ \- Utility library for Magic Lantern tools and titles\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.SS "Files"
+
+.in +1c
+.ti -1c
+.RI "file \fBmlArray\&.h\fP"
+.br
+.ti -1c
+.RI "file \fBmlAssert\&.h\fP"
+.br
+.RI "This file contains the assertion macros defined for Magic Lantern\&. "
+.ti -1c
+.RI "file \fBmlConfig\&.h\fP"
+.br
+.RI "This file contains constants concerning the installation of Magic Lantern in a customer machine\&. "
+.ti -1c
+.RI "file \fBmlDebug\&.h\fP"
+.br
+.RI "This file contains the definition of the Magic Lantern debugging macros\&. "
+.ti -1c
+.RI "file \fBmle\&.h\fP"
+.br
+.RI "Magic Lantern Core Library API\&. "
+.ti -1c
+.RI "file \fBMleDsoLoader\&.h\fP"
+.br
+.RI "This file contains a generic interface for loading dynamic loadable modules such as DSOs and DLLs\&. "
+.ti -1c
+.RI "file \fBMleMemoryManager\&.h\fP"
+.br
+.ti -1c
+.RI "file \fBMlePath\&.h\fP"
+.br
+.RI "This file defines an abstraction for file names and Uniform Resource Locators (URLs) It was ported from the Auteur Portability Toolkit from Wizzer Works\&. "
+.ti -1c
+.RI "file \fBmlErrno\&.h\fP"
+.br
+.RI "This file contains utilities for keeping track of Magic Lantern errors and return results\&. "
+.ti -1c
+.RI "file \fBMleTemplate\&.h\fP"
+.br
+.RI "This file defines the classes used for generating code based on templates\&. "
+.ti -1c
+.RI "file \fBMleUtil\&.h\fP"
+.br
+.ti -1c
+.RI "file \fBmlExpandFilename\&.h\fP"
+.br
+.RI "This file contains function definitions for expanding a UNIX-like filename pathcontaining tilde notation and environment variables, plus strftime(3) notation\&. "
+.ti -1c
+.RI "file \fBmlFileio\&.h\fP"
+.br
+.RI "This file includes wrappers for the Magic Lantern file IO utilities\&. "
+.ti -1c
+.RI "file \fBmlItoa\&.h\fP"
+.br
+.ti -1c
+.RI "file \fBmlLogFile\&.h\fP"
+.br
+.RI "This file contains the definition of the Magic Lantern logging utilities\&. "
+.ti -1c
+.RI "file \fBmlMacros\&.h\fP"
+.br
+.RI "This file includes useful parameterized macros\&. "
+.ti -1c
+.RI "file \fBmlMalloc\&.h\fP"
+.br
+.RI "This file includes wrappers for the Magic Lantern memory allocation utilities\&. "
+.ti -1c
+.RI "file \fBmlTime\&.h\fP"
+.br
+.ti -1c
+.RI "file \fBmlToken\&.h\fP"
+.br
+.RI "This file contains the type definitions to support the Magic Lantern debugging utilities\&. "
+.ti -1c
+.RI "file \fBmlTrace\&.h\fP"
+.br
+.RI "This file contains the trace macros defined for Magic Lantern\&. "
+.ti -1c
+.RI "file \fBmlTypes\&.h\fP"
+.br
+.RI "This file contains the data types and macro constants defined for Magic Lantern\&. "
+.ti -1c
+.RI "file \fBmlUnique\&.h\fP"
+.br
+.RI "This file contains the definition of the Magic Lantern uniqueness utilities\&. "
+.ti -1c
+.RI "file \fBMleLinuxPath\&.h\fP"
+.br
+.RI "This file defines the Linux interface of the cross platform path abstraction for file names and Uniform Resource Locators (URLs) It was ported from the Auteur Portability Toolkit from Wizzer Works\&. "
+.ti -1c
+.RI "file \fBmlPlatformDefs\&.h\fP"
+.br
+.RI "Magic Lantern Core - Linux specific definitions\&. "
+.ti -1c
+.RI "file \fBMleWin32Path\&.h\fP"
+.br
+.RI "This file defines the Win32 interface of the cross platform path abstraction for file names and Uniform Resource Locators (URLs) It was ported from the Auteur Portability Toolkit from Wizzer Works\&. "
+.ti -1c
+.RI "file \fBmlGetopt\&.h\fP"
+.br
+.RI "Magic Lantern Core - Win32 specific definitions\&. "
+.in -1c
+.SS "Classes"
+
+.in +1c
+.ti -1c
+.RI "class \fBMleMemoryManager\fP"
+.br
+.RI "\fBMleMemoryManager\fP is used to provide an abstraction to memory management\&. "
+.ti -1c
+.RI "class \fBMleBlockMemoryManager< blockSize >\fP"
+.br
+.RI "\fBMleBlockMemoryManager\fP is a template for block based memory manager\&. "
+.ti -1c
+.RI "class \fBMleLinuxPath\fP"
+.br
+.RI "\fBMleLinuxPath\fP is a Linux implementation of a the abstract class, \fBMlePath\fP\&. "
+.ti -1c
+.RI "class \fBMleWin32Path\fP"
+.br
+.RI "\fBMleWin32Path\fP is a Windows implementation of a the abstract class, \fBMlePath\fP\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+Utility library for Magic Lantern tools and titles\&. 
+
+The utility library is a common library that provides components that may be used in both Magic Lantern tools as well and target platform titles\&. 
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

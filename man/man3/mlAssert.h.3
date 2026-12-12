@@ -1,0 +1,173 @@
+.TH "mle/mlAssert.h" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+mle/mlAssert.h \- This file contains the assertion macros defined for Magic Lantern\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+\fR#include <stdio\&.h>\fP
+.br
+\fR#include <stdlib\&.h>\fP
+.br
+
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBMLE_ERROR_OUTPUT_FILE\fP   stdout"
+.br
+.RI "This is the file on which error information is displayed\&. "
+.ti -1c
+.RI "#define \fBMLE_ASSERT\fP(cond)"
+.br
+.RI "Assert macro for testing pre-conditions in function implementations\&. "
+.ti -1c
+.RI "#define \fBMLE_ASSERT_MSG\fP(cond,  msg)"
+.br
+.RI "Assert macro for testing pre-conditions in function implementations\&. "
+.ti -1c
+.RI "#define \fBMLE_WARN\fP(func)"
+.br
+.RI "Use the following when calling methods or functions that are not absolutely required to succeed\&. "
+.ti -1c
+.RI "#define \fBMLE_ERROR\fP(func)"
+.br
+.RI "Use the following when calling methods or functions that MUST succeed or cause the application to exit if they fail\&. "
+.ti -1c
+.RI "#define \fBMLE_EXCEPTION\fP(func,  exception)"
+.br
+.RI "Use this macro when calling functions and methods that should throw an exception if they don't succeed\&. "
+.ti -1c
+.RI "#define \fBMLE_VALIDATE_PTR\fP(ptr)       \fBMLE_ASSERT\fP(ptr != 0)"
+.br
+.RI "Use this macro to validate pointers\&. "
+.ti -1c
+.RI "#define \fBMLE_VALIDATE\fP(anObject)      \fBMLE_ASSERT\fP((anObject)\&._checkState() == \fBTRUE\fP)"
+.br
+.RI "Use this macro to validate objects\&. "
+.ti -1c
+.RI "#define \fBMLE_THROW\fP(exception)   exception"
+.br
+.in -1c
+.SH "Detailed Description"
+.PP 
+This file contains the assertion macros defined for Magic Lantern\&. 
+
+It is designed to be shared by both C and C++ programs\&. 
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define MLE_ASSERT(cond)"
+\fBValue:\fP.PP
+.nf
+    {                                                                         \\
+        if (! (cond))                                                         \\
+        {                                                                     \\
+            fprintf(MLE_ERROR_OUTPUT_FILE,                                    \\
+              "Assert Failure: " __FILE__ ": %d: " #cond " failed!\\n",        \\
+              __LINE__);                                                      \\
+            fflush(MLE_ERROR_OUTPUT_FILE);                                    \\
+            abort();                                                          \\
+        }                                                                     \\
+    }
+.fi
+
+.PP
+Assert macro for testing pre-conditions in function implementations\&. 
+.IP "\(bu" 2
+turned on if MLE_DEBUG flag is set\&. It will write a log entry to MLE_ERROR_OUTPUT_FILE\&. 
+.PP
+
+.SS "#define MLE_ASSERT_MSG(cond, msg)"
+\fBValue:\fP.PP
+.nf
+    {                                                                         \\
+        if (! (cond))                                                         \\
+        {                                                                     \\
+            fprintf(MLE_ERROR_OUTPUT_FILE,                                    \\
+              "Error: " __FILE__ ": %d: " #cond " failed!\\n",                 \\
+              __LINE__);                                                      \\
+        fprintf(MLE_ERROR_OUTPUT_FILE, msg);                                  \\
+            fflush(MLE_ERROR_OUTPUT_FILE);                                    \\
+            abort();                                                          \\
+        }                                                                     \\
+    }
+.fi
+
+.PP
+Assert macro for testing pre-conditions in function implementations\&. 
+.IP "\(bu" 2
+turned off unless MLE_DEBUG flag is set\&. It will write a log entry to MLE_ERROR_OUTPUT_FILE\&. 
+.PP
+
+.SS "#define MLE_ERROR(func)"
+\fBValue:\fP.PP
+.nf
+    {                                                                         \\
+        MlBoolean rval;                                                       \\
+        if (TRUE != (rval = (func)))                                          \\
+        {                                                                     \\
+            fprintf(MLE_ERROR_OUTPUT_FILE,                                    \\
+              "Error: " __FILE__ ": %d" ": " #func " failed! rval = %d\\n",    \\
+              __LINE__,(unsigned long) rval);                                 \\
+            fflush(MLE_ERROR_OUTPUT_FILE);                                    \\
+            abort();                                                          \\
+        }                                                                     \\
+    } /* MLE_ERROR */
+.fi
+
+.PP
+Use the following when calling methods or functions that MUST succeed or cause the application to exit if they fail\&. It will write a log entry to MLE_ERROR_OUTPUT_FILE\&. 
+.SS "#define MLE_ERROR_OUTPUT_FILE   stdout"
+
+.PP
+This is the file on which error information is displayed\&. 
+.SS "#define MLE_EXCEPTION(func, exception)"
+\fBValue:\fP.PP
+.nf
+    {                                                                         \\
+        MlBoolean rval;                                                       \\
+        if (TRUE != (rval = (func)))                                          \\
+        {                                                                     \\
+            fprintf(MLE_ERROR_OUTPUT_FILE,                                    \\
+              "Exception: " __FILE__ ": %d" ": " #func " failed! " #exception "(%d) thrown\\n", \\
+               __LINE__,(unsigned long) rval);                                \\
+            fflush(MLE_ERROR_OUTPUT_FILE);                                    \\
+            MLE_THROW(exception(rval));                                       \\
+        }                                                                     \\
+    } /* MLE_EXCEPTION */
+.fi
+
+.PP
+Use this macro when calling functions and methods that should throw an exception if they don't succeed\&. It will write a log entry to MLE_ERROR_OUTPUT_FILE\&. 
+.SS "#define MLE_THROW(exception)   exception"
+
+.SS "#define MLE_VALIDATE(anObject)      \fBMLE_ASSERT\fP((anObject)\&._checkState() == \fBTRUE\fP)"
+
+.PP
+Use this macro to validate objects\&. It is a convenience macro for using MLE_ASSERT 
+.SS "#define MLE_VALIDATE_PTR(ptr)       \fBMLE_ASSERT\fP(ptr != 0)"
+
+.PP
+Use this macro to validate pointers\&. It is a convenience macro for using MLE_ASSERT\&. 
+.SS "#define MLE_WARN(func)"
+\fBValue:\fP.PP
+.nf
+    {                                                                         \\
+        MlBoolean rval;                                                       \\
+        if (TRUE != (rval = (func)))                                          \\
+        {                                                                     \\
+            fprintf(MLE_ERROR_OUTPUT_FILE,                                    \\
+              "Warning: " __FILE__ ": %d" ": " #func " failed! rval = %d\\n",  \\
+              __LINE__,(unsigned long) rval);                                 \\
+            fflush(MLE_ERROR_OUTPUT_FILE);                                    \\
+        }                                                                     \\
+    }
+.fi
+
+.PP
+Use the following when calling methods or functions that are not absolutely required to succeed\&. It will write a log entry to MLE_ERROR_OUTPUT_FILE\&. 
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

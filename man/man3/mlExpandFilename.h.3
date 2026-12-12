@@ -1,0 +1,105 @@
+.TH "mle/mlExpandFilename.h" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+mle/mlExpandFilename.h \- This file contains function definitions for expanding a UNIX-like filename pathcontaining tilde notation and environment variables, plus strftime(3) notation\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+\fR#include 'mle/MleUtil\&.h'\fP
+.br
+
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "void \fBmlFilenameIndexSet\fP (int index)"
+.br
+.RI "Set the filename index\&. "
+.ti -1c
+.RI "void \fBmlFilenameIndexIncrement\fP (void)"
+.br
+.RI "Increment the filename index\&. "
+.ti -1c
+.RI "char * \fBmlFilenameExpand\fP (const char *name)"
+.br
+.RI "Expand the specified filename\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This file contains function definitions for expanding a UNIX-like filename pathcontaining tilde notation and environment variables, plus strftime(3) notation\&. 
+
+Notations that are supported include 
+.PD 0
+.IP "1." 4
+Leading tildes 
+.PD 0
+.IP "  1." 6
+If not followed by a user name, refers to current user's HOME directory\&. 
+.IP "  2." 6
+If followed by a valid user name, refers to the home directory of that user\&. 
+.IP "  3." 6
+If followed by an invalid user name, no replacement is done\&. 
+.PP
+
+.IP "2." 4
+Embedded environment variables\&. 
+.PD 0
+.IP "  1." 6
+$WORD notation\&. WORD may be alphanumeric with any characters in the constant SPECIALS below (only an underscore for now)\&. 
+.IP "  2." 6
+${WORD} notation\&. WORD may contain anything\&. 
+.IP "  3." 6
+If WORD is not an environment variable, it is replaced by an empty string, unless\&.\&.\&. 
+.IP "  4." 6
+Undefined environment variables that are in the Known table below have the corresponding values used\&. 
+.PP
+
+.IP "3." 4
+Percent notation\&. 
+.PD 0
+.IP "  1." 6
+if n is used, a counting integer is substituted\&. 
+.IP "  2." 6
+Other % keys are passed to strftime\&. 
+.PP
+
+.PP
+
+.SH "Function Documentation"
+.PP 
+.SS "char * mlFilenameExpand (const char * name)"
+
+.PP
+Expand the specified filename\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIname\fP The file name to expand\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The result is newly malloc'ed storage; it's up to the caller to mleFree() this\&. 
+.RE
+.PP
+
+.SS "void mlFilenameIndexIncrement (void)"
+
+.PP
+Increment the filename index\&. 
+.SS "void mlFilenameIndexSet (int index)"
+
+.PP
+Set the filename index\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIindex\fP The index to set\&. 
+.RE
+.PP
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

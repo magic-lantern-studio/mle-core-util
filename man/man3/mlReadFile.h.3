@@ -1,0 +1,35 @@
+.TH "mle/mlReadFile.h" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+mle/mlReadFile.h
+.SH SYNOPSIS
+.br
+.PP
+\fR#include <stdint\&.h>\fP
+.br
+
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "char * \fBmlReadFile\fP (const char *filename, int modeBinary, int terminate, size_t maxsize, size_t *length)"
+.br
+.ti -1c
+.RI "char ** \fBmlReadLines\fP (const char *fileName, size_t maxSize, size_t *lineCount)"
+.br
+.ti -1c
+.RI "void \fBmlFreeLines\fP (char **lines)"
+.br
+.in -1c
+.SH "Function Documentation"
+.PP 
+.SS "void mlFreeLines (char ** lines)"
+
+.SS "char * mlReadFile (const char * filename, int modeBinary, int terminate, size_t maxsize, size_t * length)"
+
+.SS "char ** mlReadLines (const char * fileName, size_t maxSize, size_t * lineCount)"
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

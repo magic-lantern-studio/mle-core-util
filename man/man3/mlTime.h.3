@@ -1,0 +1,39 @@
+.TH "mle/mlTime.h" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+mle/mlTime.h
+.SH SYNOPSIS
+.br
+.PP
+\fR#include <time\&.h>\fP
+.br
+\fR#include 'mle/mlTypes\&.h'\fP
+.br
+\fR#include 'mle/MleUtil\&.h'\fP
+.br
+
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBEXTERN\fP char * \fBmlGetUTC\fP ()"
+.br
+.RI "Get the Universal Time Code\&. "
+.in -1c
+.SH "Function Documentation"
+.PP 
+.SS "\fBEXTERN\fP char * mlGetUTC ()"
+
+.PP
+Get the Universal Time Code\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to a character string is returned using the %04d-%02d-%02dT%02d:%02d:%02d format\&. The string is dynamically allocated and is 72 bytes long\&. The user of this routine is responsible for managing the allocated memory\&. 
+.RE
+.PP
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

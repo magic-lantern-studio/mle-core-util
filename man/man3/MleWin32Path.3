@@ -1,0 +1,317 @@
+.TH "MleWin32Path" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleWin32Path \- \fBMleWin32Path\fP is a Windows implementation of a the abstract class, \fBMlePath\fP\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <MleWin32Path\&.h>\fP
+.PP
+Inherits \fBMlePath\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleWin32Path\fP ()"
+.br
+.RI "Default constructor\&. "
+.ti -1c
+.RI "\fBMleWin32Path\fP (const \fBMlChar\fP *path, bool isPlatformPath=true)"
+.br
+.RI "Constructor\&. "
+.ti -1c
+.RI "\fB~MleWin32Path\fP ()"
+.br
+.RI "Destructor\&. "
+.ti -1c
+.RI "virtual \fBMlResult\fP \fBsetPlatformPath\fP (const \fBMlChar\fP *platformPath)"
+.br
+.RI "Set path in platform specific format\&. "
+.ti -1c
+.RI "virtual const \fBMlChar\fP * \fBgetPlatformPath\fP () const"
+.br
+.RI "Get path in platform specific format\&. "
+.ti -1c
+.RI "virtual \fBMlResult\fP \fBsetPath\fP (const \fBMlChar\fP *path)"
+.br
+.RI "Set path in cross platform format\&. "
+.ti -1c
+.RI "virtual const \fBMlChar\fP * \fBgetPath\fP () const"
+.br
+.RI "Get path in cross platform format\&. "
+.ti -1c
+.RI "virtual const \fBMlChar\fP * \fBgetFilename\fP () const"
+.br
+.RI "Gets the filename portion of the path\&. "
+.ti -1c
+.RI "virtual const \fBMlChar\fP * \fBgetURL\fP () const"
+.br
+.RI "Get URL in cross platform format\&. "
+.ti -1c
+.RI "virtual \fBMlBoolean\fP \fBisAbsolutePath\fP ()"
+.br
+.RI "Determine whether the path is an absolute path or not\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+
+Public Member Functions inherited from \fBMlePath\fP
+.in +1c
+.ti -1c
+.RI "virtual \fB~MlePath\fP ()"
+.br
+.RI "Destructor\&. "
+.in -1c
+.SS "Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "\fBMlChar\fP * \fBm_PlatformPath\fP"
+.br
+.RI "A pointer to the platform path\&. "
+.ti -1c
+.RI "\fBMlChar\fP * \fBm_Path\fP"
+.br
+.RI "The path\&. "
+.ti -1c
+.RI "\fBMlChar\fP * \fBm_URL\fP"
+.br
+.RI "The Universal Resource Locator\&. "
+.in -1c
+.SS "Additional Inherited Members"
+
+
+Static Public Member Functions inherited from \fBMlePath\fP
+.in +1c
+.ti -1c
+.RI "static \fBMlePath\fP * \fBcreate\fP ()"
+.br
+.RI "A factory method for creating an \fBMlePath\fP object\&. "
+.ti -1c
+.RI "static \fBMlePath\fP * \fBcreate\fP (const \fBMlChar\fP *path)"
+.br
+.RI "A factory method for creating an \fBMlePath\fP object, setting it to the given cross platform path (see \fBsetPath()\fP) "
+.ti -1c
+.RI "static const \fBMlePath\fP & \fBgetSystemPath\fP ()"
+.br
+.RI "Gets the system directory path\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+\fBMleWin32Path\fP is a Windows implementation of a the abstract class, \fBMlePath\fP\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleWin32Path::MleWin32Path ()"
+
+.PP
+Default constructor\&. 
+.SS "MleWin32Path::MleWin32Path (const \fBMlChar\fP * path, bool isPlatformPath = \fRtrue\fP)"
+
+.PP
+Constructor\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIpath\fP The path to initialize the object with\&. 
+.br
+\fIisPlatformPath\fP Whether the path argument represents a platform specific or cross platform path\&. 
+.RE
+.PP
+
+.SS "MleWin32Path::~MleWin32Path ()"
+
+.PP
+Destructor\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "virtual const \fBMlChar\fP * MleWin32Path::getFilename () const\fR [virtual]\fP"
+
+.PP
+Gets the filename portion of the path\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A constant character string is returned\&. The filename (portion after last '/' in cross platform format)\&. This is a pointer to internal data structures, and so should not be changed or held on to for long\&. 
+.RE
+.PP
+
+.PP
+Implements \fBMlePath\fP\&.
+.SS "virtual const \fBMlChar\fP * MleWin32Path::getPath () const\fR [virtual]\fP"
+
+.PP
+Get path in cross platform format\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A constant character string is returned\&. The path in cross platform format\&. This is a pointer to internal data structures, and so should not be changed or held on to for long\&. 
+.RE
+.PP
+
+.PP
+Implements \fBMlePath\fP\&.
+.SS "virtual const \fBMlChar\fP * MleWin32Path::getPlatformPath () const\fR [virtual]\fP"
+
+.PP
+Get path in platform specific format\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A constant character string is returned\&. The path in platform specific format is returned\&. This is a pointer to internal data structures, and so should not be changed or held on to for long 
+.RE
+.PP
+
+.PP
+Implements \fBMlePath\fP\&.
+.SS "virtual const \fBMlChar\fP * MleWin32Path::getURL () const\fR [virtual]\fP"
+
+.PP
+Get URL in cross platform format\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A constant character string is returned\&. The url in cross platform format\&. This is a pointer to internal data structures, and so should not be changed or held on to for long\&. 
+.RE
+.PP
+
+.PP
+Implements \fBMlePath\fP\&.
+.SS "virtual \fBMlBoolean\fP MleWin32Path::isAbsolutePath ()\fR [virtual]\fP"
+
+.PP
+Determine whether the path is an absolute path or not\&. 
+.PP
+\fBReturns\fP
+.RS 4
+TRUE is returned if the path is an absolute one\&. Otherwise, FALSE will be returned\&. 
+.RE
+.PP
+
+.PP
+Implements \fBMlePath\fP\&.
+.SS "void MleWin32Path::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleWin32Path::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleWin32Path::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleWin32Path::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "virtual \fBMlResult\fP MleWin32Path::setPath (const \fBMlChar\fP * path)\fR [virtual]\fP"
+
+.PP
+Set path in cross platform format\&. Cross platform format is similar to unix style format, with the following modifications
+.PP
+All absolute paths start with at least one '/'\&. On Win32, other drives are reffered to via ' //x/' where x is the drive letter\&. 
+.br
+ On the Mac, volumes are referenced via ' //volume/'\&. 
+.br
+.PP
+Relative paths may begin with a single '\&./' to reference the current working directory, or a sequence of '\&.\&./' to reference parent directories\&. After the '\&./' or '\&.\&./'s, the path must consist of printable ascii path components (excluding the '/', '\\', ':', '*', and '?' characters and must not contain solely '\&.' or '\&.\&.') separated by '/' characters\&. Relative paths are stored in relative form, and are not resolved against the current working directory when the path is set or retrieved\&. It is the responsibility of the user to resolve a relative path to an absolute path (possibly using AptPath utilities to do so)\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIpath\fP The path in cross platform format
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+An AptResult is returned\&. MLE_S_OK is returned if the path is successfully set\&. 
+.br
+ MLE_E_UTILLIB_BADFORMAT is returned if the path parameter can't be parsed 
+.RE
+.PP
+
+.PP
+Implements \fBMlePath\fP\&.
+.SS "virtual \fBMlResult\fP MleWin32Path::setPlatformPath (const \fBMlChar\fP * platformPath)\fR [virtual]\fP"
+
+.PP
+Set path in platform specific format\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIplatformPath\fP The path in platform specific format
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+An AptResult is returned\&. MLE_S_OK is returned if the path is successfully set\&. 
+.br
+ MLE_E_UTILLIB_BADFORMAT is returned if the platformPath parameter can't be parsed for this platform\&. 
+.RE
+.PP
+
+.PP
+Implements \fBMlePath\fP\&.
+.SH "Member Data Documentation"
+.PP 
+.SS "\fBMlChar\fP* MleWin32Path::m_Path\fR [protected]\fP"
+
+.PP
+The path\&. 
+.SS "\fBMlChar\fP* MleWin32Path::m_PlatformPath\fR [protected]\fP"
+
+.PP
+A pointer to the platform path\&. 
+.SS "\fBMlChar\fP* MleWin32Path::m_URL\fR [protected]\fP"
+
+.PP
+The Universal Resource Locator\&. 
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

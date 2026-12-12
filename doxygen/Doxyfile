@@ -1,0 +1,52 @@
+# Doxygen configuration of the mle-core-util API pages. Run generate.sh, which
+# sets MLUTIL_SRC (the util directory of a checkout of the sources) and runs
+# doxygen from the root of the gh-pages branch.
+
+PROJECT_NAME           = "mle-core-util"
+PROJECT_BRIEF          = "Magic Lantern Core Utility Library API"
+PROJECT_NUMBER         = 1.0.0
+
+# The headers that are installed: the common and the Linux ones, and the two
+# that Windows adds. Windows has its own mlPlatformDefs.h, which is left out.
+INPUT                  = doxygen/overview.md \
+                         $(MLUTIL_SRC)/common/include/mle \
+                         $(MLUTIL_SRC)/linux/include/mle \
+                         $(MLUTIL_SRC)/win32/include/mle/MleWin32Path.h \
+                         $(MLUTIL_SRC)/win32/include/mle/mlGetopt.h
+STRIP_FROM_PATH        = . \
+                         $(MLUTIL_SRC)/common/include \
+                         $(MLUTIL_SRC)/linux/include \
+                         $(MLUTIL_SRC)/win32/include
+USE_MDFILE_AS_MAINPAGE = doxygen/overview.md
+
+# Document everything that the headers declare, whether it has a comment or not.
+EXTRACT_ALL            = YES
+JAVADOC_AUTOBRIEF      = YES
+
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
+# MLE_DEBUG: include what only a Debug build declares.
+PREDEFINED             = __linux__ \
+                         __cplusplus \
+                         MLE_DEBUG \
+                         MLE_UTIL_API= \
+                         MLE_CORE_API= \
+                         MLE_CORE_MIN_API= \
+                         MLE_CORE_EXPORT=
+
+OUTPUT_DIRECTORY       = .
+GENERATE_HTML          = YES
+HTML_OUTPUT            = .
+GENERATE_TREEVIEW      = YES
+SEARCHENGINE           = YES
+
+GENERATE_MAN           = YES
+MAN_OUTPUT             = man
+MAN_EXTENSION          = .3
+# A page for each function and member, such as "man mlUnique".
+MAN_LINKS              = YES
+
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO
+QUIET                  = YES

@@ -1,0 +1,201 @@
+.TH "MleDSOLoader" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDSOLoader \- This class is used to load modules such as DSOs on the Linux platform and DLLs on the Windows platforms\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <MleDsoLoader\&.h>\fP
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleDSOLoader\fP (void)"
+.br
+.RI "Default constructor\&. "
+.ti -1c
+.RI "\fBMleDSOLoader\fP (void *initData)"
+.br
+.RI "A constructor that specifies initialization data\&. "
+.ti -1c
+.RI "\fB~MleDSOLoader\fP ()"
+.br
+.RI "The destructor\&. "
+.ti -1c
+.RI "void \fBsetSearchList\fP (char **pathlist)"
+.br
+.RI "Directory management\&. "
+.ti -1c
+.RI "int \fBloadClass\fP (const char *classname, const char *prefix=\fBNULL\fP)"
+.br
+.RI "Load a Magic Lantern class and initialize it\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+.SS "Static Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "static void * \fBloadFile\fP (const char *filename, char **pathlist=\fBNULL\fP)"
+.br
+.RI "Load a dynamically loadable module\&. "
+.in -1c
+.SS "Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "void * \fBm_initData\fP"
+.br
+.RI "Initialization data for the DSOs\&. "
+.in -1c
+.SS "Static Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "static \fBMleDSOEntry\fP * \fBm_dsoList\fP"
+.br
+.RI "Pointer to linked list of open DSOs\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This class is used to load modules such as DSOs on the Linux platform and DLLs on the Windows platforms\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleDSOLoader::MleDSOLoader (void)"
+
+.PP
+Default constructor\&. 
+.SS "MleDSOLoader::MleDSOLoader (void * initData)"
+
+.PP
+A constructor that specifies initialization data\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIinitData\fP A pointer to initialization data to register with the DSO\&. 
+.RE
+.PP
+
+.SS "MleDSOLoader::~MleDSOLoader ()"
+
+.PP
+The destructor\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "int MleDSOLoader::loadClass (const char * classname, const char * prefix = \fR\fBNULL\fP\fP)"
+
+.PP
+Load a Magic Lantern class and initialize it\&. \fBloadClass()\fP tries to find an initClass() method, loading a new DSO if necessary, and runs it to initialize the new class\&. Nonzero is returned if this could not be done\&. The arguments are the classname and an optional system prefix\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIclassname\fP A pointer to a character string representing the name of the class to load\&. 
+.br
+\fIprefix\fP A pointer to a character string identifying the system prefix\&. 
+.RE
+.PP
+
+.SS "static void * MleDSOLoader::loadFile (const char * filename, char ** pathlist = \fR\fBNULL\fP\fP)\fR [static]\fP"
+
+.PP
+Load a dynamically loadable module\&. \fBloadFile()\fP opens a new DSO and adds it to the list of currently loaded DSOs\&. Future calls to \fBloadClass()\fP will search through previously opened DSOs before opening new ones\&. It returns a handle to the loaded DSO, or NULL if unsuccessful\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIfilename\fP A pointer to a character string representing the name of the DSO to load\&. 
+.br
+\fIpathlist\fP A pointer to an array of directory paths to search\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A handle to the loaded DSO is returned\&. NULL will be returned if the call is unsuccessful\&. 
+.RE
+.PP
+
+.SS "void MleDSOLoader::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleDSOLoader::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleDSOLoader::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleDSOLoader::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void MleDSOLoader::setSearchList (char ** pathlist)"
+
+.PP
+Directory management\&. \fBsetSearchList()\fP sets an array of directories to search for DSOs for files without complete path specifications\&. If this is not called or NULL is passed, the internal default path will be used\&. The argument is an array of strings that are directories (each should end with a '/'), terminated with a NULL pointer\&. The constructed paths are passed through mleExpandFilename(), so environment variables and '~' notation is allowed\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIpathlist\fP A pointer to an array of directory paths\&. 
+.RE
+.PP
+
+.SH "Member Data Documentation"
+.PP 
+.SS "\fBMleDSOEntry\fP* MleDSOLoader::m_dsoList\fR [static]\fP, \fR [protected]\fP"
+
+.PP
+Pointer to linked list of open DSOs\&. 
+.SS "void* MleDSOLoader::m_initData\fR [protected]\fP"
+
+.PP
+Initialization data for the DSOs\&. 
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

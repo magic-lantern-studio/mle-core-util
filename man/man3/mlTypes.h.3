@@ -1,0 +1,555 @@
+.TH "mle/mlTypes.h" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+mle/mlTypes.h \- This file contains the data types and macro constants defined for Magic Lantern\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+\fR#include <sys/types\&.h>\fP
+.br
+\fR#include <stdio\&.h>\fP
+.br
+\fR#include <stdlib\&.h>\fP
+.br
+\fR#include <limits\&.h>\fP
+.br
+\fR#include <float\&.h>\fP
+.br
+\fR#include <math\&.h>\fP
+.br
+
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBML_UBYTE_MIN\fP   0"
+.br
+.RI "Minimal 8-bit unsigned value\&. "
+.ti -1c
+.RI "#define \fBML_UBYTE_MAX\fP   UCHAR_MAX"
+.br
+.RI "Maximum 8-bit unsigned value\&. "
+.ti -1c
+.RI "#define \fBML_UINT16_MIN\fP   0"
+.br
+.RI "Minimal 16-bit unsigned value\&. "
+.ti -1c
+.RI "#define \fBML_UINT16_MAX\fP   USHRT_MAX"
+.br
+.RI "Maximum 16-bit unsigned value\&. "
+.ti -1c
+.RI "#define \fBML_UINT32_MIN\fP   0"
+.br
+.RI "Minimal 32-bit unsigned value\&. "
+.ti -1c
+.RI "#define \fBML_UINT32_MAX\fP   ULONG_MAX"
+.br
+.RI "Maximum 32-bit unsigned value\&. "
+.ti -1c
+.RI "#define \fBML_UINT64_MIN\fP   0"
+.br
+.RI "Minimal 64-bit unsigned value\&. "
+.ti -1c
+.RI "#define \fBML_UINT64_MAX\fP   ULONG_MAX"
+.br
+.RI "Maximum 64-bit unsigned value\&. "
+.ti -1c
+.RI "#define \fBML_SBYTE_MIN\fP   SCHAR_MIN"
+.br
+.RI "Minimal 8-bit signed value\&. "
+.ti -1c
+.RI "#define \fBML_SBYTE_MAX\fP   SCHAR_MAX"
+.br
+.RI "Maximum 8-bit signed value\&. "
+.ti -1c
+.RI "#define \fBML_SINT16_MIN\fP   SHRT_MIN"
+.br
+.RI "Minimal 16-bit signed value\&. "
+.ti -1c
+.RI "#define \fBML_SINT16_MAX\fP   SHRT_MAX"
+.br
+.RI "Maximum 16-bit unsigned value\&. "
+.ti -1c
+.RI "#define \fBML_SINT32_MIN\fP   LONG_MIN"
+.br
+.RI "Minimal 32-bit signed value\&. "
+.ti -1c
+.RI "#define \fBML_SINT32_MAX\fP   LONG_MAX"
+.br
+.RI "Maximum 32-bit unsigned value\&. "
+.ti -1c
+.RI "#define \fBML_SINT64_MIN\fP   LONG_MIN"
+.br
+.RI "Minimal 64-bit signed value\&. "
+.ti -1c
+.RI "#define \fBML_SINT64_MAX\fP   LONG_MAX"
+.br
+.RI "Maximum 64-bit unsigned value\&. "
+.ti -1c
+.RI "#define \fBML_FLOAT_MIN\fP   FLT_MIN"
+.br
+.RI "Minimal single precision floating-point value\&. "
+.ti -1c
+.RI "#define \fBML_FLOAT_MAX\fP   FLT_MAX"
+.br
+.RI "Maximum single precision floating-point value\&. "
+.ti -1c
+.RI "#define \fBML_DOUBLE_MIN\fP   DBL_MIN"
+.br
+.RI "Minimal double precision floating-point value\&. "
+.ti -1c
+.RI "#define \fBML_DOUBLE_MAX\fP   DBL_MAX"
+.br
+.RI "Maximum double precision floating-point value\&. "
+.ti -1c
+.RI "#define \fBNULL\fP   0"
+.br
+.RI "Magic Lantern Macro Constant NULL\&. "
+.ti -1c
+.RI "#define \fBFALSE\fP   0"
+.br
+.RI "Magic Lantern Macro Constant FALSE\&. "
+.ti -1c
+.RI "#define \fBFalse\fP   0"
+.br
+.ti -1c
+.RI "#define \fBTRUE\fP   1"
+.br
+.RI "Magic Lantern Macro Constant TRUE\&. "
+.ti -1c
+.RI "#define \fBTrue\fP   1"
+.br
+.ti -1c
+.RI "#define \fB_ML_SZLONG\fP   64"
+.br
+.ti -1c
+.RI "#define \fBML_FALSE\fP   0"
+.br
+.RI "Magic Lantern FALSE macro - binary state 0\&. "
+.ti -1c
+.RI "#define \fBML_NO\fP   0"
+.br
+.RI "Magic Lantern NO macro - binary state 0\&. "
+.ti -1c
+.RI "#define \fBML_NOTOK\fP   0"
+.br
+.RI "Magic Lantern NOTOK macro - binary state 0\&. "
+.ti -1c
+.RI "#define \fBML_TRUE\fP   1"
+.br
+.RI "Magic Lantern TRUE macro - binary state 1\&. "
+.ti -1c
+.RI "#define \fBML_YES\fP   1"
+.br
+.RI "Magic Lantern YES macro - binary state 1\&. "
+.ti -1c
+.RI "#define \fBML_OK\fP   1"
+.br
+.RI "Magic Lantern OK macro - binary state 1\&. "
+.ti -1c
+.RI "#define \fBML_DEBUG_OUTPUT_FILE\fP   stdout"
+.br
+.RI "This is the file on which debugging information is displayed\&. "
+.ti -1c
+.RI "#define \fBML_ERROR_OUTPUT_FILE\fP   stdout"
+.br
+.RI "This is the file on which error information is displayed\&. "
+.ti -1c
+.RI "#define \fBML_DEBUG_OUTPUT_STREAM\fP   cout"
+.br
+.RI "This is the ostream on which debugging information is displayed\&. "
+.ti -1c
+.RI "#define \fBML_ERROR_OUTPUT_STREAM\fP   cout"
+.br
+.RI "This is the ostream on which error information is displayed\&. "
+.ti -1c
+.RI "#define \fBEXTERN\fP   extern 'C'"
+.br
+.in -1c
+.SS "Typedefs"
+
+.in +1c
+.ti -1c
+.RI "typedef unsigned char \fBubyte_t\fP"
+.br
+.RI "8-bit unsigned type\&. "
+.ti -1c
+.RI "typedef unsigned char \fBuchar_t\fP"
+.br
+.RI "8-bit unsigned type\&. "
+.ti -1c
+.RI "typedef unsigned short \fBushort_t\fP"
+.br
+.RI "16-bit unsigned type\&. "
+.ti -1c
+.RI "typedef u_int32_t \fBuint_t\fP"
+.br
+.RI "32-bit unsigned type\&. "
+.ti -1c
+.RI "typedef u_int64_t \fBuintd_t\fP"
+.br
+.RI "64-bit unsigned type\&. "
+.ti -1c
+.RI "typedef signed char \fBbyte_t\fP"
+.br
+.RI "8-bit signed type\&. "
+.ti -1c
+.RI "typedef signed char \fBchar_t\fP"
+.br
+.ti -1c
+.RI "typedef signed short \fBshort_t\fP"
+.br
+.RI "16-bit signed type\&. "
+.ti -1c
+.RI "typedef int32_t \fBint_t\fP"
+.br
+.RI "32-bit unsigned type\&. "
+.ti -1c
+.RI "typedef int64_t \fBintd_t\fP"
+.br
+.RI "64-bit unsigned type\&. "
+.ti -1c
+.RI "typedef \fBubyte_t\fP \fBMlByte\fP"
+.br
+.RI "Magic Lantern byte data type\&. "
+.ti -1c
+.RI "typedef \fBuchar_t\fP \fBMlUChar\fP"
+.br
+.RI "Magic Lantern unsigned char data type\&. "
+.ti -1c
+.RI "typedef \fBushort_t\fP \fBMlUShort\fP"
+.br
+.RI "Magic Lantern unsigned short data type\&. "
+.ti -1c
+.RI "typedef \fBuint_t\fP \fBMlUInt\fP"
+.br
+.RI "Magic Lantern unsigned integer data type\&. "
+.ti -1c
+.RI "typedef \fBuintd_t\fP \fBMlULong\fP"
+.br
+.RI "Magic Lantern unsigned long data type\&. "
+.ti -1c
+.RI "typedef \fBchar_t\fP \fBMlChar\fP"
+.br
+.RI "Magic Lantern signed char data type\&. "
+.ti -1c
+.RI "typedef \fBshort_t\fP \fBMlShort\fP"
+.br
+.RI "Magic Lantern signed short data type\&. "
+.ti -1c
+.RI "typedef \fBint_t\fP \fBMlInt\fP"
+.br
+.RI "Magic Lantern signed integer data type\&. "
+.ti -1c
+.RI "typedef \fBintd_t\fP \fBMlLong\fP"
+.br
+.RI "Magic Lantern signed long data type\&. "
+.ti -1c
+.RI "typedef float_t \fBMlFloat\fP"
+.br
+.RI "Magic Lantern floating-point precision data type\&. "
+.ti -1c
+.RI "typedef double_t \fBMlDouble\fP"
+.br
+.RI "Magic Lantern double precision data type\&. "
+.ti -1c
+.RI "typedef \fBMlFloat\fP \fBMlFloatVec3\fP[3]"
+.br
+.RI "Magic Lantern 3 element vector\&. "
+.ti -1c
+.RI "typedef \fBMlFloat\fP \fBMlFloatVec4\fP[4]"
+.br
+.RI "Magic Lantern 4 element vector\&. "
+.ti -1c
+.RI "typedef \fBMlFloat\fP \fBMlVec3\fP[3]"
+.br
+.RI "Magic Lantern 3 element vector\&. "
+.ti -1c
+.RI "typedef \fBMlFloat\fP \fBMlVec4\fP[4]"
+.br
+.RI "Magic Lantern 4 element vector\&. "
+.ti -1c
+.RI "typedef \fBMlFloat\fP \fBMlMatrix\fP[4][4]"
+.br
+.RI "Magic Lantern 4x4 matrix\&. "
+.ti -1c
+.RI "typedef \fBMlFloat\fP \fBMlQuat\fP[4]"
+.br
+.RI "Magic Lantern quaternion\&. "
+.ti -1c
+.RI "typedef \fBMlQuat\fP \fBMlOrient\fP"
+.br
+.RI "Magic Lantern orientation\&. "
+.ti -1c
+.RI "typedef unsigned short \fBMlBoolean\fP"
+.br
+.RI "Magic Lantern Data Type MleBoolean\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This file contains the data types and macro constants defined for Magic Lantern\&. 
+
+It is designed to be shared by both C and C++ programs\&. 
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define _ML_SZLONG   64"
+
+.SS "#define EXTERN   extern 'C'"
+
+.SS "#define FALSE   0"
+
+.PP
+Magic Lantern Macro Constant FALSE\&. This can be the value of a MlBoolean typed variable\&. 
+.SS "#define False   0"
+
+.SS "#define ML_DEBUG_OUTPUT_FILE   stdout"
+
+.PP
+This is the file on which debugging information is displayed\&. 
+.SS "#define ML_DEBUG_OUTPUT_STREAM   cout"
+
+.PP
+This is the ostream on which debugging information is displayed\&. 
+.SS "#define ML_DOUBLE_MAX   DBL_MAX"
+
+.PP
+Maximum double precision floating-point value\&. 
+.SS "#define ML_DOUBLE_MIN   DBL_MIN"
+
+.PP
+Minimal double precision floating-point value\&. 
+.SS "#define ML_ERROR_OUTPUT_FILE   stdout"
+
+.PP
+This is the file on which error information is displayed\&. 
+.SS "#define ML_ERROR_OUTPUT_STREAM   cout"
+
+.PP
+This is the ostream on which error information is displayed\&. 
+.SS "#define ML_FALSE   0"
+
+.PP
+Magic Lantern FALSE macro - binary state 0\&. 
+.SS "#define ML_FLOAT_MAX   FLT_MAX"
+
+.PP
+Maximum single precision floating-point value\&. 
+.SS "#define ML_FLOAT_MIN   FLT_MIN"
+
+.PP
+Minimal single precision floating-point value\&. 
+.SS "#define ML_NO   0"
+
+.PP
+Magic Lantern NO macro - binary state 0\&. 
+.SS "#define ML_NOTOK   0"
+
+.PP
+Magic Lantern NOTOK macro - binary state 0\&. 
+.SS "#define ML_OK   1"
+
+.PP
+Magic Lantern OK macro - binary state 1\&. 
+.SS "#define ML_SBYTE_MAX   SCHAR_MAX"
+
+.PP
+Maximum 8-bit signed value\&. 
+.SS "#define ML_SBYTE_MIN   SCHAR_MIN"
+
+.PP
+Minimal 8-bit signed value\&. 
+.SS "#define ML_SINT16_MAX   SHRT_MAX"
+
+.PP
+Maximum 16-bit unsigned value\&. 
+.SS "#define ML_SINT16_MIN   SHRT_MIN"
+
+.PP
+Minimal 16-bit signed value\&. 
+.SS "#define ML_SINT32_MAX   LONG_MAX"
+
+.PP
+Maximum 32-bit unsigned value\&. 
+.SS "#define ML_SINT32_MIN   LONG_MIN"
+
+.PP
+Minimal 32-bit signed value\&. 
+.SS "#define ML_SINT64_MAX   LONG_MAX"
+
+.PP
+Maximum 64-bit unsigned value\&. 
+.SS "#define ML_SINT64_MIN   LONG_MIN"
+
+.PP
+Minimal 64-bit signed value\&. 
+.SS "#define ML_TRUE   1"
+
+.PP
+Magic Lantern TRUE macro - binary state 1\&. 
+.SS "#define ML_UBYTE_MAX   UCHAR_MAX"
+
+.PP
+Maximum 8-bit unsigned value\&. 
+.SS "#define ML_UBYTE_MIN   0"
+
+.PP
+Minimal 8-bit unsigned value\&. 
+.SS "#define ML_UINT16_MAX   USHRT_MAX"
+
+.PP
+Maximum 16-bit unsigned value\&. 
+.SS "#define ML_UINT16_MIN   0"
+
+.PP
+Minimal 16-bit unsigned value\&. 
+.SS "#define ML_UINT32_MAX   ULONG_MAX"
+
+.PP
+Maximum 32-bit unsigned value\&. 
+.SS "#define ML_UINT32_MIN   0"
+
+.PP
+Minimal 32-bit unsigned value\&. 
+.SS "#define ML_UINT64_MAX   ULONG_MAX"
+
+.PP
+Maximum 64-bit unsigned value\&. 
+.SS "#define ML_UINT64_MIN   0"
+
+.PP
+Minimal 64-bit unsigned value\&. 
+.SS "#define ML_YES   1"
+
+.PP
+Magic Lantern YES macro - binary state 1\&. 
+.SS "#define NULL   0"
+
+.PP
+Magic Lantern Macro Constant NULL\&. 
+.SS "#define TRUE   1"
+
+.PP
+Magic Lantern Macro Constant TRUE\&. This can be the value of a MlBoolean typed variable\&. 
+.SS "#define True   1"
+
+.SH "Typedef Documentation"
+.PP 
+.SS "typedef signed char \fBbyte_t\fP"
+
+.PP
+8-bit signed type\&. 
+.SS "typedef signed char \fBchar_t\fP"
+
+.SS "typedef int32_t \fBint_t\fP"
+
+.PP
+32-bit unsigned type\&. 
+.SS "typedef int64_t \fBintd_t\fP"
+
+.PP
+64-bit unsigned type\&. 
+.SS "typedef unsigned short \fBMlBoolean\fP"
+
+.PP
+Magic Lantern Data Type MleBoolean\&. MlBoolean is used to designate a Magic Lantern boolean flag\&. MlBoolean can be either TRUE or FALSE 
+.SS "typedef \fBubyte_t\fP \fBMlByte\fP"
+
+.PP
+Magic Lantern byte data type\&. 
+.SS "typedef \fBchar_t\fP \fBMlChar\fP"
+
+.PP
+Magic Lantern signed char data type\&. 
+.SS "typedef double_t \fBMlDouble\fP"
+
+.PP
+Magic Lantern double precision data type\&. 
+.SS "typedef float_t \fBMlFloat\fP"
+
+.PP
+Magic Lantern floating-point precision data type\&. 
+.SS "typedef \fBMlFloat\fP MlFloatVec3[3]"
+
+.PP
+Magic Lantern 3 element vector\&. 
+.SS "typedef \fBMlFloat\fP MlFloatVec4[4]"
+
+.PP
+Magic Lantern 4 element vector\&. 
+.SS "typedef \fBint_t\fP \fBMlInt\fP"
+
+.PP
+Magic Lantern signed integer data type\&. 
+.SS "typedef \fBintd_t\fP \fBMlLong\fP"
+
+.PP
+Magic Lantern signed long data type\&. 
+.SS "typedef \fBMlFloat\fP MlMatrix[4][4]"
+
+.PP
+Magic Lantern 4x4 matrix\&. 
+.SS "typedef \fBMlQuat\fP \fBMlOrient\fP"
+
+.PP
+Magic Lantern orientation\&. 
+.SS "typedef \fBMlFloat\fP MlQuat[4]"
+
+.PP
+Magic Lantern quaternion\&. 
+.SS "typedef \fBshort_t\fP \fBMlShort\fP"
+
+.PP
+Magic Lantern signed short data type\&. 
+.SS "typedef \fBuchar_t\fP \fBMlUChar\fP"
+
+.PP
+Magic Lantern unsigned char data type\&. 
+.SS "typedef \fBuint_t\fP \fBMlUInt\fP"
+
+.PP
+Magic Lantern unsigned integer data type\&. 
+.SS "typedef \fBuintd_t\fP \fBMlULong\fP"
+
+.PP
+Magic Lantern unsigned long data type\&. 
+.SS "typedef \fBushort_t\fP \fBMlUShort\fP"
+
+.PP
+Magic Lantern unsigned short data type\&. 
+.SS "typedef \fBMlFloat\fP MlVec3[3]"
+
+.PP
+Magic Lantern 3 element vector\&. 
+.SS "typedef \fBMlFloat\fP MlVec4[4]"
+
+.PP
+Magic Lantern 4 element vector\&. 
+.SS "typedef signed short \fBshort_t\fP"
+
+.PP
+16-bit signed type\&. 
+.SS "typedef unsigned char \fBubyte_t\fP"
+
+.PP
+8-bit unsigned type\&. 
+.SS "typedef unsigned char \fBuchar_t\fP"
+
+.PP
+8-bit unsigned type\&. 
+.SS "typedef u_int32_t \fBuint_t\fP"
+
+.PP
+32-bit unsigned type\&. 
+.SS "typedef u_int64_t \fBuintd_t\fP"
+
+.PP
+64-bit unsigned type\&. 
+.SS "typedef unsigned short \fBushort_t\fP"
+
+.PP
+16-bit unsigned type\&. 
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

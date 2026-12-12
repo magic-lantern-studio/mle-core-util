@@ -1,0 +1,80 @@
+.TH "_MleLogFileP" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+_MleLogFileP \- A private data structure for MleLogFile\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <mlLogFile\&.h>\fP
+.SS "Public Attributes"
+
+.in +1c
+.ti -1c
+.RI "\fBMlBoolean\fP \fBm_isOpen\fP"
+.br
+.RI "Flag indicating whether log is open\&. "
+.ti -1c
+.RI "char * \fBm_name\fP"
+.br
+.RI "Name of log item\&. "
+.ti -1c
+.RI "char * \fBm_tag\fP"
+.br
+.RI "Tag for log item\&. "
+.ti -1c
+.RI "char * \fBm_directory\fP"
+.br
+.RI "Directory where log file is created/opened\&. "
+.ti -1c
+.RI "char * \fBm_category\fP"
+.br
+.RI "Category/class of log item\&. "
+.ti -1c
+.RI "int \fBm_fd\fP"
+.br
+.RI "File descriptor for log file\&. "
+.ti -1c
+.RI "pid_t \fBm_pid\fP"
+.br
+.RI "Process id which is logging file\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+A private data structure for MleLogFile\&. 
+.SH "Member Data Documentation"
+.PP 
+.SS "char* _MleLogFileP::m_category"
+
+.PP
+Category/class of log item\&. 
+.SS "char* _MleLogFileP::m_directory"
+
+.PP
+Directory where log file is created/opened\&. 
+.SS "int _MleLogFileP::m_fd"
+
+.PP
+File descriptor for log file\&. 
+.SS "\fBMlBoolean\fP _MleLogFileP::m_isOpen"
+
+.PP
+Flag indicating whether log is open\&. 
+.SS "char* _MleLogFileP::m_name"
+
+.PP
+Name of log item\&. 
+.SS "pid_t _MleLogFileP::m_pid"
+
+.PP
+Process id which is logging file\&. 
+.SS "char* _MleLogFileP::m_tag"
+
+.PP
+Tag for log item\&. 
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

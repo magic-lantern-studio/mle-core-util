@@ -1,0 +1,199 @@
+.TH "MleTemplate" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleTemplate \- This class holds information about a template file\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <MleTemplate\&.h>\fP
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleTemplate\fP ()"
+.br
+.RI "The default constructor simply initializes the class\&. "
+.ti -1c
+.RI "virtual \fB~MleTemplate\fP ()"
+.br
+.RI "The destructor tears down the object, freeing storage as it goes\&. "
+.ti -1c
+.RI "virtual int \fBread\fP (FILE *fd)"
+.br
+.RI "The read function reads in the contents of a file into internal storage for future use\&. "
+.ti -1c
+.RI "virtual int \fBread\fP (char *filename)"
+.br
+.RI "The read function reads in the contents of a file into internal storage for future use\&. "
+.ti -1c
+.RI "void \fBsetGlobalBindings\fP (\fBMleTemplateBindings\fP *bindings)"
+.br
+.RI "Set the global bindings for the template\&. "
+.ti -1c
+.RI "void \fBdump\fP (FILE *fd, int tab=0)"
+.br
+.in -1c
+.SS "Protected Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleTemplateSection\fP * \fBlookupSection\fP (const char *sectionName)"
+.br
+.RI "Find the template section corresponding to the specified name\&. "
+.ti -1c
+.RI "void \fBappendSection\fP (\fBMleTemplateSection\fP *section)"
+.br
+.RI "Append a template section to the collection of sections\&. "
+.in -1c
+.SS "Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "\fBMleTemplateSection\fP * \fBm_sectionHead\fP"
+.br
+.RI "The head of the template section list\&. "
+.ti -1c
+.RI "\fBMleTemplateSection\fP * \fBm_sectionTail\fP"
+.br
+.RI "The tail of the template section list\&. "
+.ti -1c
+.RI "\fBMleTemplateBindings\fP * \fBm_globalBindings\fP"
+.br
+.RI "The global template bindings\&. "
+.in -1c
+.SS "Friends"
+
+.in +1c
+.ti -1c
+.RI "class \fBMleTemplateProcess\fP"
+.br
+.in -1c
+.SH "Detailed Description"
+.PP 
+This class holds information about a template file\&. 
+
+The template/macro processor classes are for processing a file containing 'boilerplate' code and macros\&. The file can be separated into sections, each beginning with a line of the form: 
+.PP
+\fB%SECTION_NAME\fP 
+.PP
+The usage is roughly as follows: 
+.PP
+.PD 0
+.IP "1." 4
+Create a \fBMleTemplate\fP object for a template file and call the \fBread()\fP function\&. This brings the file into memory and separates the sections\&.  
+.IP "2." 4
+Create a \fBMleTemplateBindings\fP table that maps names to values, describing the macro expansions you want\&. There can be a 'global' bindings table that applies to all sections in the template, and a 'local' one that applies only to the section being processed\&.  
+.IP "3." 4
+Bundle the \fBMleTemplate\fP and \fBMleTemplateBindings\fP objects into a \fBMleTemplateProcess\fP object and then call the go() function on the \fBMleTemplateProcess\fP object\&.  
+.PP
+.PP
+Macros can be bound to callbacks, and go() invokes the callback with the \fBMleTemplateProcess\fP object as the first argument\&. This allows the callback to recursively process a different section by creating a new \fBMleTemplateProcess\fP object to reference a different section\&. See the constructor for \fBMleTemplateProcess\fP for details\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleTemplate::MleTemplate ()"
+
+.PP
+The default constructor simply initializes the class\&. 
+.SS "virtual MleTemplate::~MleTemplate ()\fR [virtual]\fP"
+
+.PP
+The destructor tears down the object, freeing storage as it goes\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "void MleTemplate::appendSection (\fBMleTemplateSection\fP * section)\fR [protected]\fP"
+
+.PP
+Append a template section to the collection of sections\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIsection\fP The section to append\&. 
+.RE
+.PP
+
+.SS "void MleTemplate::dump (FILE * fd, int tab = \fR0\fP)"
+
+.SS "\fBMleTemplateSection\fP * MleTemplate::lookupSection (const char * sectionName)\fR [protected]\fP"
+
+.PP
+Find the template section corresponding to the specified name\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIsectionName\fP The name of the template section to find\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to the found template section is returned\&. \fBNULL\fP will be returned if the section can not be found\&. 
+.RE
+.PP
+
+.SS "virtual int MleTemplate::read (char * filename)\fR [virtual]\fP"
+
+.PP
+The read function reads in the contents of a file into internal storage for future use\&. This \fBread()\fP takes the file name as an argument\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIfilename\fP The name of the tempate file to read\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+An integer is returned indicating success or failure\&. If zero (0) is returned, then the file was successfully read\&. A non-zero return value will occur if the file was not successfully read\&. 
+.RE
+.PP
+
+.SS "virtual int MleTemplate::read (FILE * fd)\fR [virtual]\fP"
+
+.PP
+The read function reads in the contents of a file into internal storage for future use\&. This \fBread()\fP takes the file pointer as an argument\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIfd\fP A FILE pointer specifying the template file to read\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+An integer is returned indicating success or failure\&. If zero (0) is returned, then the file was successfully read\&. A non-zero return value will occur if the file was not successfully read\&. 
+.RE
+.PP
+
+.SS "void MleTemplate::setGlobalBindings (\fBMleTemplateBindings\fP * bindings)"
+
+.PP
+Set the global bindings for the template\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIbindings\fP A pointer to the global template bindings\&. 
+.RE
+.PP
+
+.SH "Friends And Related Symbol Documentation"
+.PP 
+.SS "friend class \fBMleTemplateProcess\fP\fR [friend]\fP"
+
+.SH "Member Data Documentation"
+.PP 
+.SS "\fBMleTemplateBindings\fP* MleTemplate::m_globalBindings\fR [protected]\fP"
+
+.PP
+The global template bindings\&. 
+.SS "\fBMleTemplateSection\fP* MleTemplate::m_sectionHead\fR [protected]\fP"
+
+.PP
+The head of the template section list\&. 
+.SS "\fBMleTemplateSection\fP* MleTemplate::m_sectionTail\fR [protected]\fP"
+
+.PP
+The tail of the template section list\&. 
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

@@ -1,0 +1,395 @@
+.TH "mle/mlErrno.h" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+mle/mlErrno.h \- This file contains utilities for keeping track of Magic Lantern errors and return results\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+\fR#include <errno\&.h>\fP
+.br
+\fR#include 'mle/MleUtil\&.h'\fP
+.br
+
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBmlSetErrno\fP(value)   (\fBg_mlErrno\fP = value)"
+.br
+.RI "Set the errno value\&. "
+.ti -1c
+.RI "#define \fBmlGetErrno\fP()   (\fBg_mlErrno\fP)"
+.br
+.RI "Unset the errno value\&. "
+.ti -1c
+.RI "#define \fBMlNoErr\fP   0"
+.br
+.RI "Errno value for no error\&. "
+.ti -1c
+.RI "#define \fBMLE_S_OK\fP   \fBMlNoErr\fP"
+.br
+.RI "Errno value for success, or Ok\&. "
+.ti -1c
+.RI "#define \fBMLE_E_FAIL\fP   ~\fBMLE_S_OK\fP"
+.br
+.RI "Errno value for failure, or Fail\&. "
+.ti -1c
+.RI "#define \fBMLE_E_PLAYERLIB_BASE\fP   1"
+.br
+.RI "Base errno value for Runtime Player Library\&. "
+.ti -1c
+.RI "#define \fBMLE_E_EVMGR_FAILEDDISPATCH\fP   \fBMLE_E_PLAYERLIB_BASE\fP+1"
+.br
+.RI "Event Manager dispatch failed\&. "
+.ti -1c
+.RI "#define \fBMLE_E_EVMGR_DISABLEDDISPATCH\fP   \fBMLE_E_PLAYERLIB_BASE\fP+2"
+.br
+.RI "Event Manager dispatch disabled\&. "
+.ti -1c
+.RI "#define \fBMLE_E_EVMGR_FAILEDCALLBACK\fP   \fBMLE_E_PLAYERLIB_BASE\fP+3"
+.br
+.RI "Event Manager callback failed\&. "
+.ti -1c
+.RI "#define \fBMLE_E_DWPLIB_BASE\fP   512"
+.br
+.RI "Base errno for Digital Workprint Libary\&. "
+.ti -1c
+.RI "#define \fBMLE_E_DPPLIB_BASE\fP   1024"
+.br
+.RI "Base errno for Digital Playprint Libary\&. "
+.ti -1c
+.RI "#define \fBMLE_E_UTILLIB_BASE\fP   1536"
+.br
+.RI "Base errno for Core Foundation Libary\&. "
+.ti -1c
+.RI "#define \fBMLE_E_UTILLIB_BADFORMAT\fP   \fBMLE_E_UTILLIB_BASE\fP+1"
+.br
+.ti -1c
+.RI "#define \fBMLE_E_MASTERLIB_BASE\fP   2048"
+.br
+.RI "Base errno for Mastering Libary\&. "
+.ti -1c
+.RI "#define \fBMLE_E_MASTERLIB_BADTBLINDEX\fP   \fBMLE_E_MASTERLIB_BASE\fP+0"
+.br
+.RI "Mastering Library bad table index\&. "
+.ti -1c
+.RI "#define \fBMLE_E_MASTERLIB_NOACTORCLASS\fP   \fBMLE_E_MASTERLIB_BASE\fP+1"
+.br
+.RI "Mastering Library no actor class\&. "
+.ti -1c
+.RI "#define \fBMLE_E_MASTERLIB_NODELEGATECLASS\fP   \fBMLE_E_MASTERLIB_BASE\fP+2"
+.br
+.RI "Mastering Library no role class\&. "
+.ti -1c
+.RI "#define \fBMLE_E_MASTERLIB_NOFORUM\fP   \fBMLE_E_MASTERLIB_BASE\fP+3"
+.br
+.RI "Mastering Library no set\&. "
+.ti -1c
+.RI "#define \fBMLE_E_ATKLIB_BASE\fP   2560"
+.br
+.RI "Base errno for Authroing Toolkit\&. "
+.ti -1c
+.RI "#define \fBMLE_E_ATKLIB_CONNECTION_LOST\fP   \fBMLE_E_ATKLIB_BASE\fP+0"
+.br
+.RI "Authoring Toolkit connection lost\&. "
+.ti -1c
+.RI "#define \fBMLE_E_MATHLIB_BASE\fP   3072"
+.br
+.RI "Base errno for Math Libary\&. "
+.ti -1c
+.RI "#define \fBMLE_E_BEHAVIORLIB_BASE\fP   3584"
+.br
+.RI "Base errno for Behavior Libary\&. "
+.ti -1c
+.RI "#define \fBMLE_E_WEBIO_BASE\fP   4096"
+.br
+.RI "Base errno for Web IO\&. "
+.ti -1c
+.RI "#define \fBMLE_E_WEBIO_NOT_READY\fP   \fBMLE_E_WEBIO_BASE\fP+0"
+.br
+.RI "Web IO not ready\&. "
+.ti -1c
+.RI "#define \fBMLE_E_WEBIO_ERROR\fP   \fBMLE_E_WEBIO_BASE\fP+1"
+.br
+.RI "Web IO general error\&. "
+.ti -1c
+.RI "#define \fBMLE_E_WEBIO_FAILED_OPEN\fP   \fBMLE_E_WEBIO_BASE\fP+2"
+.br
+.RI "Web IO failed to open\&. "
+.ti -1c
+.RI "#define \fBMLE_E_WEBIO_FAILED_WRITE\fP   \fBMLE_E_WEBIO_BASE\fP+3"
+.br
+.RI "Web IO failed to write\&. "
+.ti -1c
+.RI "#define \fBMLE_E_WEBIO_FAILED_READ\fP   \fBMLE_E_WEBIO_BASE\fP+4"
+.br
+.RI "Web IO failed to read\&. "
+.ti -1c
+.RI "#define \fBMLE_E_WEBIO_BAD_SOCKET\fP   \fBMLE_E_WEBIO_BASE\fP+5"
+.br
+.RI "Web IO bad socket\&. "
+.ti -1c
+.RI "#define \fBMLE_E_WEBIO_BAD_STATE\fP   \fBMLE_E_WEBIO_BASE\fP+6"
+.br
+.RI "Web IO bad state\&. "
+.ti -1c
+.RI "#define \fBMLE_E_WEBIO_FAILED_READ_HEADERS\fP   \fBMLE_E_WEBIO_BASE\fP+7"
+.br
+.RI "Web IO failed to read headers\&. "
+.ti -1c
+.RI "#define \fBMLE_E_WEBIO_FAILED_READ_DATA\fP   \fBMLE_E_WEBIO_BASE\fP+8"
+.br
+.RI "Web IO failed to read data\&. "
+.ti -1c
+.RI "#define \fBMLE_E_ROLE_BASE\fP   4608"
+.br
+.RI "Base errno for Roles\&. "
+.ti -1c
+.RI "#define \fBMLE_E_ROLE_NO_ROOT\fP   \fBMLE_E_ROLE_BASE\fP+1"
+.br
+.RI "No root\&. "
+.ti -1c
+.RI "#define \fBMLE_E_ROLE_NO_MEDIA\fP   \fBMLE_E_ROLE_BASE\fP+2"
+.br
+.RI "No media\&. "
+.ti -1c
+.RI "#define \fBMLE_E_ROLE_MEDIA_LOAD_FAILED\fP   \fBMLE_E_ROLE_BASE\fP+3"
+.br
+.RI "Media failed to load\&. "
+.ti -1c
+.RI "#define \fBMLE_E_ACTOR_BASE\fP   5120"
+.br
+.RI "Base errno for Actors\&. "
+.ti -1c
+.RI "#define \fBMLE_E_ACTOR_NO_PROP_DATASET\fP   \fBMLE_E_ACTOR_BASE\fP + 1"
+.br
+.RI "No property data set\&. "
+.ti -1c
+.RI "#define \fBMLE_E_MASTERTOOLS_BASE\fP   10240"
+.br
+.RI "Base errno for Mastering Tools\&. "
+.ti -1c
+.RI "#define \fBMLE_E_AUTHORTOOLS_BASE\fP   11264"
+.br
+.RI "Base errno for Authoring Tools\&. "
+.in -1c
+.SS "Typedefs"
+
+.in +1c
+.ti -1c
+.RI "typedef unsigned short \fBMlErr\fP"
+.br
+.RI "Type definition for routines returning error values\&. "
+.ti -1c
+.RI "typedef unsigned short \fBMlResult\fP"
+.br
+.RI "Type definition for routines returning values\&. "
+.in -1c
+.SS "Variables"
+
+.in +1c
+.ti -1c
+.RI "unsigned short \fBg_mlErrno\fP"
+.br
+.RI "Global variable for holding the last error\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This file contains utilities for keeping track of Magic Lantern errors and return results\&. 
+
+It is designed to be shared by both C and C++ programs\&. 
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define MLE_E_ACTOR_BASE   5120"
+
+.PP
+Base errno for Actors\&. 
+.SS "#define MLE_E_ACTOR_NO_PROP_DATASET   \fBMLE_E_ACTOR_BASE\fP + 1"
+
+.PP
+No property data set\&. 
+.SS "#define MLE_E_ATKLIB_BASE   2560"
+
+.PP
+Base errno for Authroing Toolkit\&. 
+.SS "#define MLE_E_ATKLIB_CONNECTION_LOST   \fBMLE_E_ATKLIB_BASE\fP+0"
+
+.PP
+Authoring Toolkit connection lost\&. 
+.SS "#define MLE_E_AUTHORTOOLS_BASE   11264"
+
+.PP
+Base errno for Authoring Tools\&. 
+.SS "#define MLE_E_BEHAVIORLIB_BASE   3584"
+
+.PP
+Base errno for Behavior Libary\&. 
+.SS "#define MLE_E_DPPLIB_BASE   1024"
+
+.PP
+Base errno for Digital Playprint Libary\&. 
+.SS "#define MLE_E_DWPLIB_BASE   512"
+
+.PP
+Base errno for Digital Workprint Libary\&. 
+.SS "#define MLE_E_EVMGR_DISABLEDDISPATCH   \fBMLE_E_PLAYERLIB_BASE\fP+2"
+
+.PP
+Event Manager dispatch disabled\&. 
+.SS "#define MLE_E_EVMGR_FAILEDCALLBACK   \fBMLE_E_PLAYERLIB_BASE\fP+3"
+
+.PP
+Event Manager callback failed\&. 
+.SS "#define MLE_E_EVMGR_FAILEDDISPATCH   \fBMLE_E_PLAYERLIB_BASE\fP+1"
+
+.PP
+Event Manager dispatch failed\&. 
+.SS "#define MLE_E_FAIL   ~\fBMLE_S_OK\fP"
+
+.PP
+Errno value for failure, or Fail\&. 
+.SS "#define MLE_E_MASTERLIB_BADTBLINDEX   \fBMLE_E_MASTERLIB_BASE\fP+0"
+
+.PP
+Mastering Library bad table index\&. 
+.SS "#define MLE_E_MASTERLIB_BASE   2048"
+
+.PP
+Base errno for Mastering Libary\&. 
+.SS "#define MLE_E_MASTERLIB_NOACTORCLASS   \fBMLE_E_MASTERLIB_BASE\fP+1"
+
+.PP
+Mastering Library no actor class\&. 
+.SS "#define MLE_E_MASTERLIB_NODELEGATECLASS   \fBMLE_E_MASTERLIB_BASE\fP+2"
+
+.PP
+Mastering Library no role class\&. 
+.SS "#define MLE_E_MASTERLIB_NOFORUM   \fBMLE_E_MASTERLIB_BASE\fP+3"
+
+.PP
+Mastering Library no set\&. 
+.SS "#define MLE_E_MASTERTOOLS_BASE   10240"
+
+.PP
+Base errno for Mastering Tools\&. 
+.SS "#define MLE_E_MATHLIB_BASE   3072"
+
+.PP
+Base errno for Math Libary\&. 
+.SS "#define MLE_E_PLAYERLIB_BASE   1"
+
+.PP
+Base errno value for Runtime Player Library\&. 
+.SS "#define MLE_E_ROLE_BASE   4608"
+
+.PP
+Base errno for Roles\&. 
+.SS "#define MLE_E_ROLE_MEDIA_LOAD_FAILED   \fBMLE_E_ROLE_BASE\fP+3"
+
+.PP
+Media failed to load\&. 
+.SS "#define MLE_E_ROLE_NO_MEDIA   \fBMLE_E_ROLE_BASE\fP+2"
+
+.PP
+No media\&. 
+.SS "#define MLE_E_ROLE_NO_ROOT   \fBMLE_E_ROLE_BASE\fP+1"
+
+.PP
+No root\&. 
+.SS "#define MLE_E_UTILLIB_BADFORMAT   \fBMLE_E_UTILLIB_BASE\fP+1"
+
+.SS "#define MLE_E_UTILLIB_BASE   1536"
+
+.PP
+Base errno for Core Foundation Libary\&. 
+.SS "#define MLE_E_WEBIO_BAD_SOCKET   \fBMLE_E_WEBIO_BASE\fP+5"
+
+.PP
+Web IO bad socket\&. 
+.SS "#define MLE_E_WEBIO_BAD_STATE   \fBMLE_E_WEBIO_BASE\fP+6"
+
+.PP
+Web IO bad state\&. 
+.SS "#define MLE_E_WEBIO_BASE   4096"
+
+.PP
+Base errno for Web IO\&. 
+.SS "#define MLE_E_WEBIO_ERROR   \fBMLE_E_WEBIO_BASE\fP+1"
+
+.PP
+Web IO general error\&. 
+.SS "#define MLE_E_WEBIO_FAILED_OPEN   \fBMLE_E_WEBIO_BASE\fP+2"
+
+.PP
+Web IO failed to open\&. 
+.SS "#define MLE_E_WEBIO_FAILED_READ   \fBMLE_E_WEBIO_BASE\fP+4"
+
+.PP
+Web IO failed to read\&. 
+.SS "#define MLE_E_WEBIO_FAILED_READ_DATA   \fBMLE_E_WEBIO_BASE\fP+8"
+
+.PP
+Web IO failed to read data\&. 
+.SS "#define MLE_E_WEBIO_FAILED_READ_HEADERS   \fBMLE_E_WEBIO_BASE\fP+7"
+
+.PP
+Web IO failed to read headers\&. 
+.SS "#define MLE_E_WEBIO_FAILED_WRITE   \fBMLE_E_WEBIO_BASE\fP+3"
+
+.PP
+Web IO failed to write\&. 
+.SS "#define MLE_E_WEBIO_NOT_READY   \fBMLE_E_WEBIO_BASE\fP+0"
+
+.PP
+Web IO not ready\&. 
+.SS "#define MLE_S_OK   \fBMlNoErr\fP"
+
+.PP
+Errno value for success, or Ok\&. 
+.SS "#define mlGetErrno()   (\fBg_mlErrno\fP)"
+
+.PP
+Unset the errno value\&. 
+.PP
+\fBReturns\fP
+.RS 4
+The errno value is returned\&. It will be an unsigned short\&. 
+.RE
+.PP
+
+.SS "#define MlNoErr   0"
+
+.PP
+Errno value for no error\&. Zero is no error\&. 
+.SS "#define mlSetErrno(value)   (\fBg_mlErrno\fP = value)"
+
+.PP
+Set the errno value\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIThe\fP errno value to set\&. It should be an unsigned short\&. 
+.RE
+.PP
+
+.SH "Typedef Documentation"
+.PP 
+.SS "typedef unsigned short \fBMlErr\fP"
+
+.PP
+Type definition for routines returning error values\&. 
+.SS "typedef unsigned short \fBMlResult\fP"
+
+.PP
+Type definition for routines returning values\&. 
+.SH "Variable Documentation"
+.PP 
+.SS "unsigned short g_mlErrno\fR [extern]\fP"
+
+.PP
+Global variable for holding the last error\&. 
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

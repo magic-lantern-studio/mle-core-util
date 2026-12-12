@@ -1,0 +1,121 @@
+.TH "mle/mlConfig.h" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+mle/mlConfig.h \- This file contains constants concerning the installation of Magic Lantern in a customer machine\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBMleDefaultHomePath\fP   '/usr/WizzerWorks/MagicLantern'"
+.br
+.ti -1c
+.RI "#define \fBMLE_TITLE_CPP_TEMPLATE\fP   '$MLE_ROOT/lib64/TitleCppCode\&.tmpl'"
+.br
+.RI "Title template for C++ code generation\&. "
+.ti -1c
+.RI "#define \fBMLE_TITLE_JAVA_TEMPLATE\fP   '$MLE_ROOT/lib64/TitleJavaCode\&.tmpl'"
+.br
+.RI "Title template for Java code generation\&. "
+.ti -1c
+.RI "#define \fBMLE_TITLE_MAKEFILE_TEMPLATE\fP   '$MLE_ROOT/lib64/TitleMakefile\&.tmpl'"
+.br
+.RI "Title template for Makefile generation\&. "
+.ti -1c
+.RI "#define \fBMLE_TITLE_ANT_TEMPLATE\fP   '$MLE_ROOT/lib64/TitleAnt\&.tmpl'"
+.br
+.RI "Title template for Ant generation\&. "
+.ti -1c
+.RI "#define \fBMLE_TOC_CPP_GLOBALS_TEMPLATE\fP   '$MLE_ROOT/lib64/TOCCppGlobals\&.tmpl'"
+.br
+.RI "Template for C++ TOC globals\&. "
+.ti -1c
+.RI "#define \fBMLE_TOC_JAVA_GLOBALS_TEMPLATE\fP   '$MLE_ROOT/lib64/TOCJavaGlobals\&.tmpl'"
+.br
+.RI "Template for Java TOC globals\&. "
+.ti -1c
+.RI "#define \fBMLE_PLAYER_PATH\fP   	(getenv('MLE_PLAYER') ? getenv('MLE_PLAYER') : '$MLE_ROOT/bin64/mleplay')"
+.br
+.ti -1c
+.RI "#define \fBMLE_ACTOR_DIR\fP   '$MLE_HOME/actors'"
+.br
+.RI "Magic Lantern actor directory\&. "
+.ti -1c
+.RI "#define \fBMLE_LIB_DIR\fP   '$MLE_ROOT/lib64'"
+.br
+.RI "Magic Lantern library directory\&. "
+.ti -1c
+.RI "#define \fBCPP_CODE_FILENAME_EXT\fP   '\&.cxx'"
+.br
+.RI "Suffix for C++ source file generation\&. "
+.ti -1c
+.RI "#define \fBCPP_HEADER_FILENAME_EXT\fP   '\&.h'"
+.br
+.RI "Suffix for C++ header file generation\&. "
+.ti -1c
+.RI "#define \fBJAVA_CODE_FILENAME_EXT\fP   '\&.java'"
+.br
+.RI "Suffix for Java source file generation\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This file contains constants concerning the installation of Magic Lantern in a customer machine\&. 
+
+
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define CPP_CODE_FILENAME_EXT   '\&.cxx'"
+
+.PP
+Suffix for C++ source file generation\&. 
+.SS "#define CPP_HEADER_FILENAME_EXT   '\&.h'"
+
+.PP
+Suffix for C++ header file generation\&. 
+.SS "#define JAVA_CODE_FILENAME_EXT   '\&.java'"
+
+.PP
+Suffix for Java source file generation\&. 
+.SS "#define MLE_ACTOR_DIR   '$MLE_HOME/actors'"
+
+.PP
+Magic Lantern actor directory\&. 
+.SS "#define MLE_LIB_DIR   '$MLE_ROOT/lib64'"
+
+.PP
+Magic Lantern library directory\&. 
+.SS "#define MLE_PLAYER_PATH   	(getenv('MLE_PLAYER') ? getenv('MLE_PLAYER') : '$MLE_ROOT/bin64/mleplay')"
+
+.SS "#define MLE_TITLE_ANT_TEMPLATE   '$MLE_ROOT/lib64/TitleAnt\&.tmpl'"
+
+.PP
+Title template for Ant generation\&. 
+.SS "#define MLE_TITLE_CPP_TEMPLATE   '$MLE_ROOT/lib64/TitleCppCode\&.tmpl'"
+
+.PP
+Title template for C++ code generation\&. 
+.SS "#define MLE_TITLE_JAVA_TEMPLATE   '$MLE_ROOT/lib64/TitleJavaCode\&.tmpl'"
+
+.PP
+Title template for Java code generation\&. 
+.SS "#define MLE_TITLE_MAKEFILE_TEMPLATE   '$MLE_ROOT/lib64/TitleMakefile\&.tmpl'"
+
+.PP
+Title template for Makefile generation\&. 
+.SS "#define MLE_TOC_CPP_GLOBALS_TEMPLATE   '$MLE_ROOT/lib64/TOCCppGlobals\&.tmpl'"
+
+.PP
+Template for C++ TOC globals\&. 
+.SS "#define MLE_TOC_JAVA_GLOBALS_TEMPLATE   '$MLE_ROOT/lib64/TOCJavaGlobals\&.tmpl'"
+
+.PP
+Template for Java TOC globals\&. 
+.SS "#define MleDefaultHomePath   '/usr/WizzerWorks/MagicLantern'"
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

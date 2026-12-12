@@ -1,0 +1,215 @@
+.TH "MleArray< T >" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleArray< T > \- \fBMleArray\fP is a template for managing an array of objects\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <mlArray\&.h>\fP
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleArray\fP ()"
+.br
+.RI "Default constructor\&. "
+.ti -1c
+.RI "\fBMleArray\fP (int num)"
+.br
+.RI "A constructor that is used to specify the initial number of elements in the array\&. "
+.ti -1c
+.RI "\fBMleArray\fP (int num, T *ptr)"
+.br
+.RI "A constructor that is used to specify the initial contents of the array\&. "
+.ti -1c
+.RI "\fBMleArray\fP (const \fBMleArray\fP &a)"
+.br
+.RI "The copy constructor\&. "
+.ti -1c
+.RI "\fBMleArray\fP & \fBoperator=\fP (const \fBMleArray\fP &a)"
+.br
+.RI "The assignment operator\&. "
+.ti -1c
+.RI "\fB~MleArray\fP ()"
+.br
+.RI "Destructor\&. "
+.ti -1c
+.RI "T & \fBoperator[]\fP (int i)"
+.br
+.RI "Index operator\&. "
+.ti -1c
+.RI "T * \fBoperator+\fP (int i)"
+.br
+.RI "Index operator\&. "
+.ti -1c
+.RI "int \fBsize\fP () const"
+.br
+.RI "Get the size of the array\&. "
+.ti -1c
+.RI "T * \fBresize\fP (const int num)"
+.br
+.RI "Resize the array\&. "
+.ti -1c
+.RI "void \fBprint\fP (std::ostream &os) const"
+.br
+.RI "Print the array contents to the output stream\&. "
+.in -1c
+.SS "Friends"
+
+.in +1c
+.ti -1c
+.RI "std::ostream & \fBoperator<<\fP (std::ostream &os, const \fBMleArray\fP< T > &a)"
+.br
+.RI "Redirection operator\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+
+.SS "template<class T>
+.br
+class MleArray< T >"\fBMleArray\fP is a template for managing an array of objects\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "template<class T > \fBMleArray\fP< T >\fB::MleArray\fP ()\fR [inline]\fP"
+
+.PP
+Default constructor\&. The array is initialized to be empty\&. 
+.SS "template<class T > \fBMleArray\fP< T >\fB::MleArray\fP (int num)\fR [inline]\fP"
+
+.PP
+A constructor that is used to specify the initial number of elements in the array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fInum\fP The number of elements to reserve for in the array\&. 
+.RE
+.PP
+
+.SS "template<class T > \fBMleArray\fP< T >\fB::MleArray\fP (int num, T * ptr)\fR [inline]\fP"
+
+.PP
+A constructor that is used to specify the initial contents of the array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fInum\fP The number of elements in the array\&. 
+.br
+\fIptr\fP A pointer to the elements to place in the array\&. The array takes ownership of the memory, which must have been allocated with \fBmlMalloc()\fP, and releases it with \fBmlFree()\fP\&. 
+.RE
+.PP
+
+.SS "template<class T > \fBMleArray\fP< T >\fB::MleArray\fP (const \fBMleArray\fP< T > & a)\fR [inline]\fP"
+
+.PP
+The copy constructor\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIa\fP A reference to another array of elements from which to copy\&.
+.RE
+.PP
+The copy constructor\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIa\fP A reference to another array of elements from which to copy\&. 
+.RE
+.PP
+
+.SS "template<class T > \fBMleArray\fP< T >::~\fBMleArray\fP ()\fR [inline]\fP"
+
+.PP
+Destructor\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "template<class T > T * \fBMleArray\fP< T >::operator+ (int i)\fR [inline]\fP"
+
+.PP
+Index operator\&. 
+.PP
+\fBReturns\fP
+.RS 4
+The element located at the specified offset in the array is returned\&. 
+.RE
+.PP
+
+.SS "template<class T > \fBMleArray\fP & \fBMleArray\fP< T >::operator= (const \fBMleArray\fP< T > & a)\fR [inline]\fP"
+
+.PP
+The assignment operator\&. The elements are copied, so the arrays do not share memory\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIa\fP A reference to another array of elements from which to copy\&. 
+.RE
+.PP
+
+.SS "template<class T > T & \fBMleArray\fP< T >::operator[] (int i)\fR [inline]\fP"
+
+.PP
+Index operator\&. 
+.PP
+\fBReturns\fP
+.RS 4
+The element located at the specifed location in the array is returned\&. 
+.RE
+.PP
+
+.SS "template<class T > void \fBMleArray\fP< T >::print (std::ostream & os) const\fR [inline]\fP"
+
+.PP
+Print the array contents to the output stream\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIos\fP A reference to the stream to redirect the output to\&. 
+.RE
+.PP
+
+.SS "template<class T > T * \fBMleArray\fP< T >::resize (const int num)\fR [inline]\fP"
+
+.PP
+Resize the array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fInum\fP The new size of the array\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to the resized array is returned\&. 
+.RE
+.PP
+
+.SS "template<class T > int \fBMleArray\fP< T >::size () const\fR [inline]\fP"
+
+.PP
+Get the size of the array\&. 
+.PP
+\fBReturns\fP
+.RS 4
+The number of elements in the array is returned\&. 
+.RE
+.PP
+
+.SH "Friends And Related Symbol Documentation"
+.PP 
+.SS "template<class T > std::ostream & operator<< (std::ostream & os, const \fBMleArray\fP< T > & a)\fR [friend]\fP"
+
+.PP
+Redirection operator\&. 
+.PP
+\fBReturns\fP
+.RS 4
+The contents of the array are redirected to the output stream\&. 
+.RE
+.PP
+
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

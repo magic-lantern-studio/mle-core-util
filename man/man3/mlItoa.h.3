@@ -1,0 +1,45 @@
+.TH "mle/mlItoa.h" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+mle/mlItoa.h
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "char * \fBmlItoa\fP (int value, char *result, int base)"
+.br
+.RI "Convert integer to string\&. "
+.in -1c
+.SH "Function Documentation"
+.PP 
+.SS "char * mlItoa (int value, char * result, int base)"
+
+.PP
+Convert integer to string\&. Converts an integer value to a null-terminated string using the specified base and stores the result in the array given by str parameter\&.
+.PP
+If base is 10 and value is negative, the resulting string is preceded with a minus sign (-)\&. With any other base, value is always considered unsigned\&.
+.PP
+str should be an array long enough to contain any possible value: (sizeof(int)*8+1) for radix=2, i\&.e\&. 17 bytes in 16-bits platforms and 33 in 32-bits platforms\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIvalue\fP Value to be converted to a string\&. 
+.br
+\fIresult\fP Array in memory where to store the resulting null-terminated string\&. 
+.br
+\fIbase\fP Numerical base used to represent the value as a string, between 2 and 36, where 10 means decimal base, 16 hexadecimal, 8 octal, and 2 binary\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to the resulting null-terminated string, same as parameter str\&. 
+.RE
+.PP
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

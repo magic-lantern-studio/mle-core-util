@@ -1,0 +1,445 @@
+.TH "mle/mlDebug.h" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+mle/mlDebug.h \- This file contains the definition of the Magic Lantern debugging macros\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+\fR#include 'mle/mlTypes\&.h'\fP
+.br
+\fR#include 'mle/MleUtil\&.h'\fP
+.br
+
+.SS "Classes"
+
+.in +1c
+.ti -1c
+.RI "struct \fB__dbgDictEntry\fP"
+.br
+.ti -1c
+.RI "struct \fB__dbgDict\fP"
+.br
+.ti -1c
+.RI "struct \fB_MleDebugCategoryP\fP"
+.br
+.RI "This structure encapsulates a Debug Category data\&. "
+.ti -1c
+.RI "struct \fB_MleDebugComponentP\fP"
+.br
+.RI "This structure encapsulates a Debug Component data\&. "
+.ti -1c
+.RI "struct \fB_MleDebugMgrP\fP"
+.br
+.RI "This structure encapsulates the Debug Manager data\&. "
+.in -1c
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fB__QUARK_SRC__\fP"
+.br
+.ti -1c
+.RI "#define \fB__DICT_SRC__\fP"
+.br
+.ti -1c
+.RI "#define \fB_dbgDICTTABLESIZE\fP   15"
+.br
+.ti -1c
+.RI "#define \fBMLE_DBMATCH_MASK\fP   0x00000001"
+.br
+.ti -1c
+.RI "#define \fBMLE_DBMATCH_UNSET\fP   0x00000000"
+.br
+.ti -1c
+.RI "#define \fBMLE_DBMATCH_SET\fP   0x00000001"
+.br
+.ti -1c
+.RI "#define \fBMLE_DEBUG_MATCH\fP(flags)       ((flags & \fBMLE_DBMATCH_MASK\fP) == \fBMLE_DBMATCH_SET\fP)"
+.br
+.ti -1c
+.RI "#define \fBMLE_DEBUG_SET_MATCH\fP(flags)       flags = ((flags & (! \fBMLE_DBMATCH_MASK\fP)) | \fBMLE_DBMATCH_SET\fP)"
+.br
+.ti -1c
+.RI "#define \fBMLE_DEBUG_UNSET_MATCH\fP(flags)       flags = ((flags & (! \fBMLE_DBMATCH_MASK\fP)) | \fBMLE_DBMATCH_UNSET\fP)"
+.br
+.ti -1c
+.RI "#define \fBMLE_DEBUG_ENVVAR\fP   'MLE_DEBUG'"
+.br
+.ti -1c
+.RI "#define \fBMLE_DEBUG_FILE\fP   '\&.mle\&.debug'"
+.br
+.ti -1c
+.RI "#define \fBMLE_DEBUG_FULL\fP(component,  category,  level,  block)"
+.br
+.RI "Debug using full component, category and level specifications\&. "
+.ti -1c
+.RI "#define \fBMLE_DEBUG_CAT\fP(category,  block)"
+.br
+.RI "Debug using just the category specification\&. "
+.ti -1c
+.RI "#define \fBMLE_DEBUG_CATLEVEL\fP(category,  level,  block)"
+.br
+.RI "Debug using the category and level specifications\&. "
+.ti -1c
+.RI "#define \fBMLE_DEBUG_CMPT\fP(component,  block)"
+.br
+.RI "Debug using just the component specification\&. "
+.ti -1c
+.RI "#define \fBMLE_DEBUG_CMPTLEVEL\fP(component,  level,  block)"
+.br
+.RI "Debug using the component and level specifications\&. "
+.in -1c
+.SS "Typedefs"
+
+.in +1c
+.ti -1c
+.RI "typedef int \fB_dbgQuark\fP"
+.br
+.ti -1c
+.RI "typedef struct \fB__dbgDictEntry\fP \fB_dbgDictEntry\fP"
+.br
+.ti -1c
+.RI "typedef struct \fB__dbgDict\fP * \fB_dbgDict\fP"
+.br
+.ti -1c
+.RI "typedef struct \fB_MleDebugCategoryP\fP \fBMleDebugCategoryP\fP"
+.br
+.RI "This structure encapsulates a Debug Category data\&. "
+.ti -1c
+.RI "typedef struct \fB_MleDebugComponentP\fP \fBMleDebugComponentP\fP"
+.br
+.RI "This structure encapsulates a Debug Component data\&. "
+.ti -1c
+.RI "typedef struct \fB_MleDebugMgrP\fP \fBMleDebugMgrP\fP"
+.br
+.RI "This structure encapsulates the Debug Manager data\&. "
+.in -1c
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBEXTERN\fP \fB_dbgQuark\fP \fB_dbgStringToQuark\fP (const char *)"
+.br
+.ti -1c
+.RI "\fBEXTERN\fP const char * \fB_dbgQuarkToString\fP (const \fB_dbgQuark\fP)"
+.br
+.ti -1c
+.RI "\fBEXTERN\fP void \fB_dbgRefQuark\fP (const \fB_dbgQuark\fP)"
+.br
+.ti -1c
+.RI "\fBEXTERN\fP void \fB_dbgUnrefQuark\fP (const \fB_dbgQuark\fP)"
+.br
+.ti -1c
+.RI "\fBEXTERN\fP \fB_dbgDict\fP \fB_dbgDictCreate\fP (void)"
+.br
+.ti -1c
+.RI "\fBEXTERN\fP void \fB_dbgDictDestroy\fP (\fB_dbgDict\fP)"
+.br
+.ti -1c
+.RI "\fBEXTERN\fP \fB_dbgDictEntry\fP * \fB_dbgDictSet\fP (\fB_dbgDict\fP dict, \fB_dbgQuark\fP key, void *ptr)"
+.br
+.ti -1c
+.RI "\fBEXTERN\fP void \fB_dbgDictRemove\fP (\fB_dbgDict\fP dict, \fB_dbgQuark\fP key)"
+.br
+.ti -1c
+.RI "\fBEXTERN\fP void * \fB_dbgDictFind\fP (\fB_dbgDict\fP dict, \fB_dbgQuark\fP key)"
+.br
+.ti -1c
+.RI "\fBEXTERN\fP \fB_dbgDictEntry\fP * \fB_dbgDictFindEntry\fP (\fB_dbgDict\fP, \fB_dbgQuark\fP key)"
+.br
+.ti -1c
+.RI "\fBEXTERN\fP \fBMlBoolean\fP \fB_mlDBInit\fP (\fBMleDebugMgrP\fP *, const char *, const char *)"
+.br
+.ti -1c
+.RI "\fBEXTERN\fP void \fB_mlDBDeinit\fP (\fBMleDebugMgrP\fP *)"
+.br
+.ti -1c
+.RI "\fBEXTERN\fP \fBMleDebugMgrP\fP * \fBmlDebugCreate\fP (const char *envVar, const char *homeFile)"
+.br
+.RI "Create a new debug manager\&. "
+.ti -1c
+.RI "\fBEXTERN\fP \fBMlBoolean\fP \fBmlDebugDelete\fP (\fBMleDebugMgrP\fP *manager)"
+.br
+.RI "Delete the specified debug manager\&. "
+.ti -1c
+.RI "\fBEXTERN\fP \fBMlBoolean\fP \fBmlDebugMatch\fP (\fBMleDebugMgrP\fP *manager, const char *component, const char *category, signed long level)"
+.br
+.RI "Match the component, category and level in the specified debug manager\&. "
+.ti -1c
+.RI "\fBEXTERN\fP signed long \fBmlDebugGetLevel\fP (\fBMleDebugMgrP\fP *manager, const char *category)"
+.br
+.RI "Get the level for the specified category\&. "
+.ti -1c
+.RI "\fBEXTERN\fP void \fBmlDebugDump\fP (\fBMleDebugMgrP\fP *manager)"
+.br
+.RI "Dump the contents of the specified debug manager to stdout\&. "
+.in -1c
+.SS "Variables"
+
+.in +1c
+.ti -1c
+.RI "\fBMleDebugMgrP\fP * \fBg_mlDebugMgr\fP"
+.br
+.in -1c
+.SH "Detailed Description"
+.PP 
+This file contains the definition of the Magic Lantern debugging macros\&. 
+
+
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define __DICT_SRC__"
+
+.SS "#define __QUARK_SRC__"
+
+.SS "#define _dbgDICTTABLESIZE   15"
+
+.SS "#define MLE_DBMATCH_MASK   0x00000001"
+
+.SS "#define MLE_DBMATCH_SET   0x00000001"
+
+.SS "#define MLE_DBMATCH_UNSET   0x00000000"
+
+.SS "#define MLE_DEBUG_CAT(category, block)"
+\fBValue:\fP.PP
+.nf
+    if ( !g_mlDebugMgr ) g_mlDebugMgr = mlDebugCreate(MLE_DEBUG_ENVVAR,MLE_DEBUG_FILE); \\
+    if (MLE_DEBUG_MATCH(g_mlDebugMgr\->flags)) \\
+        { if (mlDebugMatch(g_mlDebugMgr,NULL,category,0)) block }
+.fi
+
+.PP
+Debug using just the category specification\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIcategory\fP The debug category to compare against\&. 
+.br
+\fIThe\fP block of code to execute if the category specification matches\&. 
+.RE
+.PP
+
+.SS "#define MLE_DEBUG_CATLEVEL(category, level, block)"
+\fBValue:\fP.PP
+.nf
+    if ( !g_mlDebugMgr ) g_mlDebugMgr = mlDebugCreate(MLE_DEBUG_ENVVAR,MLE_DEBUG_FILE); \\
+    if (MLE_DEBUG_MATCH(g_mlDebugMgr\->flags)) \\
+        { if (mlDebugMatch(g_mlDebugMgr,NULL,category,level)) block }
+.fi
+
+.PP
+Debug using the category and level specifications\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIcategory\fP The debug category to compare against\&. 
+.br
+\fIlevel\fP The debug level to compare against\&. 
+.br
+\fIThe\fP block of code to execute if the category and level specification match\&. 
+.RE
+.PP
+
+.SS "#define MLE_DEBUG_CMPT(component, block)"
+\fBValue:\fP.PP
+.nf
+    if ( !g_mlDebugMgr ) g_mlDebugMgr = mlDebugCreate(MLE_DEBUG_ENVVAR,MLE_DEBUG_FILE); \\
+    if (MLE_DEBUG_MATCH(g_mlDebugMgr\->flags)) \\
+        { if (mlDebugMatch(g_mlDebugMgr,component,NULL,0)) block }
+.fi
+
+.PP
+Debug using just the component specification\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIcategory\fP The debug component to compare against\&. 
+.br
+\fIThe\fP block of code to execute if the component specification matches\&. 
+.RE
+.PP
+
+.SS "#define MLE_DEBUG_CMPTLEVEL(component, level, block)"
+\fBValue:\fP.PP
+.nf
+    if ( !g_mlDebugMgr ) g_mlDebugMgr = mlDebugCreate(MLE_DEBUG_ENVVAR,MLE_DEBUG_FILE); \\
+    if (MLE_DEBUG_MATCH(g_mlDebugMgr\->flags)) \\
+        { if (mlDebugMatch(g_mlDebugMgr,component,NULL,level)) block }
+.fi
+
+.PP
+Debug using the component and level specifications\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIcategory\fP The debug component to compare against\&. 
+.br
+\fIlevel\fP The debug level to compare against\&. 
+.br
+\fIThe\fP block of code to execute if the component and level specifications match\&. 
+.RE
+.PP
+
+.SS "#define MLE_DEBUG_ENVVAR   'MLE_DEBUG'"
+
+.SS "#define MLE_DEBUG_FILE   '\&.mle\&.debug'"
+
+.SS "#define MLE_DEBUG_FULL(component, category, level, block)"
+\fBValue:\fP.PP
+.nf
+    if ( !g_mlDebugMgr ) g_mlDebugMgr = mlDebugCreate(MLE_DEBUG_ENVVAR,MLE_DEBUG_FILE); \\
+    if (MLE_DEBUG_MATCH(g_mlDebugMgr\->flags)) \\
+        { if (mlDebugMatch(g_mlDebugMgr,component,category,level)) block }
+.fi
+
+.PP
+Debug using full component, category and level specifications\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIcomponent\fP The debug component to compare against\&. 
+.br
+\fIcategory\fP The debug category to compare against\&. 
+.br
+\fIlevel\fP The debug level to compare against\&. 
+.br
+\fIThe\fP block of code to execute if all three specifications match\&. 
+.RE
+.PP
+
+.SS "#define MLE_DEBUG_MATCH(flags)       ((flags & \fBMLE_DBMATCH_MASK\fP) == \fBMLE_DBMATCH_SET\fP)"
+
+.SS "#define MLE_DEBUG_SET_MATCH(flags)       flags = ((flags & (! \fBMLE_DBMATCH_MASK\fP)) | \fBMLE_DBMATCH_SET\fP)"
+
+.SS "#define MLE_DEBUG_UNSET_MATCH(flags)       flags = ((flags & (! \fBMLE_DBMATCH_MASK\fP)) | \fBMLE_DBMATCH_UNSET\fP)"
+
+.SH "Typedef Documentation"
+.PP 
+.SS "typedef struct \fB__dbgDict\fP * \fB_dbgDict\fP"
+
+.SS "typedef struct \fB__dbgDictEntry\fP \fB_dbgDictEntry\fP"
+
+.SS "typedef int \fB_dbgQuark\fP"
+
+.SS "typedef struct \fB_MleDebugCategoryP\fP \fBMleDebugCategoryP\fP"
+
+.PP
+This structure encapsulates a Debug Category data\&. 
+.SS "typedef struct \fB_MleDebugComponentP\fP \fBMleDebugComponentP\fP"
+
+.PP
+This structure encapsulates a Debug Component data\&. 
+.SS "typedef struct \fB_MleDebugMgrP\fP \fBMleDebugMgrP\fP"
+
+.PP
+This structure encapsulates the Debug Manager data\&. 
+.SH "Function Documentation"
+.PP 
+.SS "\fBEXTERN\fP \fB_dbgDict\fP _dbgDictCreate (void)"
+
+.SS "\fBEXTERN\fP void _dbgDictDestroy (\fB_dbgDict\fP)"
+
+.SS "\fBEXTERN\fP void * _dbgDictFind (\fB_dbgDict\fP dict, \fB_dbgQuark\fP key)"
+
+.SS "\fBEXTERN\fP \fB_dbgDictEntry\fP * _dbgDictFindEntry (\fB_dbgDict\fP, \fB_dbgQuark\fP key)"
+
+.SS "\fBEXTERN\fP void _dbgDictRemove (\fB_dbgDict\fP dict, \fB_dbgQuark\fP key)"
+
+.SS "\fBEXTERN\fP \fB_dbgDictEntry\fP * _dbgDictSet (\fB_dbgDict\fP dict, \fB_dbgQuark\fP key, void * ptr)"
+
+.SS "\fBEXTERN\fP const char * _dbgQuarkToString (const \fB_dbgQuark\fP)"
+
+.SS "\fBEXTERN\fP void _dbgRefQuark (const \fB_dbgQuark\fP)"
+
+.SS "\fBEXTERN\fP \fB_dbgQuark\fP _dbgStringToQuark (const char *)"
+
+.SS "\fBEXTERN\fP void _dbgUnrefQuark (const \fB_dbgQuark\fP)"
+
+.SS "\fBEXTERN\fP void _mlDBDeinit (\fBMleDebugMgrP\fP *)"
+
+.SS "\fBEXTERN\fP \fBMlBoolean\fP _mlDBInit (\fBMleDebugMgrP\fP *, const char *, const char *)"
+
+.SS "\fBEXTERN\fP \fBMleDebugMgrP\fP * mlDebugCreate (const char * envVar, const char * homeFile)"
+
+.PP
+Create a new debug manager\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIenvVar\fP The environment variable used to control the debug manager behavior\&. By default, this is usually \fBMLE_DEBUG\fP\&. 
+.br
+\fIhomeFile\fP The name of the file where the default control is specified\&. By default, this is usually set to \fB\&.mle\&.debug\fP\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to the new debug manager is returned\&. 
+.RE
+.PP
+
+.SS "\fBEXTERN\fP \fBMlBoolean\fP mlDebugDelete (\fBMleDebugMgrP\fP * manager)"
+
+.PP
+Delete the specified debug manager\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fImanager\fP A pointer to the debug manager to delete\&.
+.RE
+.PP
+@ return Upon success, \fB1\fP is returned\&. Otherwise \fB0\fP\&. 
+.SS "\fBEXTERN\fP void mlDebugDump (\fBMleDebugMgrP\fP * manager)"
+
+.PP
+Dump the contents of the specified debug manager to stdout\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fImanager\fP A pointer to the debug manager to dump\&. 
+.RE
+.PP
+
+.SS "\fBEXTERN\fP signed long mlDebugGetLevel (\fBMleDebugMgrP\fP * manager, const char * category)"
+
+.PP
+Get the level for the specified category\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fImanager\fP A pointer to the debug manager to use\&. 
+.br
+\fIcategory\fP A pointer to the category string to match\&.
+.RE
+.PP
+@reutrn The level for the specified category will be returned\&. 
+.SS "\fBEXTERN\fP \fBMlBoolean\fP mlDebugMatch (\fBMleDebugMgrP\fP * manager, const char * component, const char * category, signed long level)"
+
+.PP
+Match the component, category and level in the specified debug manager\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fImanager\fP A pointer to the debug manager to perform the match\&. 
+.br
+\fIcomponent\fP A pointer to the component string used to perform the match\&. 
+.br
+\fIcategory\fP A pointer to the category string used to perform the match\&. 
+.br
+\fIlevel\fP A long integer specifying the level to match\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If a mtach is found, then \fB1\fP will be returned\&. Otherwise \fB0\fP will be returned\&. 
+.RE
+.PP
+
+.SH "Variable Documentation"
+.PP 
+.SS "\fBMleDebugMgrP\fP* g_mlDebugMgr\fR [extern]\fP"
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

@@ -1,0 +1,94 @@
+.TH "MleTemplateProcess" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleTemplateProcess \- The \fBMleTemplateProcess\fP stores state information for the processing of a template\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <MleTemplate\&.h>\fP
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleTemplateProcess\fP (const char *name, \fBMleTemplateProcess\fP *ptp)"
+.br
+.ti -1c
+.RI "\fBMleTemplateProcess\fP (const char *name, \fBMleTemplate\fP *t, \fBMleTemplateBindings\fP *bindings, FILE *fd)"
+.br
+.ti -1c
+.RI "\fB~MleTemplateProcess\fP ()"
+.br
+.ti -1c
+.RI "int \fBgo\fP ()"
+.br
+.ti -1c
+.RI "\fBMleTemplate\fP * \fBgetTemplate\fP ()"
+.br
+.ti -1c
+.RI "FILE * \fBgetFileDescriptor\fP ()"
+.br
+.ti -1c
+.RI "void \fBoutchar\fP (int c)"
+.br
+.ti -1c
+.RI "void \fBoutstr\fP (char *str)"
+.br
+.ti -1c
+.RI "int \fBgetColumn\fP ()"
+.br
+.ti -1c
+.RI "void \fBtabTo\fP (int num)"
+.br
+.in -1c
+.SS "Friends"
+
+.in +1c
+.ti -1c
+.RI "class \fBMleTemplateSection\fP"
+.br
+.ti -1c
+.RI "class \fBMleTemplateBindings\fP"
+.br
+.in -1c
+.SH "Detailed Description"
+.PP 
+The \fBMleTemplateProcess\fP stores state information for the processing of a template\&. 
+
+It exists to handle recursive calls to the process function for \fBMleTemplate\fP\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleTemplateProcess::MleTemplateProcess (const char * name, \fBMleTemplateProcess\fP * ptp)"
+
+.SS "MleTemplateProcess::MleTemplateProcess (const char * name, \fBMleTemplate\fP * t, \fBMleTemplateBindings\fP * bindings, FILE * fd)"
+
+.SS "MleTemplateProcess::~MleTemplateProcess ()"
+
+.SH "Member Function Documentation"
+.PP 
+.SS "int MleTemplateProcess::getColumn ()\fR [inline]\fP"
+
+.SS "FILE * MleTemplateProcess::getFileDescriptor ()\fR [inline]\fP"
+
+.SS "\fBMleTemplate\fP * MleTemplateProcess::getTemplate ()\fR [inline]\fP"
+
+.SS "int MleTemplateProcess::go ()"
+
+.SS "void MleTemplateProcess::outchar (int c)"
+
+.SS "void MleTemplateProcess::outstr (char * str)"
+
+.SS "void MleTemplateProcess::tabTo (int num)"
+
+.SH "Friends And Related Symbol Documentation"
+.PP 
+.SS "friend class \fBMleTemplateBindings\fP\fR [friend]\fP"
+
+.SS "friend class \fBMleTemplateSection\fP\fR [friend]\fP"
+
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

@@ -1,0 +1,114 @@
+.TH "MleTemplateSection" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleTemplateSection \- \fBMleTemplateSection\fP stores a linked list of lines, zero terminated, each dynamically allocated\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <MleTemplate\&.h>\fP
+.SS "Classes"
+
+.in +1c
+.ti -1c
+.RI "struct \fBLine\fP"
+.br
+.in -1c
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleTemplateSection\fP (char *sectionName)"
+.br
+.ti -1c
+.RI "\fB~MleTemplateSection\fP ()"
+.br
+.ti -1c
+.RI "int \fBcopyOut\fP (FILE *fd)"
+.br
+.ti -1c
+.RI "void \fBaddStr\fP (char *str)"
+.br
+.ti -1c
+.RI "void \fBaddStrDup\fP (char *str)"
+.br
+.ti -1c
+.RI "int \fBgo\fP (\fBMleTemplateProcess\fP *process)"
+.br
+.in -1c
+.SS "Protected Member Functions"
+
+.in +1c
+.ti -1c
+.RI "void \fBdump\fP (FILE *fd, int tab=0)"
+.br
+.in -1c
+.SS "Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "char * \fBm_name\fP"
+.br
+.ti -1c
+.RI "\fBLine\fP * \fBm_head\fP"
+.br
+.ti -1c
+.RI "\fBLine\fP * \fBm_tail\fP"
+.br
+.ti -1c
+.RI "\fBMleTemplateSection\fP * \fBm_next\fP"
+.br
+.in -1c
+.SS "Friends"
+
+.in +1c
+.ti -1c
+.RI "class \fBMleTemplate\fP"
+.br
+.ti -1c
+.RI "class \fBMleTemplateProcess\fP"
+.br
+.in -1c
+.SH "Detailed Description"
+.PP 
+\fBMleTemplateSection\fP stores a linked list of lines, zero terminated, each dynamically allocated\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleTemplateSection::MleTemplateSection (char * sectionName)"
+
+.SS "MleTemplateSection::~MleTemplateSection ()"
+
+.SH "Member Function Documentation"
+.PP 
+.SS "void MleTemplateSection::addStr (char * str)"
+
+.SS "void MleTemplateSection::addStrDup (char * str)"
+
+.SS "int MleTemplateSection::copyOut (FILE * fd)"
+
+.SS "void MleTemplateSection::dump (FILE * fd, int tab = \fR0\fP)\fR [protected]\fP"
+
+.SS "int MleTemplateSection::go (\fBMleTemplateProcess\fP * process)"
+
+.SH "Friends And Related Symbol Documentation"
+.PP 
+.SS "friend class \fBMleTemplate\fP\fR [friend]\fP"
+
+.SS "friend class \fBMleTemplateProcess\fP\fR [friend]\fP"
+
+.SH "Member Data Documentation"
+.PP 
+.SS "\fBLine\fP* MleTemplateSection::m_head\fR [protected]\fP"
+
+.SS "char* MleTemplateSection::m_name\fR [protected]\fP"
+
+.SS "\fBMleTemplateSection\fP* MleTemplateSection::m_next\fR [protected]\fP"
+
+.SS "\fBLine\fP* MleTemplateSection::m_tail\fR [protected]\fP"
+
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

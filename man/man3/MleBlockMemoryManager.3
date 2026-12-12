@@ -1,0 +1,199 @@
+.TH "MleBlockMemoryManager< blockSize >" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleBlockMemoryManager< blockSize > \- \fBMleBlockMemoryManager\fP is a template for block based memory manager\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <MleMemoryManager\&.h>\fP
+.PP
+Inherits \fBMleMemoryManager\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleBlockMemoryManager\fP (\fBuint_t\fP heapSize)"
+.br
+.RI "Constructor\&. "
+.ti -1c
+.RI "virtual \fB~MleBlockMemoryManager\fP ()"
+.br
+.RI "Destructor\&. "
+.ti -1c
+.RI "\fBuint_t\fP \fBgetBlockSize\fP ()"
+.br
+.RI "Gets the block size of this allocator\&. "
+.ti -1c
+.RI "virtual \fBMlResult\fP \fBallocate\fP (void **memory, \fBuint_t\fP size)"
+.br
+.RI "Allocates a chunk of memory\&. "
+.ti -1c
+.RI "virtual \fBMlResult\fP \fBresize\fP (void **memory, \fBuint_t\fP newSize)"
+.br
+.RI "Resizes a chunk of memory\&. "
+.ti -1c
+.RI "virtual \fBMlResult\fP \fBrelease\fP (void **memory)"
+.br
+.RI "Releases an allocated chunk of memory\&. "
+.in -1c
+
+Public Member Functions inherited from \fBMleMemoryManager\fP
+.in +1c
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t s)"
+.br
+.RI "Custom new operator\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t s)"
+.br
+.RI "Custom new array operator\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *ptr)"
+.br
+.RI "Custom delete operator\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *ptr)"
+.br
+.RI "Custom delete array operator\&. "
+.ti -1c
+.RI "\fBMleMemoryManager\fP ()"
+.br
+.RI "Constructor\&. "
+.ti -1c
+.RI "virtual \fB~MleMemoryManager\fP ()"
+.br
+.RI "Destructor\&. "
+.ti -1c
+.RI "virtual \fBMlResult\fP \fBdupString\fP (const \fBMlChar\fP *source, \fBMlChar\fP **destination)"
+.br
+.RI "Duplicates a string\&. "
+.in -1c
+.SS "Additional Inherited Members"
+
+
+Static Public Member Functions inherited from \fBMleMemoryManager\fP
+.in +1c
+.ti -1c
+.RI "static \fBMleMemoryManager\fP * \fBgetManager\fP ()"
+.br
+.RI "Get the memory manager\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+
+.SS "template<\fBuint_t\fP blockSize>
+.br
+class MleBlockMemoryManager< blockSize >"\fBMleBlockMemoryManager\fP is a template for block based memory manager\&. 
+
+
+.PP
+\fBParameters\fP
+.RS 4
+\fIblockSize\fP Provides a hint to the memory manager that memory need only be allocated in chunks that are multiples of blockSize\&. Manager can use this hint to set up a more efficient private heap for memory management\&. 
+.RE
+.PP
+
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "template<\fBuint_t\fP blockSize> \fBMleBlockMemoryManager\fP< blockSize >\fB::MleBlockMemoryManager\fP (\fBuint_t\fP heapSize)\fR [inline]\fP"
+
+.PP
+Constructor\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIheapSize\fP The size of initial heap for block allocations 
+.RE
+.PP
+
+.SS "template<\fBuint_t\fP blockSize> virtual \fBMleBlockMemoryManager\fP< blockSize >::~\fBMleBlockMemoryManager\fP ()\fR [inline]\fP, \fR [virtual]\fP"
+
+.PP
+Destructor\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "template<\fBuint_t\fP blockSize> virtual \fBMlResult\fP \fBMleBlockMemoryManager\fP< blockSize >::allocate (void ** memory, \fBuint_t\fP size)\fR [inline]\fP, \fR [virtual]\fP"
+
+.PP
+Allocates a chunk of memory\&. See base class description\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fImemory\fP A pointer to a pointer to the successfully allocated memory is returned\&. If allocation is unsuccessful, then NULL will be returned\&. 
+.br
+\fIsize\fP The size of the memory chunk to allocate\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A MleResult is returned\&. 
+.PD 0
+.IP "\(bu" 2
+\fBMLE_S_OK\fP is returned if the memory is successfully allocated\&. 
+.IP "\(bu" 2
+\fBMLE_E_FAIL\fP is returned if the memory is not successully allocated\&. NOTE: if size does not fit in blockSize, MLE_E_FAIL returned\&. 
+.PP
+.RE
+.PP
+
+.PP
+Reimplemented from \fBMleMemoryManager\fP\&.
+.SS "template<\fBuint_t\fP blockSize> \fBuint_t\fP \fBMleBlockMemoryManager\fP< blockSize >::getBlockSize ()\fR [inline]\fP"
+
+.PP
+Gets the block size of this allocator\&. 
+.SS "template<\fBuint_t\fP blockSize> virtual \fBMlResult\fP \fBMleBlockMemoryManager\fP< blockSize >::release (void ** memory)\fR [inline]\fP, \fR [virtual]\fP"
+
+.PP
+Releases an allocated chunk of memory\&. See base class description\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fImemory\fP A pointer to a pointer of memory to release\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A MlResult is returned\&. 
+.PD 0
+.IP "\(bu" 2
+\fBMLE_S_OK\fP is returned if the memory is successfully released\&. 
+.PP
+.RE
+.PP
+
+.PP
+Reimplemented from \fBMleMemoryManager\fP\&.
+.SS "template<\fBuint_t\fP blockSize> virtual \fBMlResult\fP \fBMleBlockMemoryManager\fP< blockSize >::resize (void ** memory, \fBuint_t\fP newSize)\fR [inline]\fP, \fR [virtual]\fP"
+
+.PP
+Resizes a chunk of memory\&. See base class description\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fImemory\fP A pointer to a pointer to the successfully resized memory is returned\&. If resizing is unsuccessful, then NULL will be returned\&.
+.br
+\fInewSize\fP The size of the memory chunk to reallocate\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A MlResult is returned\&. 
+.PD 0
+.IP "\(bu" 2
+\fBMLE_S_OK\fP is returned if the memory is successfully allocated\&. 
+.IP "\(bu" 2
+\fBMLE_E_FAIL\fP is returned if the memory is not successully allocated\&. NOTE: if newSize does not fit in blockSize, MLE_E_FAIL returned\&. 
+.PP
+.RE
+.PP
+
+.PP
+Reimplemented from \fBMleMemoryManager\fP\&.
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

@@ -1,0 +1,48 @@
+.TH "MleDSOEntry" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDSOEntry \- The DSO entry structure\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <MleDsoLoader\&.h>\fP
+.SS "Public Attributes"
+
+.in +1c
+.ti -1c
+.RI "char * \fBfilename\fP"
+.br
+.RI "The name of the DSO\&. "
+.ti -1c
+.RI "void * \fBhandle\fP"
+.br
+.RI "A handle to the loaded DSO\&. "
+.ti -1c
+.RI "\fBMleDSOEntry\fP * \fBnext\fP"
+.br
+.RI "A pointer to the next DSO entry\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+The DSO entry structure\&. 
+.SH "Member Data Documentation"
+.PP 
+.SS "char* MleDSOEntry::filename"
+
+.PP
+The name of the DSO\&. 
+.SS "void* MleDSOEntry::handle"
+
+.PP
+A handle to the loaded DSO\&. 
+.SS "\fBMleDSOEntry\fP* MleDSOEntry::next"
+
+.PP
+A pointer to the next DSO entry\&. 
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.

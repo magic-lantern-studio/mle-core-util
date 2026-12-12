@@ -1,0 +1,77 @@
+.TH "MleTemplateBindings" 3 "Version 1.0.0" "mle-core-util" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleTemplateBindings \- The \fBMleTemplateBindings\fP stores a set of bindings from names to values\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <MleTemplate\&.h>\fP
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleTemplateBindings\fP ()"
+.br
+.ti -1c
+.RI "\fB~MleTemplateBindings\fP ()"
+.br
+.ti -1c
+.RI "void \fBdefineConstant\fP (const char *name, int value)"
+.br
+.ti -1c
+.RI "void \fBdefineConstant\fP (const char *name, double value)"
+.br
+.ti -1c
+.RI "void \fBdefineConstant\fP (const char *name, const char *value)"
+.br
+.ti -1c
+.RI "void \fBdefineCallback\fP (const char *name, \fBMleTemplateBindingCallback\fP *cb, void *clientdata=0)"
+.br
+.ti -1c
+.RI "void \fBdump\fP (FILE *fd, int tab=0)"
+.br
+.in -1c
+.SS "Friends"
+
+.in +1c
+.ti -1c
+.RI "class \fBMleTemplateSection\fP"
+.br
+.ti -1c
+.RI "class \fBMleTemplateProcess\fP"
+.br
+.in -1c
+.SH "Detailed Description"
+.PP 
+The \fBMleTemplateBindings\fP stores a set of bindings from names to values\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleTemplateBindings::MleTemplateBindings ()"
+
+.SS "MleTemplateBindings::~MleTemplateBindings ()"
+
+.SH "Member Function Documentation"
+.PP 
+.SS "void MleTemplateBindings::defineCallback (const char * name, \fBMleTemplateBindingCallback\fP * cb, void * clientdata = \fR0\fP)"
+
+.SS "void MleTemplateBindings::defineConstant (const char * name, const char * value)"
+
+.SS "void MleTemplateBindings::defineConstant (const char * name, double value)"
+
+.SS "void MleTemplateBindings::defineConstant (const char * name, int value)"
+
+.SS "void MleTemplateBindings::dump (FILE * fd, int tab = \fR0\fP)"
+
+.SH "Friends And Related Symbol Documentation"
+.PP 
+.SS "friend class \fBMleTemplateProcess\fP\fR [friend]\fP"
+
+.SS "friend class \fBMleTemplateSection\fP\fR [friend]\fP"
+
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-util from the source code\&.
