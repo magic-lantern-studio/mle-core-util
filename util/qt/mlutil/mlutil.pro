@@ -3,6 +3,14 @@ QT -= gui
 TEMPLATE = lib
 DEFINES += MLUTIL_LIBRARY
 
+# The Debug library is named libmlutild, so that both can be installed.
+TARGET = mlutil
+CONFIG(debug, debug|release) {
+    TARGET = mlutild
+    DEFINES += MLE_DEBUG
+}
+VERSION = 1.0.0
+
 CONFIG += c++11
 
 # The following define makes your compiler emit warnings if you use
@@ -11,7 +19,7 @@ CONFIG += c++11
 # deprecated API in order to know how to port your code away from it.
 DEFINES += QT_DEPRECATED_WARNINGS
 
-DEFINES += MLE_NOT_DLL
+DEFINES += MLE_NOT_UTIL_DLL
 
 INCLUDEPATH += $$PWD/../../common/include $$PWD/../../linux/include
 
@@ -29,6 +37,8 @@ SOURCES += \
     $$PWD/../../common/src/mlExpandFilename.c \
     $$PWD/../../common/src/mlItoa.c \
     $$PWD/../../common/src/mlLogFile.c \
+    $$PWD/../../common/src/mlReadFile.c \
+    $$PWD/../../common/src/mlTime.c \
     $$PWD/../../common/src/mlUnique.c \
     $$PWD/../../linux/src/MleLinuxMemoryManager.cxx \
     $$PWD/../../linux/src/MleLinuxPath.cxx
@@ -51,7 +61,10 @@ HEADERS += \
     $$PWD/../../common/include/mle/mlLogFile.h \
     $$PWD/../../common/include/mle/mlMacros.h \
     $$PWD/../../common/include/mle/mlMalloc.h \
+    $$PWD/../../common/include/mle/mlReadFile.h \
+    $$PWD/../../common/include/mle/mlTime.h \
     $$PWD/../../common/include/mle/mlToken.h \
+    $$PWD/../../common/include/mle/mlTrace.h \
     $$PWD/../../common/include/mle/mlTypes.h \
     $$PWD/../../common/include/mle/mlUnique.h
 
@@ -59,11 +72,23 @@ HEADERS += \
     $$PWD/../../linux/include/mle/MleLinuxPath.h \
     $$PWD/../../linux/include/mle/mlPlatformDefs.h
 
-# Default rules for deployment.
+# Make the static library too, from the objects of the shared one.
 unix {
-    target.path = /opt/MagicLantern/lib
-    headers.path = /opt/MagicLantern/include/mle
-    headers.files = $$HEADERS
-    INSTALLS += target headers
+    STATIC_LIB = lib$${TARGET}.a
+    QMAKE_POST_LINK = $(DEL_FILE) $$STATIC_LIB && $(AR) $$STATIC_LIB $(OBJECTS)
+    QMAKE_CLEAN += $$STATIC_LIB
 }
-!isEmpty(target.path): INSTALLS += target
+
+# Default rules for deployment, into MLE_ROOT (/opt/MagicLantern if not set).
+unix {
+    MLE_ROOT = $$(MLE_ROOT)
+    isEmpty(MLE_ROOT): MLE_ROOT = /opt/MagicLantern
+
+    target.path = $$MLE_ROOT/lib
+    staticlib.path = $$MLE_ROOT/lib
+    staticlib.files = $$OUT_PWD/$$STATIC_LIB
+    staticlib.CONFIG += no_check_exist
+    headers.path = $$MLE_ROOT/include/mle
+    headers.files = $$HEADERS
+    INSTALLS += target staticlib headers
+}
