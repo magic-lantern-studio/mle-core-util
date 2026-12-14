@@ -94,6 +94,7 @@ add_library(mlutiltest SHARED
   libmlutiltest/testMlTrace.cxx
   libmlutiltest/testMleArray.cxx
   libmlutiltest/testMleDsoLoader.cxx
+  libmlutiltest/testMlTime.cxx
   libmlutiltest/testMlUnique.cxx
   libmlutiltest/testMlExpandFilename.cxx)
 target_include_directories(mlutiltest PRIVATE

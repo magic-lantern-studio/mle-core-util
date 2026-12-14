@@ -53,15 +53,20 @@ char *mlGetUTC()
 {
     char *retValue = NULL;
   
+    // The calls stay outside of assert(), which NDEBUG removes.
     time_t t = time(NULL);
     assert(t != ((time_t)-1)); // error handling
 
     struct tm tm;
     memset(&tm, 0, sizeof(tm));
 #if defined(_WINDOWS)
-	assert(gmtime_s(&tm, &t) == 0);
+    errno_t status = gmtime_s(&tm, &t);
+    assert(status == 0); // error handling
+    (void) status;
 #else
-    assert(gmtime_r(&t, &tm) != NULL); // error handling
+    struct tm *result = gmtime_r(&t, &tm);
+    assert(result != NULL); // error handling
+    (void) result;
 #endif /* ! _WINDOWS */
 
     retValue = mlMalloc(72);

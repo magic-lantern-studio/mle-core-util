@@ -15,6 +15,7 @@ libmlutiltest_la_SOURCES = \
     testMlTrace.cxx \
     testMleArray.cxx \
     testMleDsoLoader.cxx \
+    testMlTime.cxx \
     testMlUnique.cxx \
     testMlExpandFilename.cxx
 
