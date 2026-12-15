@@ -17,7 +17,8 @@ libmlutiltest_la_SOURCES = \
     testMleDsoLoader.cxx \
     testMlTime.cxx \
     testMlUnique.cxx \
-    testMlExpandFilename.cxx
+    testMlExpandFilename.cxx \
+    testMlePath.cxx
 
 # Linker options libTestProgram
 libmlutiltest_la_LDFLAGS = 

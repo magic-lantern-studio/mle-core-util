@@ -96,7 +96,8 @@ add_library(mlutiltest SHARED
   libmlutiltest/testMleDsoLoader.cxx
   libmlutiltest/testMlTime.cxx
   libmlutiltest/testMlUnique.cxx
-  libmlutiltest/testMlExpandFilename.cxx)
+  libmlutiltest/testMlExpandFilename.cxx
+  libmlutiltest/testMlePath.cxx)
 target_include_directories(mlutiltest PRIVATE
   $<TARGET_PROPERTY:GTest::gtest,INTERFACE_INCLUDE_DIRECTORIES>)
 

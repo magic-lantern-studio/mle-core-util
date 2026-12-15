@@ -43,6 +43,7 @@
 // COPYRIGHT_END
 
 // Include Windows header filesn
+#include <vector>
 #include <windows.h>
 
 // Include Magic Lantern header files.
@@ -133,7 +134,7 @@ MleWin32Path::setPlatformPath(const MlChar *platformPath)
 {
     MlBoolean done = FALSE;
     MlUInt	pos = 0, newPos = 0;
-    MlChar	newPath[MAX_PATH];
+    std::vector<MlChar> newPath(strlen((const char *) platformPath) + 3);
     MlChar	firstLetter;
 
     enum State {
@@ -223,8 +224,8 @@ MleWin32Path::setPlatformPath(const MlChar *platformPath)
     // We made it through the state machine, so the 
     // platform specific path was parsed.
 
-    MleMemoryManager::getManager()->resize((void **)&m_Path, strlen((char *)newPath) + 1);
-	strcpy((char *)m_Path, (char *)newPath);
+    MleMemoryManager::getManager()->resize((void **)&m_Path, strlen((char *)newPath.data()) + 1);
+	strcpy((char *)m_Path, (char *)newPath.data());
 	//strcpy_s((char*)m_Path, (strlen((char*)newPath) + 1) * sizeof(char), (char*)newPath);
     MleMemoryManager::getManager()->resize((void **)&m_PlatformPath, strlen((char *)platformPath) + 1);
     strcpy((char *)m_PlatformPath, (char *)platformPath);
@@ -246,7 +247,7 @@ MleWin32Path::setPath(const MlChar *path)
 {
     MlBoolean done = FALSE;
     MlUInt	pos = 0, newPos = 0;
-    MlChar	newPath[MAX_PATH];
+    std::vector<MlChar> newPath(strlen((const char *) path) + 3);
 
     enum State {
 	    START,
@@ -349,8 +350,8 @@ MleWin32Path::setPath(const MlChar *path)
 
     MleMemoryManager::getManager()->resize((void**) &m_Path, strlen((char *)path) + 1);
     strcpy((char *)m_Path, (char *)path);
-    MleMemoryManager::getManager()->resize((void**) &m_PlatformPath, strlen((char *)newPath) + 1);
-    strcpy((char *)m_PlatformPath, (char *)newPath);
+    MleMemoryManager::getManager()->resize((void**) &m_PlatformPath, strlen((char *)newPath.data()) + 1);
+    strcpy((char *)m_PlatformPath, (char *)newPath.data());
 
     return MLE_S_OK;
 }

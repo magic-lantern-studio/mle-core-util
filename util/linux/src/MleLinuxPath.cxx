@@ -46,6 +46,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <ctype.h>
+#include <string>
 
 // Include Magic Lantern header files.
 #include "mle/mlAssert.h"
@@ -138,20 +139,11 @@ MleLinuxPath::~MleLinuxPath()
 MlResult    
 MleLinuxPath::setPlatformPath(const MlChar *platformPath)
 {
-    MlBoolean done = FALSE;
-    MlUInt    pos = 0;
-    MlChar    newPath[MAX_PATH];
+    // A copy, of whatever length, in case platformPath is one of the strings below.
+    const std::string newPath((const char *) platformPath);
 
-    while (! done)
-    {
-        MlChar next = platformPath[pos];
-        newPath[pos] = next;
-        if (next == '\0') done = TRUE;
-        else pos++;
-    }
-
-    MleMemoryManager::getManager()->resize((void **)&m_Path, strlen((char *)newPath) + 1);
-    strcpy((char *)m_Path, (char *)newPath);
+    MleMemoryManager::getManager()->resize((void **)&m_Path, newPath.size() + 1);
+    strcpy((char *)m_Path, newPath.c_str());
     MleMemoryManager::getManager()->resize((void **)&m_PlatformPath, strlen((char *)platformPath) + 1);
     strcpy((char *)m_PlatformPath, (char *)platformPath);
 
@@ -169,22 +161,13 @@ MleLinuxPath::getPlatformPath() const
 MlResult    
 MleLinuxPath::setPath(const MlChar *path)
 {
-    MlBoolean done = FALSE;
-    MlUInt    pos = 0;
-    MlChar    newPath[MAX_PATH];
-
-    while (! done)
-    {  
-        MlChar next = path[pos];
-        newPath[pos] = next;
-        if (next == '\0') done = TRUE;
-        else pos++;
-    }
+    // A copy, of whatever length, in case path is one of the strings below.
+    const std::string newPath((const char *) path);
 
     MleMemoryManager::getManager()->resize((void**) &m_Path, strlen((char *)path) + 1);
     strcpy((char *)m_Path, (char *)path);
-    MleMemoryManager::getManager()->resize((void**) &m_PlatformPath, strlen((char *)newPath) + 1);
-    strcpy((char *)m_PlatformPath, (char *)newPath);
+    MleMemoryManager::getManager()->resize((void**) &m_PlatformPath, newPath.size() + 1);
+    strcpy((char *)m_PlatformPath, newPath.c_str());
 
     return MLE_S_OK;
 }
