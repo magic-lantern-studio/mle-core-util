@@ -119,6 +119,17 @@ add_library(
     ../src/MleLinuxMemoryManager.cxx
     ../src/MleLinuxPath.cxx)
 
+  # Optionally send the logging API (mle/mlLog.h) to log4cxx.
+  option(WITH_LOG4CXX "Use log4cxx as the backend of the logging API" OFF)
+  if (WITH_LOG4CXX)
+    pkg_check_modules(LOG4CXX REQUIRED IMPORTED_TARGET liblog4cxx)
+    foreach(target mlutilShared mlutilStatic)
+      target_sources(${target} PRIVATE ../../common/src/mlLogLog4cxx.cxx)
+      target_compile_definitions(${target} PRIVATE HAVE_LOG4CXX)
+      target_link_libraries(${target} PRIVATE PkgConfig::LOG4CXX)
+    endforeach()
+  endif()
+
   # Specify the shared library properties
   set_target_properties(mlutilShared PROPERTIES
     OUTPUT_NAME mlutil

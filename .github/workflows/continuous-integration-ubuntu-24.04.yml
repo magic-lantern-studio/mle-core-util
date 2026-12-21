@@ -13,6 +13,8 @@ jobs:
       fail-fast: false
       matrix:
         build_type: [ Release, Debug ]
+        # The log4cxx backend of the logging API is optional; build both ways.
+        log4cxx: [ OFF, ON ]
 
     steps:
       - uses: actions/checkout@v4
@@ -22,11 +24,16 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y build-essential cmake pkg-config
 
+      - name: Install log4cxx
+        if: matrix.log4cxx == 'ON'
+        run: sudo apt-get install -y liblog4cxx-dev
+
       - name: Configure
         run: >
           cmake -S util/linux/build -B build_${{ matrix.build_type }}
           -G "Unix Makefiles"
           -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
+          -DWITH_LOG4CXX=${{ matrix.log4cxx }}
           -DCMAKE_INSTALL_PREFIX=${{ github.workspace }}/stage
 
       - name: Build
@@ -38,5 +45,6 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: mle-core-util-ubuntu-24.04-${{ matrix.build_type }}
+          # Other repositories download the artifacts without the suffix.
+          name: mle-core-util-ubuntu-24.04-${{ matrix.build_type }}${{ matrix.log4cxx == 'ON' && '-log4cxx' || '' }}
           path: stage

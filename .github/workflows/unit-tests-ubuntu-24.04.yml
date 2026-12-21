@@ -13,10 +13,14 @@ env:
 
 jobs:
   unit-tests:
-    name: Ubuntu 24.04 Unit Tests
+    name: Ubuntu 24.04 Unit Tests (log4cxx ${{ matrix.log4cxx }})
     runs-on: ubuntu-24.04
     # Skip the tests if the build failed or was cancelled.
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    strategy:
+      fail-fast: false
+      matrix:
+        log4cxx: [ OFF, ON ]
 
     steps:
       # Test the same commit that was built.
@@ -31,6 +35,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y build-essential cmake libgtest-dev
 
+      - name: Install log4cxx
+        if: matrix.log4cxx == 'ON'
+        run: sudo apt-get install -y pkg-config liblog4cxx-dev
+
       # Download the Debug libmlutil built by the Ubuntu build into $MLE_ROOT.
       # When started manually, the latest successful build is used.
       - name: Download mle-core-util artifacts
@@ -40,7 +48,7 @@ jobs:
         run: |
           gh run download $RUN_ID \
             --repo ${{ github.repository }} \
-            --name mle-core-util-ubuntu-24.04-Debug \
+            --name mle-core-util-ubuntu-24.04-Debug${{ matrix.log4cxx == 'ON' && '-log4cxx' || '' }} \
             --dir "$MLE_ROOT"
           ls -R "$MLE_ROOT"
 
@@ -48,6 +56,7 @@ jobs:
         run: |
           cmake -S util/linux/test -B build/libmlutil-test -G "Unix Makefiles" \
             -DCMAKE_BUILD_TYPE=Debug \
+            -DWITH_LOG4CXX=${{ matrix.log4cxx }} \
             -DCMAKE_PREFIX_PATH="$MLE_ROOT"
           cmake --build build/libmlutil-test --parallel 4
 

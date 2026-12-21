@@ -12,6 +12,11 @@
  *
  * Messages go to stderr by default, and also to a file once mlLogSetFile()
  * has been called. All of the functions may be called from several threads.
+ *
+ * A library built with log4cxx (CMake option WITH_LOG4CXX) hands messages to
+ * log4cxx instead, once the application has configured it. The logger is
+ * "mle.<component>", and its level then decides what is written: the debug
+ * filter, mlLogSetFile() and mlLogSetConsole() do not apply.
  */
 
 // COPYRIGHT_BEGIN

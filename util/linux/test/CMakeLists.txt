@@ -159,3 +159,29 @@ set_tests_properties(logExample PROPERTIES
 set_tests_properties(logExampleRelease PROPERTIES
   PASS_REGULAR_EXPRESSION "ERROR.*WARN.*INFO"
   FAIL_REGULAR_EXPRESSION "DEBUG")
+
+# Tests of the log4cxx backend. Turn this on when libmlutil was built with
+# WITH_LOG4CXX.
+option(WITH_LOG4CXX "Test the log4cxx backend of the logging API" OFF)
+if (WITH_LOG4CXX)
+  find_package(PkgConfig REQUIRED)
+  pkg_check_modules(LOG4CXX REQUIRED IMPORTED_TARGET liblog4cxx)
+
+  # A separate program, because log4cxx is configured for a whole process.
+  add_executable(log4cxxTest log4cxxTest/testLog4cxx.cxx)
+  target_link_libraries(log4cxxTest
+    ${MLUTIL_LIBRARY}
+    PkgConfig::LOG4CXX
+    GTest::gtest_main
+    ${CMAKE_DL_LIBS}
+    Threads::Threads)
+  add_test(NAME log4cxxTest COMMAND log4cxxTest)
+
+  # A properties file alone, without any code, takes over the output.
+  add_test(NAME logExampleProperties COMMAND logExample)
+  set_tests_properties(logExampleProperties PROPERTIES
+    ENVIRONMENT
+      "LOG4CXX_CONFIGURATION=${CMAKE_CURRENT_SOURCE_DIR}/log4cxxTest/log4cxx.properties"
+    PASS_REGULAR_EXPRESSION "log4cxx ERROR mle.title - cannot open scene"
+    FAIL_REGULAR_EXPRESSION "INFO")
+endif()

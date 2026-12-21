@@ -53,6 +53,9 @@
 #include "mle/mlDebug.h"
 #include "mle/mlMalloc.h"
 #include "mle/mlTime.h"
+#if defined(HAVE_LOG4CXX)
+#include "mlLogBackend.h"
+#endif
 
 /* Guards the destinations, so that lines are not mixed or lost. */
 #if defined(_WINDOWS)
@@ -102,6 +105,14 @@ MlBoolean mlLogEnabled(MlLogSeverity severity, const char *component)
 {
     MleDebugMgrP *filter;
 
+#if defined(HAVE_LOG4CXX)
+    /* A configured log4cxx decides, for every severity. */
+    int enabled = _mlLog4cxxEnabled(severity, component);
+
+    if (enabled >= 0)
+        return enabled ? TRUE : FALSE;
+#endif
+
     if (severity <= ML_LOG_WARN)
         return TRUE;
 
@@ -118,7 +129,7 @@ void mlLogWrite(MlLogSeverity severity, const char *component,
 {
     char line[BUFSIZ];
     char *utc, *cp;
-    size_t length;
+    size_t length, start;
     va_list args;
 
     if (! mlLogEnabled(severity, component))
@@ -130,7 +141,7 @@ void mlLogWrite(MlLogSeverity severity, const char *component,
         component ? component : "", component ? ": " : "");
     mlFree(utc);
 
-    length = strlen(line);
+    length = start = strlen(line);
     va_start(args, format);
     vsnprintf(line + length, sizeof(line) - 1 - length, format, args);
     va_end(args);
@@ -138,6 +149,15 @@ void mlLogWrite(MlLogSeverity severity, const char *component,
     for (cp = line; *cp; cp++)
         if (*cp == '\n' || *cp == '\r')
             *cp = ' ';
+
+#if defined(HAVE_LOG4CXX)
+    /* log4cxx adds its own time, level and logger name. */
+    if (_mlLog4cxxWrite(severity, component, line + start))
+        return;
+#else
+    (void) start;
+#endif
+
     strcpy(cp, "\n");
 
     LOG_LOCK();
