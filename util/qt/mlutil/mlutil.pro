@@ -36,6 +36,7 @@ SOURCES += \
     $$PWD/../../common/src/MleTemplate.cxx \
     $$PWD/../../common/src/mlExpandFilename.c \
     $$PWD/../../common/src/mlItoa.c \
+    $$PWD/../../common/src/mlLog.c \
     $$PWD/../../common/src/mlLogFile.c \
     $$PWD/../../common/src/mlReadFile.c \
     $$PWD/../../common/src/mlTime.c \
@@ -58,6 +59,7 @@ HEADERS += \
     $$PWD/../../common/include/mle/mlExpandFilename.h \
     $$PWD/../../common/include/mle/mlFileio.h \
     $$PWD/../../common/include/mle/mlItoa.h \
+    $$PWD/../../common/include/mle/mlLog.h \
     $$PWD/../../common/include/mle/mlLogFile.h \
     $$PWD/../../common/include/mle/mlMacros.h \
     $$PWD/../../common/include/mle/mlMalloc.h \

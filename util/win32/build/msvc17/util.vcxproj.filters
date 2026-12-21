@@ -31,6 +31,9 @@
     <ClCompile Include="..\..\..\common\src\mlItoa.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\common\src\mlLog.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\..\common\src\mlLogFile.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -91,6 +94,9 @@
       <Filter>Headers Files</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\common\include\mle\mlItoa.h">
+      <Filter>Headers Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\common\include\mle\mlLog.h">
       <Filter>Headers Files</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\common\include\mle\mlLogFile.h">

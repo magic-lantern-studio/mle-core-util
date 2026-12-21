@@ -93,6 +93,7 @@ add_library(
     ../../common/src/MleTemplate.cxx
     ../../common/src/mlExpandFilename.c
     ../../common/src/mlLogFile.c
+    ../../common/src/mlLog.c
     ../../common/src/mlReadFile.c
     ../../common/src/mlUnique.c
     ../../common/src/mlItoa.c
@@ -110,6 +111,7 @@ add_library(
     ../../common/src/MleTemplate.cxx
     ../../common/src/mlExpandFilename.c
     ../../common/src/mlLogFile.c
+    ../../common/src/mlLog.c
     ../../common/src/mlReadFile.c
     ../../common/src/mlUnique.c
     ../../common/src/mlItoa.c
@@ -174,6 +176,7 @@ add_library(
       ../../common/include/mle/mlExpandFilename.h
       ../../common/include/mle/mlFileio.h
       ../../common/include/mle/mlLogFile.h
+      ../../common/include/mle/mlLog.h
       ../../common/include/mle/mlMacros.h
       ../../common/include/mle/mlMalloc.h
       ../../common/include/mle/mlReadFile.h

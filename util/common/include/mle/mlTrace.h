@@ -14,6 +14,8 @@
  * This file contains the trace macros defined
  * for Magic Lantern. It is designed to be shared by both C
  * and C++ programs.
+ *
+ * These macros are deprecated; new code should use mle/mlLog.h.
  */
 
 // COPYRIGHT_BEGIN
@@ -76,6 +78,10 @@ error...undefined platform
 #if defined(_WINDOWS)|| defined(__linux__) || defined(__APPLE__)
 /**
  * Trace macro for displaying informative messages.
+ *
+ * @deprecated Use the logging API in mle/mlLog.h, which takes a printf
+ * style message.
+ *
  * - turned on if MLE_DEBUG flag is set.
  * It will write a log entry to file.
  */
@@ -102,6 +108,10 @@ error...undefined platform (must define one of __linux__, __APPLE__, _WINDOWS)
 #if defined(_WINDOWS) || defined(__linux__) || defined(__APPLE__)
 /**
  * Trace macro for displaying warning messages in debug mode.
+ *
+ * @deprecated Use the logging API in mle/mlLog.h, which takes a printf
+ * style message.
+ *
  * - turned on if MLE_DEBUG flag is set.
  * It will write a log entry to file.
  */
@@ -128,6 +138,10 @@ error...undefined platform (must define one of __linux__, __APPLE__, _WINDOWS)
 #if defined(_WINDOWS)|| defined(__linux__) || defined(__APPLE__)
 /**
  * Trace macro for displaying error messages in debug mode.
+ *
+ * @deprecated Use the logging API in mle/mlLog.h, which takes a printf
+ * style message.
+ *
  * - turned on if MLE_DEBUG flag is set.
  * It will write a log entry to file.
  */

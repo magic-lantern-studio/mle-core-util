@@ -370,6 +370,7 @@ xcopy /Y ..\..\include\mle\* $(MLE_ROOT)\include\mle
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='ReleaseDSO|x64'">%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
+    <ClCompile Include="..\..\..\common\src\mlLog.c" />
     <ClCompile Include="..\..\..\common\src\mlLogFile.c">
       <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='DebugDSO|x64'">%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
@@ -410,6 +411,7 @@ xcopy /Y ..\..\include\mle\* $(MLE_ROOT)\include\mle
     <ClInclude Include="..\..\..\common\include\mle\mlExpandFilename.h" />
     <ClInclude Include="..\..\..\common\include\mle\mlFileio.h" />
     <ClInclude Include="..\..\include\mle\mlGetopt.h" />
+    <ClInclude Include="..\..\..\common\include\mle\mlLog.h" />
     <ClInclude Include="..\..\..\common\include\mle\mlLogFile.h" />
     <ClInclude Include="..\..\..\common\include\mle\mlMacros.h" />
     <ClInclude Include="..\..\..\common\include\mle\mlMalloc.h" />

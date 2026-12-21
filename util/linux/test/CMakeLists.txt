@@ -36,7 +36,7 @@
 cmake_minimum_required(VERSION 3.10 FATAL_ERROR)
 
 # Project name and enable C++ support
-project(libmlutil-test VERSION 1.0.0 LANGUAGES CXX)
+project(libmlutil-test VERSION 1.0.0 LANGUAGES C CXX)
 
 # Require C++17
 set(CMAKE_CXX_STANDARD 17)
@@ -96,6 +96,7 @@ add_library(mlutiltest SHARED
   libmlutiltest/testMlAssert.cxx
   libmlutiltest/testMlDebug.cxx
   libmlutiltest/testLogFile.cxx
+  libmlutiltest/testMlLog.cxx
   libmlutiltest/testMlTrace.cxx
   libmlutiltest/testMleArray.cxx
   libmlutiltest/testMleDsoLoader.cxx
@@ -141,3 +142,20 @@ add_dependencies(exampleProgram DsoDebugClass DsoLibDebugClass DsoPlainClass)
 
 enable_testing()
 add_test(NAME libmlutil-test COMMAND exampleProgram)
+
+# The logging example, built as C with and without MLE_DEBUG.
+foreach(example logExample logExampleRelease)
+  add_executable(${example} logExample/logExample.c)
+  target_link_libraries(${example}
+    ${MLUTIL_LIBRARY}
+    ${CMAKE_DL_LIBS}
+    Threads::Threads)
+  add_test(NAME ${example} COMMAND ${example})
+  set_tests_properties(${example} PROPERTIES ENVIRONMENT "MLE_DEBUG=title.*")
+endforeach()
+target_compile_options(logExampleRelease PRIVATE -UMLE_DEBUG)
+set_tests_properties(logExample PROPERTIES
+  PASS_REGULAR_EXPRESSION "ERROR.*WARN.*INFO.*DEBUG")
+set_tests_properties(logExampleRelease PROPERTIES
+  PASS_REGULAR_EXPRESSION "ERROR.*WARN.*INFO"
+  FAIL_REGULAR_EXPRESSION "DEBUG")

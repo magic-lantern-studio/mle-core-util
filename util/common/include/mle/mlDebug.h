@@ -230,13 +230,6 @@ EXTERN MLE_UTIL_API signed long mlDebugGetLevel(MleDebugMgrP *manager,const char
 EXTERN MLE_UTIL_API void mlDebugDump(MleDebugMgrP *manager);
 
 
-#if defined(MLE_DEBUG)
-
-extern MLE_UTIL_API MleDebugMgrP *g_mlDebugMgr;
-
-
-/* Useful macros. */
-
 /**
  * Get the global debug manager used by the MLE_DEBUG macros, creating it
  * on first use. This function may be called from several threads.
@@ -244,6 +237,13 @@ extern MLE_UTIL_API MleDebugMgrP *g_mlDebugMgr;
  * @return A pointer to the global debug manager is returned.
  */
 EXTERN MLE_UTIL_API MleDebugMgrP *mlDebugGlobal(void);
+
+#if defined(MLE_DEBUG)
+
+extern MLE_UTIL_API MleDebugMgrP *g_mlDebugMgr;
+
+
+/* Useful macros. */
 
 /**
  * @brief Debug using full component, category and level specifications.

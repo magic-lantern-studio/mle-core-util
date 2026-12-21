@@ -304,6 +304,7 @@ xcopy /Y ..\..\..\common\include\mle\* $(MLE_HOME)\include\mle
     <ClInclude Include="..\..\..\common\include\mle\mlExpandFilename.h" />
     <ClInclude Include="..\..\..\common\include\mle\mlFileio.h" />
     <ClInclude Include="..\..\..\common\include\mle\mlItoa.h" />
+    <ClInclude Include="..\..\..\common\include\mle\mlLog.h" />
     <ClInclude Include="..\..\..\common\include\mle\mlLogFile.h" />
     <ClInclude Include="..\..\..\common\include\mle\mlMacros.h" />
     <ClInclude Include="..\..\..\common\include\mle\mlMalloc.h" />
@@ -323,6 +324,7 @@ xcopy /Y ..\..\..\common\include\mle\* $(MLE_HOME)\include\mle
     <ClCompile Include="..\..\..\common\src\MleTemplate.cxx" />
     <ClCompile Include="..\..\..\common\src\mlExpandFilename.c" />
     <ClCompile Include="..\..\..\common\src\mlItoa.c" />
+    <ClCompile Include="..\..\..\common\src\mlLog.c" />
     <ClCompile Include="..\..\..\common\src\mlLogFile.c" />
     <ClCompile Include="..\..\..\common\src\mlTime.c" />
     <ClCompile Include="..\..\..\common\src\mlUnique.c" />
