@@ -32,6 +32,13 @@
 // COPYRIGHT_END
 
 // Include Google Test header files.
+#include <malloc.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
+#include <fstream>
+#include <string>
+
 #include "gtest/gtest.h"
 
 // Include Magic Lantern header files.
@@ -126,3 +133,69 @@ TEST(LogFileTest, PrintfLogFile) {
 
 
 
+
+static std::string readFile(const char *path) {
+    std::ifstream in(path);
+    return std::string(std::istreambuf_iterator<char>(in),
+                       std::istreambuf_iterator<char>());
+}
+
+TEST(LogFileTest, LongMessageIsTruncated) {
+    unlink(CATEGORY);
+    EXPECT_EXIT({
+        std::string big(4 * BUFSIZ, 'a');
+        MleLogFileP *log = mlLogFileCreate(CATEGORY, NAME, TAG);
+        mlLogFileSetDirectory(log, ".");
+        mlLogFileOpen(log);
+        mlLogFilePrintf(log, "%s", big.c_str());
+        mlLogFileDelete(log);
+        exit(0);
+    }, ::testing::ExitedWithCode(0), "");
+
+    std::string text = readFile(CATEGORY);
+    EXPECT_GT(text.size(), static_cast<size_t>(BUFSIZ) / 2);
+    EXPECT_LE(text.size(), static_cast<size_t>(BUFSIZ));
+    ASSERT_FALSE(text.empty());
+    EXPECT_EQ(text.back(), '\n');
+    unlink(CATEGORY);
+}
+
+TEST(LogFileTest, OpenCreatesDirectoryAndRespectsUmask) {
+    const char *dir = "mlLogTestDir";
+    const std::string path = std::string(dir) + "/" + CATEGORY;
+    unlink(path.c_str());
+    rmdir(dir);
+
+    mode_t mask = umask(022);
+    MleLogFileP *log = mlLogFileCreate(CATEGORY, NAME, TAG);
+    mlLogFileSetDirectory(log, dir);
+    EXPECT_TRUE(mlLogFileOpen(log));
+    mlLogFileDelete(log);
+    EXPECT_EQ(umask(mask), static_cast<mode_t>(022));
+
+    struct stat info;
+    ASSERT_EQ(stat(path.c_str(), &info), 0);
+    EXPECT_EQ(info.st_mode & 0777, static_cast<mode_t>(0644));
+    unlink(path.c_str());
+    rmdir(dir);
+}
+
+TEST(LogFileTest, FailedOpenKeepsUmask) {
+    mode_t mask = umask(027);
+    MleLogFileP *log = mlLogFileCreate(CATEGORY, NAME, TAG);
+    mlLogFileSetDirectory(log, "no/such/directory");
+    EXPECT_FALSE(mlLogFileOpen(log));
+    mlLogFileDelete(log);
+    EXPECT_EQ(umask(mask), static_cast<mode_t>(027));
+}
+
+#if defined(__GLIBC__)
+TEST(LogFileTest, DeleteFreesDescriptor) {
+    mlLogFileDelete(mlLogFileCreate(CATEGORY, NAME, TAG));
+    size_t before = mallinfo2().uordblks;
+    for (int i = 0; i < 10000; i++)
+        mlLogFileDelete(mlLogFileCreate(CATEGORY, NAME, TAG));
+    // A leaked descriptor would cost more than 400 KB here.
+    EXPECT_LT(mallinfo2().uordblks, before + 100000);
+}
+#endif

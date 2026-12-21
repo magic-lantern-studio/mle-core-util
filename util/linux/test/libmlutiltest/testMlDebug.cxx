@@ -39,6 +39,10 @@
 #include <fcntl.h>
 
 // Include Google Test header files.
+#include <atomic>
+#include <thread>
+#include <vector>
+
 #include "gtest/gtest.h"
 
 // Include Magic Lantern header files.
@@ -283,4 +287,88 @@ TEST(MlDebugTest, ConvenienceMacros) {
     // Clean up.
     mlDebugMgr = NULL;
     unlink(TEST_FILE);
+}
+
+// Build a debug manager from a filter string, using a private variable.
+static MleDebugMgrP *createFromFilter(const char *filter) {
+    setenv("MLE_TEST_FILTER", filter, 1);
+    MleDebugMgrP *manager = mlDebugCreate("MLE_TEST_FILTER", BOGUS_FILE);
+    unsetenv("MLE_TEST_FILTER");
+    return manager;
+}
+
+static bool matches(const char *filter, const char *component,
+                    const char *category, long level) {
+    MleDebugMgrP *manager = createFromFilter(filter);
+    bool result = mlDebugMatch(manager, component, category, level);
+    mlDebugDelete(manager);
+    return result;
+}
+
+TEST(MlDebugTest, Wildcards) {
+    EXPECT_TRUE(matches("*", "mlert", "info", 0));
+    EXPECT_TRUE(matches("*", NULL, "info", 0));
+    EXPECT_TRUE(matches("mlert.*", "mlert", "info", 0));
+    EXPECT_TRUE(matches("mlert.*", NULL, "info", 0));
+    EXPECT_FALSE(matches("mlert.*", "dwp", "info", 0));
+    EXPECT_TRUE(matches("*.info", "mlert", "info", 0));
+    EXPECT_FALSE(matches("*.info", "mlert", "io", 0));
+    EXPECT_TRUE(matches("info=5", "mlert", "info", 5));
+    EXPECT_FALSE(matches("info=5", "mlert", "info", 6));
+    EXPECT_TRUE(matches("*=2", "mlert", "info", 2));
+    // A specific entry still applies when a wildcard entry is too low.
+    EXPECT_TRUE(matches("*.info=1, mlert.info=5", "mlert", "info", 5));
+}
+
+TEST(MlDebugTest, BlankEntriesAndComments) {
+    EXPECT_TRUE(matches("a.x\n\nb.y", "b", "y", 0));
+    EXPECT_TRUE(matches("a.x;;b.y", "b", "y", 0));
+    EXPECT_TRUE(matches("# a comment\nb.y", "b", "y", 0));
+    EXPECT_TRUE(matches("a.x # a comment\n# another\n\nb.y=2", "b", "y", 2));
+    EXPECT_FALSE(matches("# b.y", "b", "y", 0));
+}
+
+TEST(MlDebugTest, GetLevel) {
+    MleDebugMgrP *manager = createFromFilter("mlert.info=5, dwp.info=2, io");
+    EXPECT_EQ(mlDebugGetLevel(manager, "info"), 5);
+    EXPECT_EQ(mlDebugGetLevel(manager, "io"), 0);
+    EXPECT_EQ(mlDebugGetLevel(manager, "bogus"), -1);
+    mlDebugDelete(manager);
+}
+
+TEST(MlDebugTest, MacrosAreSingleStatements) {
+    g_mlDebugMgr = createFromFilter("mlert.info=5");
+    int ran = 0;
+    bool other = false;
+
+    // Each macro must be usable as the only statement of an if with an else.
+    if (ran == 0) MLE_DEBUG_FULL("mlert", "info", 1, { ran++; }); else other = true;
+    if (ran == 1) MLE_DEBUG_CAT("info", { ran++; }); else other = true;
+    if (ran == 2) MLE_DEBUG_CATLEVEL("info", 1, { ran++; }); else other = true;
+    if (ran == 3) MLE_DEBUG_CMPT("mlert", { ran++; }); else other = true;
+    if (ran == 4) MLE_DEBUG_CMPTLEVEL("mlert", 1, { ran++; }); else other = true;
+
+    EXPECT_EQ(ran, 5);
+    EXPECT_FALSE(other);
+    mlDebugDelete(g_mlDebugMgr);
+    g_mlDebugMgr = NULL;
+}
+
+TEST(MlDebugTest, FirstUseFromSeveralThreads) {
+    setenv(MLE_DEBUG_ENVVAR, "mlert.info", 1);
+    g_mlDebugMgr = NULL;
+    std::atomic<int> ran{0};
+    std::vector<std::thread> threads;
+    for (int i = 0; i < 8; i++)
+        threads.emplace_back([&ran]() {
+            for (int j = 0; j < 100; j++)
+                MLE_DEBUG_FULL("mlert", "info", 0, { ran++; });
+        });
+    for (auto &thread : threads)
+        thread.join();
+
+    EXPECT_EQ(ran, 800);
+    unsetenv(MLE_DEBUG_ENVVAR);
+    mlDebugDelete(g_mlDebugMgr);
+    g_mlDebugMgr = NULL;
 }

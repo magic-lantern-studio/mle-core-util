@@ -87,8 +87,13 @@ include_directories(
 # The unit test library, libmlutiltest. Like the autotools build, it is not
 # linked against Google Test or libmlutil; the symbols are resolved by
 # exampleProgram, which loads it.
+# A wrong printf format in an assert macro fails the build.
+set_source_files_properties(libmlutiltest/testMlAssert.cxx
+  PROPERTIES COMPILE_OPTIONS -Werror=format)
+
 add_library(mlutiltest SHARED
   libmlutiltest/libmlutiltest.cxx
+  libmlutiltest/testMlAssert.cxx
   libmlutiltest/testMlDebug.cxx
   libmlutiltest/testLogFile.cxx
   libmlutiltest/testMlTrace.cxx

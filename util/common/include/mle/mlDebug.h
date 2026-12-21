@@ -238,6 +238,14 @@ extern MLE_UTIL_API MleDebugMgrP *g_mlDebugMgr;
 /* Useful macros. */
 
 /**
+ * Get the global debug manager used by the MLE_DEBUG macros, creating it
+ * on first use. This function may be called from several threads.
+ *
+ * @return A pointer to the global debug manager is returned.
+ */
+EXTERN MLE_UTIL_API MleDebugMgrP *mlDebugGlobal(void);
+
+/**
  * @brief Debug using full component, category and level specifications.
  *
  * @param component The debug component to compare against.
@@ -245,10 +253,12 @@ extern MLE_UTIL_API MleDebugMgrP *g_mlDebugMgr;
  * @param level The debug level to compare against.
  * @param The block of code to execute if all three specifications match.
  */
-#define MLE_DEBUG_FULL(component,category,level,block) \
-    if ( !g_mlDebugMgr ) g_mlDebugMgr = mlDebugCreate(MLE_DEBUG_ENVVAR,MLE_DEBUG_FILE); \
-    if (MLE_DEBUG_MATCH(g_mlDebugMgr->flags)) \
-        { if (mlDebugMatch(g_mlDebugMgr,component,category,level)) block }
+#define MLE_DEBUG_FULL(component,category,level,block)                   \
+do {                                                                     \
+    MleDebugMgrP *_mlDbg = mlDebugGlobal();                              \
+    if (_mlDbg && MLE_DEBUG_MATCH(_mlDbg->flags) &&                      \
+        mlDebugMatch(_mlDbg,component,category,level)) block             \
+} while (0)
 
 /**
  * @brief Debug using just the category specification.
@@ -256,10 +266,12 @@ extern MLE_UTIL_API MleDebugMgrP *g_mlDebugMgr;
  * @param category The debug category to compare against.
  * @param The block of code to execute if the category specification matches.
  */
-#define MLE_DEBUG_CAT(category,block) \
-    if ( !g_mlDebugMgr ) g_mlDebugMgr = mlDebugCreate(MLE_DEBUG_ENVVAR,MLE_DEBUG_FILE); \
-    if (MLE_DEBUG_MATCH(g_mlDebugMgr->flags)) \
-        { if (mlDebugMatch(g_mlDebugMgr,NULL,category,0)) block }
+#define MLE_DEBUG_CAT(category,block)                                    \
+do {                                                                     \
+    MleDebugMgrP *_mlDbg = mlDebugGlobal();                              \
+    if (_mlDbg && MLE_DEBUG_MATCH(_mlDbg->flags) &&                      \
+        mlDebugMatch(_mlDbg,NULL,category,0)) block                      \
+} while (0)
 
 /**
  * @brief Debug using the category and level specifications.
@@ -268,10 +280,12 @@ extern MLE_UTIL_API MleDebugMgrP *g_mlDebugMgr;
  * @param level The debug level to compare against.
  * @param The block of code to execute if the category and level specification match.
  */
-#define MLE_DEBUG_CATLEVEL(category,level,block) \
-    if ( !g_mlDebugMgr ) g_mlDebugMgr = mlDebugCreate(MLE_DEBUG_ENVVAR,MLE_DEBUG_FILE); \
-    if (MLE_DEBUG_MATCH(g_mlDebugMgr->flags)) \
-        { if (mlDebugMatch(g_mlDebugMgr,NULL,category,level)) block }
+#define MLE_DEBUG_CATLEVEL(category,level,block)                         \
+do {                                                                     \
+    MleDebugMgrP *_mlDbg = mlDebugGlobal();                              \
+    if (_mlDbg && MLE_DEBUG_MATCH(_mlDbg->flags) &&                      \
+        mlDebugMatch(_mlDbg,NULL,category,level)) block                  \
+} while (0)
 
 /**
  * @brief Debug using just the component specification.
@@ -279,10 +293,12 @@ extern MLE_UTIL_API MleDebugMgrP *g_mlDebugMgr;
  * @param category The debug component to compare against.
  * @param The block of code to execute if the component specification matches.
  */
-#define MLE_DEBUG_CMPT(component,block) \
-    if ( !g_mlDebugMgr ) g_mlDebugMgr = mlDebugCreate(MLE_DEBUG_ENVVAR,MLE_DEBUG_FILE); \
-    if (MLE_DEBUG_MATCH(g_mlDebugMgr->flags)) \
-        { if (mlDebugMatch(g_mlDebugMgr,component,NULL,0)) block }
+#define MLE_DEBUG_CMPT(component,block)                                  \
+do {                                                                     \
+    MleDebugMgrP *_mlDbg = mlDebugGlobal();                              \
+    if (_mlDbg && MLE_DEBUG_MATCH(_mlDbg->flags) &&                      \
+        mlDebugMatch(_mlDbg,component,NULL,0)) block                     \
+} while (0)
 
 /**
  * @brief Debug using the component and level specifications.
@@ -291,10 +307,12 @@ extern MLE_UTIL_API MleDebugMgrP *g_mlDebugMgr;
  * @param level The debug level to compare against.
  * @param The block of code to execute if the component and level specifications match.
  */
-#define MLE_DEBUG_CMPTLEVEL(component,level,block) \
-    if ( !g_mlDebugMgr ) g_mlDebugMgr = mlDebugCreate(MLE_DEBUG_ENVVAR,MLE_DEBUG_FILE); \
-    if (MLE_DEBUG_MATCH(g_mlDebugMgr->flags)) \
-        { if (mlDebugMatch(g_mlDebugMgr,component,NULL,level)) block }
+#define MLE_DEBUG_CMPTLEVEL(component,level,block)                       \
+do {                                                                     \
+    MleDebugMgrP *_mlDbg = mlDebugGlobal();                              \
+    if (_mlDbg && MLE_DEBUG_MATCH(_mlDbg->flags) &&                      \
+        mlDebugMatch(_mlDbg,component,NULL,level)) block                 \
+} while (0)
 
 #else
 

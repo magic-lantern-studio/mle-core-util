@@ -46,6 +46,7 @@
 #ifdef _WINDOWS
 #include <string.h>
 #include <process.h>
+#include <direct.h>
 #else
 #include <string.h>
 #include <strings.h>
@@ -158,6 +159,7 @@ mlLogFileDelete(MleLogFileP *logFile)
     MLE_ASSERT(logFile != NULL);
 
     _mlLogFileDeinit(logFile);
+    mlFree(logFile);
 }
 
 
@@ -198,17 +200,20 @@ mlLogFileOpen(MleLogFileP *logFile)
 {
     /* Declare local variables. */
     char *fileName;
-#ifdef _WINDOWS
-    int mode = _umask(0);
-#else
-    mode_t mode = umask(0);
-#endif /* _WINDOWS */
     MlBoolean retValue = TRUE;
 
     MLE_ASSERT(logFile != NULL);
 
     /* Check if already open. */
     if (! logFile->m_isOpen) {
+
+        /* Create the directory if only its last part is missing. A failure
+         * shows up when the file is opened. */
+#ifdef _WINDOWS
+        (void) _mkdir(logFile->m_directory);
+#else
+        (void) mkdir(logFile->m_directory,0777);
+#endif
 
         /* Allocate space for file name ... */
         fileName = (char *)mlMalloc(
@@ -228,11 +233,6 @@ mlLogFileOpen(MleLogFileP *logFile)
             return(FALSE);
     }
 
-#ifdef _WINDOWS
-    _umask(mode);
-#else
-    umask(mode);
-#endif /* _WINDOWS */
     return(retValue);
 }
 
@@ -279,11 +279,12 @@ mlLogFilePrintf(MleLogFileP *logFile,const char *format, ...)
     /* Build output string. */
     clock = time((time_t *)0);
     tm = localtime(&clock);
-    sprintf(buf,"%s %02d %2d:%02d:%02d %s %s[%05d]: ",
+    snprintf(buf,sizeof(buf)-1,"%s %02d %2d:%02d:%02d %s %s[%05d]: ",
         monthNames[tm->tm_mon],tm->tm_mday,tm->tm_hour,tm->tm_min,tm->tm_sec,
         logFile->m_tag,logFile->m_name,logFile->m_pid);
     va_start(args,format);
-    vsprintf(buf+strlen(buf),format,args);
+    /* Leave room for the newline; a longer message is truncated. */
+    vsnprintf(buf+strlen(buf),sizeof(buf)-1-strlen(buf),format,args);
     va_end(args);
     while ((nlp = strchr(buf,'\n')) != NULL ) {
         *nlp = ' ';

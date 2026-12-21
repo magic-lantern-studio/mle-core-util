@@ -147,7 +147,7 @@ error...undefined platform (must define one of__linux__, __APPLE__, _WINDOWS)
         if (TRUE != (rval = (func)))                                          \
         {                                                                     \
             fprintf(MLE_ERROR_OUTPUT_FILE,                                    \
-              "Warning: " __FILE__ ": %d" ": " #func " failed! rval = %d\n",  \
+              "Warning: " __FILE__ ": %d" ": " #func " failed! rval = %lu\n", \
               __LINE__,(unsigned long) rval);                                 \
             fflush(MLE_ERROR_OUTPUT_FILE);                                    \
         }                                                                     \
@@ -178,7 +178,7 @@ error...undefined platform (must define one of__linux__, __APPLE__, _WINDOWS)
         if (TRUE != (rval = (func)))                                          \
         {                                                                     \
             fprintf(MLE_ERROR_OUTPUT_FILE,                                    \
-              "Error: " __FILE__ ": %d" ": " #func " failed! rval = %d\n",    \
+              "Error: " __FILE__ ": %d" ": " #func " failed! rval = %lu\n",   \
               __LINE__,(unsigned long) rval);                                 \
             fflush(MLE_ERROR_OUTPUT_FILE);                                    \
             abort();                                                          \
@@ -210,7 +210,7 @@ error...undefined platform (must define one of__linux__, __APPLE__, _WINDOWS)
         if (TRUE != (rval = (func)))                                          \
         {                                                                     \
             fprintf(MLE_ERROR_OUTPUT_FILE,                                    \
-              "Exception: " __FILE__ ": %d" ": " #func " failed! " #exception "(%d) thrown\n", \
+              "Exception: " __FILE__ ": %d" ": " #func " failed! " #exception "(%lu) thrown\n", \
                __LINE__,(unsigned long) rval);                                \
             fflush(MLE_ERROR_OUTPUT_FILE);                                    \
             MLE_THROW(exception(rval));                                       \
@@ -286,12 +286,14 @@ error...undefined platform (must define one of__linux__, __APPLE__, _WINDOWS)
     }
 
 #elif defined (__GNUC__)
-
+/* Needed here because MLE_THROW is also used when MLE_DEBUG is not set. */
+#include <stdio.h>
+#include <stdlib.h>
 #define MLE_THROW(exception)                                                  \
     {                                                                         \
-        MLE_ERROR_OUTPUT_STREAM << #exception " thrown at line #"             \
-            << __LINE__ << " in " __FILE__ "\n";                              \
-        IM_ERROR_OUTPUT_STREAM.flush();                                       \
+        fprintf(stderr, "%s thrown at line #%d in %s\n",                      \
+            #exception, __LINE__, __FILE__);                                  \
+        fflush(stderr);                                                       \
         exit(-1);                                                             \
     }
 

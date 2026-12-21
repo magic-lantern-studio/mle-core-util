@@ -56,8 +56,32 @@
 
 #include "mle/mlToken.h"
 
+#if defined(_WINDOWS)
+#include <intrin.h>
+#endif
+
 /* Declare global debug manager. */
 MLE_UTIL_API MleDebugMgrP *g_mlDebugMgr;
+
+/*
+ * A small spin lock, used instead of a mutex so that no thread library or
+ * <windows.h> is needed. It only guards short, rarely contended sections.
+ */
+#if defined(_WINDOWS)
+typedef volatile long _dbgLock;
+#define _dbgAcquire(lock) while (_InterlockedExchange((lock), 1)) {}
+#define _dbgRelease(lock) _InterlockedExchange((lock), 0)
+#else
+typedef volatile int _dbgLock;
+#define _dbgAcquire(lock) while (__sync_lock_test_and_set((lock), 1)) {}
+#define _dbgRelease(lock) __sync_lock_release(lock)
+#endif
+
+/* Guards creation of the global debug manager. */
+static _dbgLock _dbgGlobalLock = 0;
+
+/* Guards the quark table. */
+static _dbgLock _dbgQuarkLock = 0;
 
 /*
  * Routine to facilitate syntax parsing of token strings.
@@ -99,6 +123,18 @@ static unsigned short _parseToken(MleDBTokenDataP *tokenData,char **cpp)
         }
         *cpp += 1;
     }
+    if (**cpp == '#') {
+        /* A comment runs to the end of the line and ends the entry. */
+        while (**cpp && **cpp != '\n') {
+            *cpp += 1;
+        }
+        if (**cpp == 0) {
+            return ATEOF;
+        }
+        *cpp += 1;
+        return DELIM;
+    }
+
     if (**cpp == 0) {
         return ATEOF;
     }
@@ -258,7 +294,7 @@ static void _add(MleDebugMgrP *manager)
 static void _parseString(MleDebugMgrP *manager,char *str)
 {
     /* Declare local variables. */
-    static MleDBTokenDataP tokenData = {0,NULL,0,0};
+    MleDBTokenDataP tokenData = {0,NULL,0,0};
 
     char *cp;
     unsigned short token;
@@ -286,7 +322,7 @@ static void _parseString(MleDebugMgrP *manager,char *str)
             _setLevel(manager,0);
             if (token == WORD || token == STAR) {
                 tokenData._state = 1;
-            } else if (token != ATEOF) {
+            } else if (token != DELIM) {
                 error = 1;
             }
             break;
@@ -360,6 +396,10 @@ static void _parseString(MleDebugMgrP *manager,char *str)
             }
             break;
         }
+    }
+
+    if (tokenData._tokenText != NULL) {
+        mlFree(tokenData._tokenText);
     }
 }
 
@@ -523,86 +563,14 @@ MlBoolean mlDebugDelete(MleDebugMgrP *manager)
 }
 
 /*
- * Match the component in the specified dictonary.
+ * An entry matches a query when the query does not care (NULL), when the
+ * entry was given as the "*" wildcard, or when the two names are the same.
  */
-static MlBoolean _mlDBMatchComponent(
-    _dbgDict dictionary,
-    const char *component,
-    _dbgDict *categories)
+static int _mlDBKeyMatches(_dbgQuark key,const char *name)
 {
-    /* Declare local variables. */
-    MleDebugComponentP *dcp;
-    _dbgQuark componentQuark;
-    MlBoolean status = FALSE;
-
-    MLE_VALIDATE_PTR(dictionary);
-
-    if (! component) {
-        /* By default, matching component is "*". */
-        *categories = NULL;
-        status = TRUE;
-    } else {
-        /* Find the matching component. */
-        componentQuark = _dbgStringToQuark(component);
-        dcp = _dbgDictFind(dictionary,componentQuark);
-        if (dcp) {
-            if (MLE_DEBUG_MATCH(dcp->flags)) {
-                *categories = dcp->categories;
-                status = TRUE;
-	        }
-        }
-    }
-
-    if (status == FALSE)
-        *categories = NULL;
-    return(status);
-}
-
-/*
- * Match the category in the specified dictionary.
- */
-static MlBoolean _mlDBMatchCategory(
-    _dbgDict dictionary,
-    const char *category,
-    unsigned long level)
-{
-    /* Declare local variables. */
-    signed short i;
-    _dbgDictEntry *catEntry;
-    MleDebugCategoryP *cat;
-    _dbgQuark categoryQuark;
-    MlBoolean status = FALSE;
-
-    MLE_VALIDATE_PTR(dictionary);
-
-    if (! category) {
-        /* By default, matching category is "*". */
-        for (i = 0; (i < _dbgDICTTABLESIZE) && (! status); i++) {
-            catEntry = dictionary->entry[i];
-            while ((catEntry)  && (! status)) {
-                cat = (MleDebugCategoryP *)catEntry->ptr;
-                if (MLE_DEBUG_MATCH(cat->flags)) {
-                    if (cat->level >= level) {
-                        status = TRUE;
-		    }
-                }
-                catEntry = catEntry->next;
-            }
-        }
-    } else {
-        /* Find the matching category. */
-        categoryQuark = _dbgStringToQuark(category);
-        cat = _dbgDictFind(dictionary,categoryQuark);
-        if (cat) {
-            if (MLE_DEBUG_MATCH(cat->flags)) {
-                if (cat->level >= level) {
-                    status = TRUE;
-                }
-            }
-        }
-    }
-
-    return(status);
+    return (name == NULL) ||
+           (key == _dbgStringToQuark("*")) ||
+           (key == _dbgStringToQuark(name));
 }
 
 /*
@@ -614,38 +582,46 @@ MlBoolean mlDebugMatch(
     const char *category,
     signed long level)
 {
-    /* Declare local variables. */
-    signed short i;
-    _dbgDict categories;
-    _dbgDictEntry *dcpEntry;
+    signed short i,j;
+    _dbgDictEntry *dcpEntry,*catEntry;
     MleDebugComponentP *dcp;
-    MlBoolean status = FALSE;
+    MleDebugCategoryP *cat;
 
     MLE_VALIDATE_PTR(manager);
 
-    if (_mlDBMatchComponent(manager->components,component,&categories)) {
-        /* Valid match. */
-        if (! categories) {
-            /* Match "all" components. */
-            for (i = 0; (i < _dbgDICTTABLESIZE) && (! status); i++) {
-                dcpEntry = manager->components->entry[i];
-                while ((dcpEntry)  && (! status)) {
-                    dcp = (MleDebugComponentP *)dcpEntry->ptr;
-                    if (MLE_DEBUG_MATCH(dcp->flags)) {
-                        status = _mlDBMatchCategory(dcp->categories,category,level);
-                    }
-                    dcpEntry = dcpEntry->next;
+    for (i = 0; i < _dbgDICTTABLESIZE; i++) {
+        for (dcpEntry = manager->components->entry[i]; dcpEntry;
+             dcpEntry = dcpEntry->next) {
+            dcp = (MleDebugComponentP *)dcpEntry->ptr;
+            if (! MLE_DEBUG_MATCH(dcp->flags) ||
+                ! _mlDBKeyMatches(dcpEntry->key,component))
+                continue;
+
+            for (j = 0; j < _dbgDICTTABLESIZE; j++) {
+                for (catEntry = dcp->categories->entry[j]; catEntry;
+                     catEntry = catEntry->next) {
+                    cat = (MleDebugCategoryP *)catEntry->ptr;
+                    if (MLE_DEBUG_MATCH(cat->flags) &&
+                        _mlDBKeyMatches(catEntry->key,category) &&
+                        (signed long)cat->level >= level)
+                        return TRUE;
                 }
             }
-        } else {
-            /* Match specific component. */
-            status = _mlDBMatchCategory(categories,category,level);
-		}
+        }
     }
 
-    return(status);
+    return FALSE;
 }
 
+MleDebugMgrP *mlDebugGlobal(void)
+{
+    _dbgAcquire(&_dbgGlobalLock);
+    if (! g_mlDebugMgr)
+        g_mlDebugMgr = mlDebugCreate(MLE_DEBUG_ENVVAR,MLE_DEBUG_FILE);
+    _dbgRelease(&_dbgGlobalLock);
+
+    return g_mlDebugMgr;
+}
 
 signed long mlDebugGetLevel(MleDebugMgrP *manager,const char *str)
 {
@@ -654,7 +630,7 @@ signed long mlDebugGetLevel(MleDebugMgrP *manager,const char *str)
     MleDebugComponentP *dcp;
     _dbgDictEntry *dcpEntry;
     _dbgQuark strQuark;
-    unsigned long lev = -1;
+    signed long lev = -1;
     signed short i;
 
     MLE_VALIDATE_PTR(manager);
@@ -669,14 +645,21 @@ signed long mlDebugGetLevel(MleDebugMgrP *manager,const char *str)
             dcp = (MleDebugComponentP *)dcpEntry->ptr;
 
             if (MLE_DEBUG_MATCH(dcp->flags)) {
-                cat = _dbgDictFind(dcp->categories,strQuark);
-                if (cat) {
-                    if (MLE_DEBUG_MATCH(cat->flags)) {
-                        lev = cat->level > lev ? cat->level : lev;
+                _dbgDictEntry *catEntry;
+                signed short j;
+
+                for (j = 0; j < _dbgDICTTABLESIZE; j++) {
+                    for (catEntry = dcp->categories->entry[j]; catEntry;
+                         catEntry = catEntry->next) {
+                        cat = (MleDebugCategoryP *)catEntry->ptr;
+                        if (MLE_DEBUG_MATCH(cat->flags) &&
+                            (catEntry->key == strQuark ||
+                             catEntry->key == _dbgStringToQuark("*")) &&
+                            (signed long)cat->level > lev)
+                            lev = (signed long)cat->level;
                     }
                 }
-	        }
-
+            }
             dcpEntry = dcpEntry->next;
         }
     } /* For each component in the hash. */
@@ -767,6 +750,7 @@ _dbgQuark _dbgStringToQuark(const char *s)
     q = hash(s);
 
     /* Get initial entry pointer from the quark table. */
+    _dbgAcquire(&_dbgQuarkLock);
     qe = &_dbgQTable[q];
 
     /* Traverse to a blank spot and update hash number. */
@@ -774,7 +758,11 @@ _dbgQuark _dbgStringToQuark(const char *s)
     {
         /* Check for a match. */
         if ( !strcmp(s,(*qe)->string) )
-            return (*qe)->quark;
+        {
+            q = (*qe)->quark;
+            _dbgRelease(&_dbgQuarkLock);
+            return q;
+        }
 
         q = (*qe)->quark + _dbgQTABLESIZE;
         qe = &(*qe)->next;
@@ -792,6 +780,8 @@ _dbgQuark _dbgStringToQuark(const char *s)
     (*qe)->next = NULL;
 
     /* Return the new quark. */
+    _dbgRelease(&_dbgQuarkLock);
+
     return q;
 }
 
