@@ -33,7 +33,8 @@
  * <li>Percent notation.</li>
  * <ol>
  * <li>if %n is used, a counting integer is substituted.</li>
- * <li>Other % keys are passed to strftime.</li>
+ * <li>Other keys of strftime(3) are passed to it.</li>
+ * <li>Anything else after a %, and a % at the end, is left as it is.</li>
  * </ol>
  * </ol>
  */

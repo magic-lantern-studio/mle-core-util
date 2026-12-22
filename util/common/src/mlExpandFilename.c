@@ -26,7 +26,8 @@
  *             table below have the corresponding values used.
  *      3) Percent notation.
  *          A) if %n is used, a counting integer is substituted.
- *          B) Other % keys are passed to strftime
+ *          B) Other keys of strftime(3) are passed to it
+ *          C) Anything else after a %, and a % at the end, is left as it is
  */
 
 // COPYRIGHT_BEGIN
@@ -98,6 +99,15 @@ static struct {
 #define NIL      '\0'
 #define PERCENT  '%'
 #define SPECIALS "_"
+
+/* The keys that are passed to strftime(). The C runtime of Windows ends the
+ * process when it is given any other. glibc and macOS copy an unknown key, and
+ * have keys of their own. */
+#ifdef _WINDOWS
+#define STRFTIME_KEYS "aAbBcCdDeFgGhHIjmMnprRStTuUVwWxXyYzZ%"
+#else
+#define STRFTIME_KEYS "aAbBcCdDeFgGhHIjklmMnpPrRsStTuUVwWxXyYzZ%+"
+#endif
 #define LBRACE   '{'
 #define RBRACE   '}'
 
@@ -249,19 +259,29 @@ mlFilenameExpand(const char *inName)
 
         } else if ( *curPtr == PERCENT ) {
             char fmt[3];
-            char buf[32];
+            char buf[64];
             time_t clock;
 
             fmt[0] = *curPtr++;
-            fmt[1] = *curPtr++;
+            fmt[1] = *curPtr;
             fmt[2] = 0;
+            /* A % at the end of the name has no key after it. */
+            if ( fmt[1] != NIL ) {
+                curPtr++;
+            }
             if ( fmt[1] == 'n' ) {
                 sprintf(buf,"%d",mle_filename_index);
-            } else {
+                appendStr(vstr, buf);
+            } else if ( fmt[1] != NIL && strchr(STRFTIME_KEYS, fmt[1]) != NULL ) {
                 clock = time(0);
-                strftime(buf,32,fmt,localtime(&clock));
+                if ( strftime(buf,sizeof(buf),fmt,localtime(&clock)) == 0 ) {
+                    buf[0] = NIL;
+                }
+                appendStr(vstr, buf);
+            } else {
+                /* Not a key of strftime(), so the text is kept as it is. */
+                appendStr(vstr, fmt);
             }
-            appendStr(vstr, buf);
 
         } else {
             appendChar(vstr, *curPtr);

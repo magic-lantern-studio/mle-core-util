@@ -100,3 +100,27 @@ TEST(MlExpandFilenameTest, ExpansionDoesNotLeak) {
 	GTEST_SKIP() << "No heap statistics.";
 #endif
 }
+
+TEST(MlExpandFilenameTest, PercentKeysOfStrftimeAreExpanded) {
+	EXPECT_EQ("a%b", expand("a%%b"));
+	EXPECT_EQ(4u, expand("%Y").size());
+}
+
+TEST(MlExpandFilenameTest, PercentNIsTheFilenameIndex) {
+	mlFilenameIndexSet(7);
+	EXPECT_EQ("frame7", expand("frame%n"));
+	mlFilenameIndexSet(0);
+}
+
+// The C runtime of Windows ends the process on a key that strftime() does not
+// have, so these must not reach it.
+TEST(MlExpandFilenameTest, PercentThatIsNotAKeyIsKept) {
+	EXPECT_EQ("a%qb", expand("a%qb"));
+	EXPECT_EQ("a%$b", expand("a%$b"));
+	EXPECT_EQ("a%/b", expand("a%/b"));
+}
+
+TEST(MlExpandFilenameTest, PercentAtTheEndIsKept) {
+	EXPECT_EQ("name%", expand("name%"));
+	EXPECT_EQ("%", expand("%"));
+}
