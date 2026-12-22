@@ -33,16 +33,20 @@
 
 // A class in a DLL that the tests of MleDSOLoader load. Its initClass tells
 // the test that it ran, through the environment of the process.
+// DSO_CLASS is the name of the class.
 
 #include <windows.h>
 
-class __declspec(dllexport) DsoPlainClass
+#define DSO_STRING(name) #name
+#define DSO_NAME(name) DSO_STRING(name)
+
+class __declspec(dllexport) DSO_CLASS
 {
   public:
     static void initClass(void);
 };
 
-void DsoPlainClass::initClass(void)
+void DSO_CLASS::initClass(void)
 {
-    SetEnvironmentVariableA("MLUTILTEST_INITIALIZED", "DsoPlainClass");
+    SetEnvironmentVariableA("MLUTILTEST_INITIALIZED", DSO_NAME(DSO_CLASS));
 }

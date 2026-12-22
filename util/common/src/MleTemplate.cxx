@@ -111,7 +111,9 @@ int MleTemplate::read(char *name)
 #endif
 	    return -1;
     } else {
-	    return read(fd);
+	    int result = read(fd);
+	    fclose(fd);
+	    return result;
     }
 }
 

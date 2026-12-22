@@ -73,6 +73,24 @@ TEST(MleDsoLoaderTest, ClassInADllIsLoadedAndInitialized) {
     EXPECT_EQ("DsoPlainClass", initialized());
 }
 
+// The Debug library of a class has the postfix d (DsoDebugClassd.dll). Only a
+// Debug build looks for it.
+TEST(MleDsoLoaderTest, DebugDllIsLoadedInADebugBuildOnly) {
+    static char dir[] = MLUTIL_DSO_DIR "/";
+    static char *path[] = { dir, NULL };
+    SetEnvironmentVariableA("MLUTILTEST_INITIALIZED", NULL);
+
+    MleDSOLoader loader;
+    loader.setSearchList(path);
+#ifdef _DEBUG
+    EXPECT_EQ(0, loader.loadClass("DsoDebugClass"));
+    EXPECT_EQ("DsoDebugClass", initialized());
+#else
+    EXPECT_NE(0, loader.loadClass("DsoDebugClass"));
+    EXPECT_EQ("", initialized());
+#endif
+}
+
 TEST(MleDsoLoaderTest, ClassThatDoesNotExistIsNotLoaded) {
     MleDSOLoader loader;
     EXPECT_NE(0, loader.loadClass("NoSuchClassAnywhere", "MleNoSuch"));

@@ -308,7 +308,7 @@ MleWin32Path::setPath(const MlChar *path)
 	        switch(next)
 			{
 	          case '/':
-		        newPath[newPos++] = next;
+		        newPath[newPos++] = '\\';
 		        state = PATHCOMPONENT;
 		        pos++;
 		        break;
