@@ -15,6 +15,11 @@ Actions CI for Visual Studio 2022:
   <img src="https://github.com/magic-lantern-studio/mle-core-util/actions/workflows/continuous-integration-windows-msvc17.yml/badge.svg" alt="Continuous Integration Windows build">
 </a>
 
+Unit tests for Windows 11:
+<a href="https://github.com/magic-lantern-studio/mle-core-util/actions/workflows/unit-tests-windows-11.yml">
+  <img src="https://github.com/magic-lantern-studio/mle-core-util/actions/workflows/unit-tests-windows-11.yml/badge.svg" alt="Windows 11 unit tests">
+</a>
+
 # Documentation
 Documentation on the Magic Lantern utility library can be found at:
 
