@@ -182,7 +182,7 @@ MleWin32Path::setPlatformPath(const MlChar *platformPath)
 			}
 	        break;
 	      case DRIVE:
-	        if ('\\' == next)
+	        if ('\\' == next || '/' == next)
 			{
 		        newPath[newPos++] = '/';
 		        state = PATHCOMPONENT;
