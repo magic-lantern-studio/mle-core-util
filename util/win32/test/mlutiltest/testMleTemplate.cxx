@@ -133,9 +133,8 @@ TEST_F(MleTemplateTest, MissingSectionAndFileFail) {
     EXPECT_NE(0, other.read(name));
 }
 
-// read() does not close a file that it opened by name, and Windows does not
-// delete an open file. Enable this test when that is fixed.
-TEST_F(MleTemplateTest, DISABLED_FileReadByNameIsClosed) {
+// Windows does not delete a file that is still open.
+TEST_F(MleTemplateTest, FileReadByNameIsClosed) {
     char name[] = TEMPLATE_FILE;
     MleTemplate other;
     ASSERT_EQ(0, other.read(name));

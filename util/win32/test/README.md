@@ -22,6 +22,3 @@ Use `Release` in place of `Debug` to test the Release library.
 
 The GitHub Action *Unit Tests (Windows 11)* runs these tests after the Windows
 build of `master` has completed.
-
-Tests named `DISABLED_` show known defects of the library. Run them with
-`mlutilTest.exe --gtest_also_run_disabled_tests`.

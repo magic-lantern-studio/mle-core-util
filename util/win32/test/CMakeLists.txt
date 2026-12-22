@@ -83,13 +83,18 @@ add_executable(mlutilTest
 target_include_directories(mlutilTest PRIVATE compat)
 target_link_libraries(mlutilTest PRIVATE mlutil GTest::gtest_main)
 
-# A DLL for the tests of MleDSOLoader, outside the default search path.
-add_library(DsoPlainClass MODULE dso/DsoPlainClass.cxx)
-set_target_properties(DsoPlainClass PROPERTIES
-  LIBRARY_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/dso/$<CONFIG>)
+# DLLs for the tests of MleDSOLoader, outside the default search path: a Debug
+# one with the postfix d (DsoDebugClassd.dll), and one without it.
+foreach(dso DsoDebugClass DsoPlainClass)
+  add_library(${dso} MODULE dso/DsoClass.cxx)
+  target_compile_definitions(${dso} PRIVATE DSO_CLASS=${dso})
+  set_target_properties(${dso} PROPERTIES
+    LIBRARY_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/dso/$<CONFIG>)
+  add_dependencies(mlutilTest ${dso})
+endforeach()
+set_target_properties(DsoDebugClass PROPERTIES OUTPUT_NAME DsoDebugClassd)
 target_compile_definitions(mlutilTest PRIVATE
   MLUTIL_DSO_DIR="${CMAKE_CURRENT_BINARY_DIR}/dso/$<CONFIG>")
-add_dependencies(mlutilTest DsoPlainClass)
 
 enable_testing()
 add_test(NAME mlutil-test COMMAND mlutilTest)

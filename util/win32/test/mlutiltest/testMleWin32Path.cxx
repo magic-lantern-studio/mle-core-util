@@ -89,13 +89,12 @@ TEST(MleWin32PathTest, CrossPlatformPaths) {
 
     EXPECT_EQ(MLE_S_OK, path.setPath(ml("//D/titles/c.dwp")));
     EXPECT_EQ("//D/titles/c.dwp", str(path.getPath()));
-    EXPECT_EQ("D:", str(path.getPlatformPath()).substr(0, 2));
+    EXPECT_EQ("D:\\titles\\c.dwp", str(path.getPlatformPath()));
     EXPECT_EQ("c.dwp", str(path.getFilename()));
 }
 
-// setPath() puts a forward slash after the drive (D:/titles\c.dwp), which
-// setPlatformPath() refuses. Enable this test when that is fixed.
-TEST(MleWin32PathTest, DISABLED_DrivePathCanBeSetAgain) {
+// What setPath() makes of a drive must be a path that setPlatformPath() takes.
+TEST(MleWin32PathTest, DrivePathCanBeSetAgain) {
     MleWin32Path path(ml("//D/titles/c.dwp"), false);
     const std::string platform = str(path.getPlatformPath());
     EXPECT_EQ("D:\\titles\\c.dwp", platform);

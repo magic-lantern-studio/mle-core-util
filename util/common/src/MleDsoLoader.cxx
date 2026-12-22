@@ -469,13 +469,14 @@ MleDSOLoader::loadClass(const char *classname,const char *prefix)
 		return 1;
 #endif /* __APPLE__ */
 #if defined(_WINDOWS)
+	// As on Linux, a Debug build looks for the library with the postfix d
+	// (Mle3dRoled.dll) first, and then for the one without it.
 #ifdef MLE_DEBUG
-	if ( MLE_DSO_NAME(dso_file,"%sd.dll",classname) )
+	if ( ! MLE_DSO_NAME(dso_file,"%sd.dll",classname) )
+		handle = loadFile(dso_file,m_pathlist);
+#endif /* MLE_DEBUG */
+	if ( MLE_DSO_NAME(dso_file,"%s.dll",classname) && (handle == NULL) )
 		return 1;
-#else
-	if ( MLE_DSO_NAME(dso_file,"%s.dll",classname) )
-		return 1;
-#endif /* ! MLE_DEBUG */
 #endif /* _WINDOWS */
 	if ( handle == NULL )
 		handle = loadFile(dso_file,m_pathlist);
