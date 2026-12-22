@@ -69,6 +69,13 @@ TEST(MleWin32PathTest, DrivePathFromWindows) {
     EXPECT_TRUE(path.isAbsolutePath());
 }
 
+TEST(MleWin32PathTest, DrivePathWithForwardSlashes) {
+    MleWin32Path path(ml("C:/titles/a.dwp"));
+    EXPECT_EQ("//C/titles/a.dwp", str(path.getPath()));
+    EXPECT_EQ("C:/titles/a.dwp", str(path.getPlatformPath()));
+    EXPECT_TRUE(path.isAbsolutePath());
+}
+
 TEST(MleWin32PathTest, RelativePathFromWindows) {
     MleWin32Path path(ml("titles\\a.dwp"));
     EXPECT_EQ("titles/a.dwp", str(path.getPath()));
